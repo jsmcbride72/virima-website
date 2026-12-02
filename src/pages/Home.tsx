@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { TourModal } from "../components/TourModal";
 import { VividMap } from "../components/VividMap";
+import { StaleVsRuntimeVisual, StudioFrame, VISUALS, VividSixViewsVisual } from "../components/visuals";
 import { cx } from "../lib/cx";
 
 const STEPS = [
@@ -57,7 +58,13 @@ const SCENARIOS = [
   },
 ] as const;
 
-const STACK = ["ServiceNow", "Jira", "Ivanti", "Azure", "AWS", "Okta"] as const;
+const STEP_VISUAL = {
+  discover: VISUALS.discovery,
+  map: VISUALS.vivid,
+  act: VISUALS.runtime,
+} as const;
+
+const STACK_PILLS = ["ServiceNow", "Jira", "Ivanti", "Halo ITSM", "AWS", "Azure"] as const;
 
 const OUTCOMES = [
   {
@@ -140,23 +147,8 @@ export function Home() {
           title="Stale CMDBs and blind changes."
           lede="An agent, a change board, and the person on call need the same picture: what exists, how it connects, what changed, and who owns it. A record from last quarter cannot tell them."
         />
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          <article className="card p-5">
-            <h3 className="text-sm font-semibold text-ink-500">What the record says</h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>app-srv-03 · owner blank</li>
-              <li>Last successful scan, 118 days ago</li>
-              <li>No relationship to a business service</li>
-            </ul>
-          </article>
-          <article className="card border-pine/30 bg-pine-soft p-5">
-            <h3 className="text-sm font-semibold text-pine">What runtime is doing</h3>
-            <ul className="mt-3 space-y-2 text-sm text-ink-900">
-              <li>Same host, new image last night</li>
-              <li>Serves Consumer Lending</li>
-              <li>A pending change reaches the payments path</li>
-            </ul>
-          </article>
+        <div className="mt-8">
+          <StaleVsRuntimeVisual />
         </div>
         <div className="mt-4 grid gap-3 lg:grid-cols-3">
           {[
@@ -195,13 +187,16 @@ export function Home() {
               aria-pressed={step === index}
               onClick={() => setStep(index)}
               className={cx(
-                "rounded-2xl border px-4 py-3 text-left",
-                step === index ? "border-pine bg-pine-soft shadow-sm" : "border-line bg-[#F6F8FB]",
+                "overflow-hidden rounded-2xl border bg-white text-left",
+                step === index ? "border-pine shadow-sm" : "border-slate-200/80",
               )}
             >
-              <span className="font-mono text-[11px] text-pine">0{index + 1}</span>
-              <span className="mt-1 block text-base font-semibold">{item.title}</span>
-              <span className="mt-1 block text-sm leading-snug text-ink-500">{item.summary}</span>
+              <StudioFrame {...STEP_VISUAL[item.id]} alt="" flush aspect="4/3" />
+              <span className="block px-4 py-3">
+                <span className="font-mono text-[11px] text-pine">0{index + 1}</span>
+                <span className="mt-1 block text-base font-semibold">{item.title}</span>
+                <span className="mt-1 block text-sm leading-snug text-ink-500">{item.summary}</span>
+              </span>
             </button>
           ))}
         </div>
@@ -227,7 +222,10 @@ export function Home() {
           title="Click a CI. See the blast radius."
           lede="Open incidents, pending changes, and NIST NVD findings sit on the service — not in a spreadsheet that forgot the service. No form required. Try the map above, or read the two situations ViVID is built for."
         />
-        <div className="mt-8 grid gap-3 md:grid-cols-2">
+        <div className="mt-8">
+          <VividSixViewsVisual initial="blast" />
+        </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
           {SCENARIOS.map((item) => (
             <button
               key={item.id}
@@ -262,15 +260,28 @@ export function Home() {
         <SectionHeading
           kicker="Works with your stack"
           title="Virima feeds the tools you already run."
-          lede="ServiceNow, Jira, Ivanti, Azure, AWS, and Okta stay in place. Virima adds discovery, the CMDB, and the map. It does not replace your ITSM. A native ITSM module is also available."
+          lede="ServiceNow, Jira, Ivanti, and Halo ITSM keep the workflow. AWS and Azure stay the cloud. Virima adds discovery, the CMDB, and the map. It does not replace your ITSM."
         />
-        <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {STACK.map((name) => (
-            <li key={name} className="card grid min-h-16 place-items-center px-3 text-center text-sm font-semibold text-ink-950">
-              {name}
-            </li>
-          ))}
-        </ul>
+        <div className="relative mt-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F7F6F3] shadow-card">
+          <img
+            src={VISUALS.integrations.src}
+            alt={VISUALS.integrations.alt}
+            width={VISUALS.integrations.width}
+            height={VISUALS.integrations.height}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/9] w-full object-cover"
+          />
+          <ul className="flex flex-wrap justify-center gap-1.5 border-t border-slate-200/80 bg-white px-3 py-3 sm:absolute sm:inset-x-5 sm:bottom-4 sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0">
+            {STACK_PILLS.map((name) => (
+              <li key={name}>
+                <span className="inline-flex rounded-full border border-slate-200/80 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ink-950 shadow-sm sm:text-xs">
+                  {name}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <Link to="/integrations" className="btn-line mt-5">
           Browse the integrations directory
         </Link>
@@ -341,23 +352,35 @@ export function Home() {
         </div>
       </Section>
 
-      <section className="dark-surface bg-ink-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mint">60 minutes</p>
-          <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Your first dependency map in 60 minutes
-          </h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-white/75">
-            A discovery pass and a ViVID™ view, in about 60 minutes. Bring an engineer. Keep your ITSM.
-          </p>
-          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-            <Link to="/free-trial" className="btn-primary">
-              See Your First Map
-              <ArrowIcon />
-            </Link>
-            <button type="button" className="btn-dark" onClick={() => setTourOpen(true)}>
-              Watch 2-Min ViVID Tour
-            </button>
+      <section className="dark-surface relative isolate overflow-hidden bg-[#08172B] text-white">
+        <img
+          src={VISUALS.cta.src}
+          alt=""
+          width={VISUALS.cta.width}
+          height={VISUALS.cta.height}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-right"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#08172B] via-[#08172B]/92 to-[#08172B]/35 lg:bg-gradient-to-r lg:from-[#08172B] lg:via-[#08172B]/88 lg:to-[#08172B]/10" />
+        <div className="relative mx-auto grid min-h-[28rem] max-w-7xl items-center px-4 py-14 sm:min-h-[30rem] sm:py-16 lg:min-h-[26rem] lg:grid-cols-2">
+          <div className="max-w-xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mint">60 minutes</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              Your first dependency map in 60 minutes
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-white/80">
+              A discovery pass and a ViVID™ view, in about 60 minutes. Bring an engineer. Keep your ITSM.
+            </p>
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+              <Link to="/free-trial" className="btn-primary">
+                See Your First Map
+                <ArrowIcon />
+              </Link>
+              <button type="button" className="btn-dark" onClick={() => setTourOpen(true)}>
+                Watch 2-Min ViVID Tour
+              </button>
+            </div>
           </div>
         </div>
       </section>

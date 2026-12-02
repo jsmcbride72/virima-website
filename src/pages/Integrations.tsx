@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { INTEGRATION_CATEGORIES, INTEGRATIONS, ITSM_DETAILS, SERVICENOW_STEPS } from "../data/integrations";
+import { INTEGRATION_CATEGORIES, INTEGRATIONS, ITSM_DETAILS } from "../data/integrations";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { ServiceNowSyncVisual, StudioFrame, VISUALS } from "../components/visuals";
 import { cx } from "../lib/cx";
 
 export function Integrations() {
@@ -29,6 +30,7 @@ export function Integrations() {
         kicker="Integrations"
         title="The directory. Filter it. Search it."
         lede="Bi-directional ITSM for seven platforms. Cloud discovery is led by AWS and Azure. Vulnerability intelligence comes from NIST NVD, included at no charge."
+        visual={<StudioFrame {...VISUALS.integrations} priority badge="Bi-directional" />}
       />
       <Section className="bg-white">
         <SectionHeading
@@ -36,15 +38,9 @@ export function Integrations() {
           title="Four steps. No admin agent. Zero custom code."
           lede="ServiceNow governs your workflows. Virima governs the truth behind them."
         />
-        <ol className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {SERVICENOW_STEPS.map((step, index) => (
-            <li key={step.title} className="card p-4">
-              <span className="font-mono text-[11px] text-pine">0{index + 1}</span>
-              <h3 className="mt-2 font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-500">{step.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-8">
+          <ServiceNowSyncVisual />
+        </div>
       </Section>
       <Section id="itsm" className="bg-[#F6F8FB]">
         <SectionHeading kicker="ITSM" title="Seven bi-directional connectors." lede="Cherwell is covered with Ivanti. These are the ITSM platforms on virima.com." />

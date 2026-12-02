@@ -5,6 +5,7 @@ import { CheckIcon } from "../components/Icons";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { CompareScorecardVisual } from "../components/visuals";
 import { NotFound } from "./NotFound";
 
 function Mark({ value }: { value: string }) {
@@ -69,6 +70,11 @@ export function CompareDetail() {
           </a>
         </div>
       </PageHero>
+      <div className="border-b border-line bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+          <CompareScorecardVisual slug={page.slug} />
+        </div>
+      </div>
       <Section className="bg-[#F6F8FB]">
         <SectionHeading kicker="What changed in 2026" title="The context around this comparison." lede={page.context} />
       </Section>

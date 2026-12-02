@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { CheckIcon } from "../components/Icons";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { StudioFrame, VISUALS } from "../components/visuals";
 
 const QUESTIONS = [
   "What exists right now?",
@@ -54,6 +55,7 @@ export function TrustedTruth() {
         kicker="Trusted Runtime Truth"
         title="The operational context layer under agentic IT."
         lede="It uniquely combines machine-driven accuracy with human context: assets, services, dependencies, ownership, change history, and blast radius. It is not a dashboard. It is not a workflow log."
+        visual={<StudioFrame {...VISUALS.runtime} priority badge="Live record" />}
       >
         <Link to="/free-trial" className="btn-primary">
           See your first map in 60 min

@@ -1,0 +1,246 @@
+import { useId, useState } from "react";
+import { cx } from "../../lib/cx";
+
+type NodeKey = "lending" | "lb" | "api" | "pay" | "db" | "srv";
+type Swatch = "emerald" | "navy" | "amber" | "coral" | "rose" | "slate";
+type Overlay = "none" | "blast" | "nvd" | "incident";
+
+type View = {
+  id: "infra" | "app" | "business" | "blast" | "nvd" | "incident";
+  tab: string;
+  title: string;
+  summary: string;
+  links: Array<[NodeKey, NodeKey]>;
+  active: NodeKey[];
+  focus?: NodeKey;
+  overlay: Overlay;
+  legend: Array<{ swatch: Swatch; label: string }>;
+};
+
+const NODES: Record<NodeKey, { x: number; y: number; label: string }> = {
+  lending: { x: 180, y: 32, label: "Lending" },
+  lb: { x: 58, y: 108, label: "lb-edge" },
+  api: { x: 180, y: 114, label: "API" },
+  pay: { x: 302, y: 108, label: "Payments" },
+  db: { x: 112, y: 190, label: "db-core" },
+  srv: { x: 250, y: 190, label: "app-srv" },
+};
+
+const SWATCH: Record<Swatch, string> = {
+  emerald: "bg-[#10B981]",
+  navy: "bg-[#0B1F3A]",
+  amber: "bg-[#F59E0B]",
+  coral: "bg-[#E07A5F]",
+  rose: "bg-[#FB7185]",
+  slate: "bg-slate-300",
+};
+
+const VIEWS: View[] = [
+  {
+    id: "infra",
+    tab: "Infrastructure",
+    title: "Infrastructure Topology",
+    summary: "The load balancer, the server, and the database under the service. No business layer in this view.",
+    links: [
+      ["lb", "srv"],
+      ["srv", "db"],
+      ["lb", "db"],
+    ],
+    active: ["lb", "srv", "db"],
+    overlay: "none",
+    legend: [
+      { swatch: "navy", label: "Compute and network" },
+      { swatch: "emerald", label: "Infrastructure link" },
+    ],
+  },
+  {
+    id: "app",
+    tab: "Application",
+    title: "Application Dependency",
+    summary: "lending-api depends on the host, the database, and payments.",
+    links: [
+      ["api", "srv"],
+      ["api", "db"],
+      ["api", "pay"],
+    ],
+    active: ["api", "srv", "db", "pay"],
+    focus: "api",
+    overlay: "none",
+    legend: [
+      { swatch: "emerald", label: "Application dependency" },
+      { swatch: "navy", label: "Runtime it calls" },
+    ],
+  },
+  {
+    id: "business",
+    tab: "Business service",
+    title: "Business Service",
+    summary: "Consumer Lending is named by the team. ViVID draws the dependencies under that definition.",
+    links: [
+      ["lending", "api"],
+      ["api", "pay"],
+      ["api", "db"],
+    ],
+    active: ["lending", "api", "pay", "db"],
+    focus: "lending",
+    overlay: "none",
+    legend: [
+      { swatch: "emerald", label: "Business service" },
+      { swatch: "navy", label: "Supporting CI" },
+    ],
+  },
+  {
+    id: "blast",
+    tab: "Blast radius",
+    title: "Change Impact / Blast Radius",
+    summary: "A change on app-srv-03 reaches the API, Lending, payments, and the database.",
+    links: [
+      ["srv", "api"],
+      ["api", "lending"],
+      ["api", "pay"],
+      ["srv", "db"],
+    ],
+    active: ["srv", "api", "lending", "pay", "db"],
+    focus: "srv",
+    overlay: "blast",
+    legend: [
+      { swatch: "amber", label: "Pending change" },
+      { swatch: "emerald", label: "Inside the radius" },
+    ],
+  },
+  {
+    id: "nvd",
+    tab: "NIST NVD",
+    title: "NIST NVD Vulnerability Overlay",
+    summary: "One finding, on the CI it sits on, weighted by the business service above it.",
+    links: [
+      ["srv", "api"],
+      ["api", "lending"],
+    ],
+    active: ["srv", "api", "lending"],
+    focus: "srv",
+    overlay: "nvd",
+    legend: [
+      { swatch: "coral", label: "NVD finding" },
+      { swatch: "emerald", label: "Exposed service" },
+    ],
+  },
+  {
+    id: "incident",
+    tab: "Incidents",
+    title: "Incident Overlay",
+    summary: "The open incident sits on payments, one hop from the business service.",
+    links: [
+      ["pay", "api"],
+      ["api", "lending"],
+      ["api", "srv"],
+    ],
+    active: ["pay", "api", "lending", "srv"],
+    focus: "pay",
+    overlay: "incident",
+    legend: [
+      { swatch: "rose", label: "Open incident" },
+      { swatch: "navy", label: "Related CI" },
+    ],
+  },
+];
+
+export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"] }) {
+  const [viewId, setViewId] = useState<View["id"]>(initial);
+  const view = VIEWS.find((item) => item.id === viewId) ?? VIEWS[0];
+  const uid = useId();
+
+  return (
+    <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div className="border-b border-line p-3">
+        <p className="px-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pine">ViVID™ · six views</p>
+        <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3" role="group" aria-label="ViVID map views">
+          {VIEWS.map((item) => {
+            const on = item.id === view.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                id={`${uid}-${item.id}`}
+                aria-pressed={on}
+                onClick={() => setViewId(item.id)}
+                className={cx(
+                  "min-w-0 rounded-xl border px-2.5 py-2 text-left text-xs font-semibold leading-tight",
+                  on ? "border-[#16A34A] bg-[#E8F8EE] text-ink-950" : "border-line bg-white text-ink-700",
+                )}
+              >
+                {item.tab}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <div className="map-grid p-3 sm:p-4" aria-live="polite">
+        <svg viewBox="0 0 360 228" className="h-auto w-full" aria-hidden="true">
+          {view.links.map(([from, to]) => {
+            const a = NODES[from];
+            const b = NODES[to];
+            const hot = view.active.includes(from) && view.active.includes(to);
+            const stroke = !hot ? "#E2E8EF" : view.overlay === "blast" ? "#F59E0B" : "#10B981";
+            return (
+              <line
+                key={`${from}-${to}`}
+                x1={a.x}
+                y1={a.y}
+                x2={b.x}
+                y2={b.y}
+                stroke={stroke}
+                strokeWidth={hot ? 2 : 1.25}
+              />
+            );
+          })}
+          {view.overlay === "blast" && view.focus ? (
+            <circle cx={NODES[view.focus].x} cy={NODES[view.focus].y} r="34" fill="#F59E0B" fillOpacity="0.1" stroke="#F59E0B" strokeOpacity="0.7" />
+          ) : null}
+          {(Object.keys(NODES) as NodeKey[]).map((id) => (
+            <TopologyNode key={id} id={id} view={view} />
+          ))}
+        </svg>
+        <p className="mt-2 text-sm font-semibold text-ink-950">{view.title}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-500">{view.summary}</p>
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {view.legend.map((item) => (
+            <li
+              key={item.label}
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-2 py-1 text-[11px] font-semibold text-ink-700"
+            >
+              <span className={cx("h-2 w-2 rounded-full", SWATCH[item.swatch])} aria-hidden="true" />
+              {item.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function TopologyNode({ id, view }: { id: NodeKey; view: View }) {
+  const node = NODES[id];
+  const on = view.active.includes(id);
+  const focus = view.focus === id;
+  const fill = nodeFill(view, id, on, focus);
+  const ink = fill === "#FFFFFF" || fill === "#F8FAFC" ? "#122033" : "#FFFFFF";
+  const stroke = !on ? "#E2E8EF" : fill === "#FFFFFF" ? "#0B1F3A" : fill;
+  return (
+    <g opacity={on ? 1 : 0.32}>
+      <rect x={node.x - 40} y={node.y - 14} width="80" height="28" rx="8" fill={fill} stroke={stroke} strokeWidth="1.5" />
+      <text x={node.x} y={node.y + 4} textAnchor="middle" fontSize="11" fontWeight="650" fill={ink} fontFamily="inherit">
+        {node.label}
+      </text>
+    </g>
+  );
+}
+
+function nodeFill(view: View, id: NodeKey, on: boolean, focus: boolean) {
+  if (!on) return "#F8FAFC";
+  if (view.overlay === "nvd" && focus) return "#E07A5F";
+  if (view.overlay === "incident" && focus) return "#9F1239";
+  if (id === "lending" && view.id === "business") return "#16A34A";
+  if (focus) return "#0B1F3A";
+  return "#FFFFFF";
+}
