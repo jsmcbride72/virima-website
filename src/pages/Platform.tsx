@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { PLATFORM_TOPICS } from "../data/platform";
 import { ArrowIcon } from "../components/Icons";
-import { PageHero, Section } from "../components/Section";
+import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { CmdbHealthVisual, DiscoveryPipelineVisual, StudioFrame, VISUALS, VividSixViewsVisual } from "../components/visuals";
 
 const extras = [
   { to: "/trusted-runtime-truth", title: "Trusted Runtime Truth", lede: "Five questions, three pillars, and the data layer an AI agent has to clear." },
@@ -31,8 +32,61 @@ export function Platform() {
           </Link>
         </div>
       </PageHero>
-      <Section className="bg-[#F6F8FB]">
-        <div className="grid gap-4 md:grid-cols-2">
+
+      <Section id="discovery" className="bg-white">
+        <SectionHeading
+          kicker="Discovery"
+          title="Three sources. One normalized CI."
+          lede="Agentless probes, AWS and Azure APIs, and the Work-from-Anywhere agent. Select a source to see the attributes it just wrote onto the CI."
+        />
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
+          <StudioFrame {...VISUALS.discovery} badge="3 sources" />
+          <DiscoveryPipelineVisual />
+        </div>
+      </Section>
+
+      <Section id="cmdb" className="bg-[#F6F8FB]">
+        <SectionHeading
+          kicker="CMDB"
+          title="Health you can score. A lifecycle you can defend."
+          lede="Completeness, reconciliation, and freshness update with every cycle. A CI moves from discovered to verified, production, and — when it should — retired."
+        />
+        <div className="mt-8">
+          <CmdbHealthVisual />
+        </div>
+      </Section>
+
+      <Section id="vivid-views" className="bg-white">
+        <SectionHeading
+          kicker="ViVID™"
+          title="Six views of one model."
+          lede="Infrastructure, application, business service, blast radius, NIST NVD, and incidents. The estate does not change. The overlay does."
+        />
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
+          <StudioFrame {...VISUALS.vivid} badge="Blast radius" />
+          <VividSixViewsVisual />
+        </div>
+      </Section>
+
+      <Section id="security" className="bg-[#F6F8FB]">
+        <div className="grid items-center gap-6 lg:grid-cols-2">
+          <StudioFrame {...VISUALS.security} badge="NIST NVD" />
+          <div className="min-w-0">
+            <SectionHeading
+              kicker="Cybersecurity asset management"
+              title="A finding on the service it threatens."
+              lede="NIST NVD is included at no charge. Virima is not a scanner. The inventory and the map are what make a finding something you can act on."
+            />
+            <Link to="/platform/security" className="btn-line mt-5">
+              How vulnerability context works
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <Section className="bg-white">
+        <SectionHeading kicker="Deep dives" title="The rest of the platform." />
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           {PLATFORM_TOPICS.filter((topic) => topic.slug !== "itsm").map((topic) => (
             <Link key={topic.slug} to={`/platform/${topic.slug}`} className="card flex h-full flex-col p-5 hover:border-pine/40">
               <p className="kicker">{topic.kicker}</p>

@@ -4,6 +4,7 @@ import { CheckIcon } from "../components/Icons";
 import { PageHero, Section } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { VividMap } from "../components/VividMap";
+import { CmdbHealthVisual, DiscoveryPipelineVisual, StudioFrame, VISUALS, VividSixViewsVisual } from "../components/visuals";
 import { NotFound } from "./NotFound";
 
 export function PlatformTopic() {
@@ -24,6 +25,7 @@ export function PlatformTopic() {
           </Link>
         </div>
       </PageHero>
+      <TopicShowcase slug={topic.slug} />
       {topic.sections.map((section, index) => (
         <Section key={section.title} id={topic.slug === "vivid" && index === 2 ? "blast-radius" : undefined} className={index % 2 === 0 ? "bg-[#F6F8FB]" : "bg-white"}>
           <div className={topic.slug === "vivid" && index === 0 ? "grid items-start gap-8 lg:grid-cols-2" : ""}>
@@ -58,4 +60,47 @@ export function PlatformTopic() {
       </Section>
     </>
   );
+}
+
+function TopicShowcase({ slug }: { slug: string }) {
+  if (slug === "discovery") {
+    return (
+      <Section className="bg-white">
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <StudioFrame {...VISUALS.discovery} badge="3 sources" />
+          <DiscoveryPipelineVisual />
+        </div>
+      </Section>
+    );
+  }
+  if (slug === "cmdb") {
+    return (
+      <Section className="bg-[#F6F8FB]">
+        <CmdbHealthVisual />
+      </Section>
+    );
+  }
+  if (slug === "vivid") {
+    return (
+      <Section className="bg-white">
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <StudioFrame {...VISUALS.vivid} badge="Blast radius" />
+          <VividSixViewsVisual />
+        </div>
+      </Section>
+    );
+  }
+  if (slug === "security") {
+    return (
+      <Section className="bg-white">
+        <div className="grid items-center gap-6 lg:grid-cols-2">
+          <StudioFrame {...VISUALS.security} badge="NIST NVD" />
+          <p className="max-w-xl text-base leading-relaxed text-ink-500">
+            NIST NVD is the vulnerability source — not a scanner integration. The overlay puts a finding on the service it threatens and leaves the rest of the estate unmarked.
+          </p>
+        </div>
+      </Section>
+    );
+  }
+  return null;
 }

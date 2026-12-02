@@ -4,7 +4,15 @@ import { CheckIcon } from "../components/Icons";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { StudioFrame, VISUALS } from "../components/visuals";
 import { NotFound } from "./NotFound";
+
+const SPOTLIGHTS = [
+  { slug: "audit-readiness", visual: VISUALS.security, badge: "NIST NVD" },
+  { slug: "it-asset-discovery", visual: VISUALS.discovery, badge: "Discovery" },
+  { slug: "change-management", visual: VISUALS.vivid, badge: "Blast radius" },
+  { slug: "build-a-cmdb", visual: VISUALS.runtime, badge: "Runtime truth" },
+] as const;
 
 export function UseCases() {
   return (
@@ -19,6 +27,30 @@ export function UseCases() {
         lede="Incidents, availability, change, migration, cloud, audit, configuration, a new CMDB, an acquisition, and asset discovery. Each page has the problem, what Virima does, and the figures Virima publishes. Or start from the seat you sit in."
       />
       <Section className="bg-white">
+        <SectionHeading
+          kicker="Featured"
+          title="Four jobs where the picture does the work."
+          lede="Audit evidence, asset discovery, change, and a CMDB you can promote into."
+        />
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {SPOTLIGHTS.map((spot) => {
+            const item = USE_CASES.find((entry) => entry.slug === spot.slug);
+            if (!item) return null;
+            return (
+              <Link key={item.slug} to={`/use-cases/${item.slug}`} className="card flex h-full flex-col overflow-hidden p-0 hover:border-pine/40">
+                <StudioFrame {...spot.visual} alt="" badge={spot.badge} flush aspect="4/3" />
+                <span className="flex flex-1 flex-col p-5">
+                  <span className="kicker">{item.nav}</span>
+                  <span className="mt-2 text-2xl font-semibold tracking-tight text-ink-950">{item.title}</span>
+                  <span className="mt-2 text-sm leading-relaxed text-ink-500">{item.problem}</span>
+                  <span className="mt-4 text-sm font-semibold text-pine">Open this use case</span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </Section>
+      <Section className="bg-[#F6F8FB]">
         <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">Start from a persona</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {PERSONAS.map((persona) => (
@@ -29,9 +61,10 @@ export function UseCases() {
           ))}
         </div>
       </Section>
-      <Section className="bg-[#F6F8FB]">
-        <div className="grid gap-4 md:grid-cols-2">
-          {USE_CASES.map((item) => (
+      <Section className="bg-white">
+        <SectionHeading kicker="More use cases" title="The rest of the operational list." />
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {USE_CASES.filter((item) => !SPOTLIGHTS.some((spot) => spot.slug === item.slug)).map((item) => (
             <Link key={item.slug} to={`/use-cases/${item.slug}`} className="card flex h-full flex-col p-5 hover:border-pine/40">
               <p className="kicker">{item.nav}</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">{item.title}</h2>

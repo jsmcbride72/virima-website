@@ -1,0 +1,141 @@
+import { useState } from "react";
+import { cx } from "../../lib/cx";
+
+const METRICS = ["Discovery Depth", "ViVID Visual Mapping", "Time to First Map", "Pricing Transparency"] as const;
+
+type Score = { label: string; fill: number };
+type Vendor = { name: string; scores: Score[] };
+
+const VIRIMA: Score[] = [
+  { label: "Agent, agentless, API", fill: 96 },
+  { label: "Six live views", fill: 98 },
+  { label: "~60 minutes", fill: 95 },
+  { label: "From $395/mo", fill: 94 },
+];
+
+const BOARDS: Record<string, Vendor[]> = {
+  "device42-servicenow": [
+    { name: "Virima", scores: VIRIMA },
+    {
+      name: "Device42",
+      scores: [
+        { label: "Agentless appliance", fill: 74 },
+        { label: "No ITSM overlay", fill: 18 },
+        { label: "Appliance project", fill: 36 },
+        { label: "Custom quote", fill: 34 },
+      ],
+    },
+    {
+      name: "ServiceNow",
+      scores: [
+        { label: "MID Server patterns", fill: 82 },
+        { label: "Visibility add-on", fill: 46 },
+        { label: "Module setup", fill: 30 },
+        { label: "Per module", fill: 24 },
+      ],
+    },
+  ],
+  "device42-bmc": [
+    { name: "Virima", scores: VIRIMA },
+    {
+      name: "Device42",
+      scores: [
+        { label: "Agentless appliance", fill: 74 },
+        { label: "No ITSM overlay", fill: 18 },
+        { label: "Appliance project", fill: 36 },
+        { label: "Custom quote", fill: 34 },
+      ],
+    },
+    {
+      name: "BMC Discovery",
+      scores: [
+        { label: "Robust, heavy setup", fill: 76 },
+        { label: "No ViVID", fill: 16 },
+        { label: "Long implementation", fill: 22 },
+        { label: "Enterprise quote", fill: 18 },
+      ],
+    },
+  ],
+  lansweeper: [
+    { name: "Virima", scores: VIRIMA },
+    {
+      name: "Lansweeper",
+      scores: [
+        { label: "Broad inventory", fill: 84 },
+        { label: "Redjack add-on", fill: 22 },
+        { label: "No service map", fill: 12 },
+        { label: "Not covered here", fill: 46 },
+      ],
+    },
+  ],
+  faddom: [
+    { name: "Virima", scores: VIRIMA },
+    {
+      name: "Faddom",
+      scores: [
+        { label: "Traffic-led, no agents", fill: 58 },
+        { label: "Flows, no CI overlay", fill: 48 },
+        { label: "Traffic map only", fill: 52 },
+        { label: "Not covered here", fill: 46 },
+      ],
+    },
+  ],
+};
+
+export function CompareScorecardVisual({ slug }: { slug: string }) {
+  const vendors = BOARDS[slug];
+  const [metric, setMetric] = useState(0);
+  if (!vendors) return null;
+
+  return (
+    <div className="min-w-0">
+      <p className="kicker">Scorecard</p>
+      <h2 className="mt-1 text-xl font-semibold tracking-tight text-ink-950 sm:text-2xl">Where the products actually separate.</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">
+        A relative reading of this comparison. Bar length summarizes that reading. It is not a third-party benchmark.
+      </p>
+      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+        <ul>
+          {METRICS.map((name, index) => {
+            const on = metric === index;
+            return (
+              <li key={name} className={cx("border-b border-line last:border-b-0", on && "bg-[#F6F8FB]")}>
+                <div className="flex flex-col gap-3 px-3 py-3 sm:flex-row sm:items-start sm:px-4">
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setMetric(index)}
+                    className="shrink-0 text-left sm:w-48 sm:pt-1"
+                  >
+                    <span className="text-sm font-semibold text-ink-950">{name}</span>
+                  </button>
+                  <div
+                    className="grid min-w-0 flex-1 gap-3"
+                    style={{ gridTemplateColumns: `repeat(${vendors.length}, minmax(0, 1fr))` }}
+                  >
+                    {vendors.map((vendor) => {
+                      const score = vendor.scores[index];
+                      const virima = vendor.name === "Virima";
+                      return (
+                        <div key={vendor.name} className="min-w-0">
+                          <p className={cx("truncate text-[11px] font-semibold", virima ? "text-[#116B34]" : "text-ink-700")}>{vendor.name}</p>
+                          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
+                            <div
+                              className={cx("h-full rounded-full", virima ? "bg-[#16A34A]" : "bg-[#0B1F3A]")}
+                              style={{ width: `${score.fill}%` }}
+                            />
+                          </div>
+                          <p className="mt-1 text-[11px] leading-snug text-ink-500">{score.label}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
