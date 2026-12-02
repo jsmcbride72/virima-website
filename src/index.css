@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper font-sans text-ink-950 antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid #07111f;
+  outline-offset: 3px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: #ffffff;
+}
+
+#main:focus {
+  outline: none;
+}
+
+::selection {
+  background: #c9f3df;
+  color: #07111f;
+}
+
+@layer components {
+  .kicker {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-pine;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-4 py-2 text-center text-sm font-semibold leading-tight transition-colors;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .btn-primary {
+    @apply btn bg-pine text-white hover:bg-pine-dark;
+  }
+
+  .btn-dark {
+    @apply btn border border-white/30 bg-white/5 text-white hover:bg-white/10;
+  }
+
+  .btn-line {
+    @apply btn border border-line bg-white text-ink-950 hover:border-ink-900/30 hover:bg-paper;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2.5 text-base text-ink-950 shadow-sm;
+  }
+
+  .field:focus {
+    border-color: #0e7c4f;
+    outline: 2px solid #07111f;
+    outline-offset: 1px;
+  }
+
+  .map-grid {
+    background-color: #f7f9fb;
+    background-image: radial-gradient(#d5dee8 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise,
+  .animate-dash {
+    animation: none !important;
+  }
+}
