@@ -1,11 +1,3 @@
-export const NAV = [
-  { to: "/platform", label: "Platform" },
-  { to: "/#solutions", label: "Use cases" },
-  { to: "/#integrations", label: "Integrations" },
-  { to: "/customers", label: "Customers" },
-  { to: "/pricing", label: "Pricing" },
-] as const;
-
 export const ROLES = [
   { value: "it-ops", label: "IT operations" },
   { value: "cmdb", label: "CMDB owner" },
@@ -92,7 +84,7 @@ export function assetRangeFromCount(assets: number): string {
 export const BUSINESS_PRO_POINTS = [
   "2,000 assets included, expandable to 6,000",
   "Discovery, CMDB, ViVID™ service mapping, and ITAM",
-  "No per-module fees and no per-seat license",
+  "No per-module fees, and no mid-contract cost spikes",
   "3 discovery app installations",
   "All integrations and the REST API",
   "Standard support and 3 hours of onboarding",
@@ -105,6 +97,8 @@ export const ENTERPRISE_POINTS = [
   "Dedicated implementation manager",
   "Priority support, same business day",
   "Private hosting or on-prem available",
+  "Multi-tenant portal",
+  "Pricing based on server operating systems and physical devices",
 ] as const;
 
 export type ComparisonRow = {
@@ -117,65 +111,96 @@ export const COMPARISON: { group: string; rows: ComparisonRow[] }[] = [
   {
     group: "Discovery",
     rows: [
-      {
-        feature: "Agentless, agent-based, and cloud discovery",
-        pro: "Included",
-        enterprise: "Included",
-      },
+      { feature: "Agentless, agent-based, and API discovery", pro: "Included", enterprise: "Included" },
       { feature: "Discovery app installations", pro: "3", enterprise: "Unlimited" },
-      { feature: "Hosted discovery app", pro: "Add-on", enterprise: "1 included" },
+      { feature: "Work-from-Anywhere hosted discovery app", pro: "Add-on", enterprise: "1 included" },
+      { feature: "Warranty collection", pro: "Included", enterprise: "Included" },
+      { feature: "Discovery connectors", pro: "Included", enterprise: "Included" },
     ],
   },
   {
-    group: "CMDB and ITAM",
+    group: "CMDB",
     rows: [
-      {
-        feature: "Native CMDB, normalization, and de-duplication",
-        pro: "Included",
-        enterprise: "Included",
-      },
+      { feature: "Native CMDB with normalization and business rules", pro: "Included", enterprise: "Included" },
       { feature: "1,000+ asset types", pro: "Included", enterprise: "Included" },
-      {
-        feature: "Hardware, software, licenses, and contracts",
-        pro: "Included",
-        enterprise: "Included",
-      },
-      {
-        feature: "Assets included",
-        pro: "2,000, up to 6,000",
-        enterprise: "Custom scale",
-      },
+      { feature: "Assets included", pro: "2,000, up to 6,000", enterprise: "Custom scale" },
+      { feature: "Overviews, pages, and saved filters", pro: "Included", enterprise: "Included" },
+      { feature: "Customize properties, types, relationships, statuses", pro: "Included", enterprise: "Included" },
+      { feature: "Attachments", pro: "Unlimited", enterprise: "Unlimited" },
+      { feature: "Federation across installations", pro: "Unlimited", enterprise: "Unlimited" },
+      { feature: "CI health scoring and lifecycle states", pro: "Included", enterprise: "Included" },
     ],
   },
   {
-    group: "ViVID service maps",
+    group: "ViVID maps",
     rows: [
-      {
-        feature: "Service, application, cloud, and network maps",
-        pro: "Included",
-        enterprise: "Included",
-      },
-      { feature: "Blast radius and impacted CIs", pro: "Included", enterprise: "Included" },
-      {
-        feature: "Incident and change overlay",
-        pro: "With a supported ITSM",
-        enterprise: "With a supported ITSM",
-      },
-      { feature: "Vulnerability overlay", pro: "Included", enterprise: "Included" },
+      { feature: "Business service map", pro: "Included", enterprise: "Included" },
+      { feature: "Application dependency map", pro: "Included", enterprise: "Included" },
+      { feature: "Communication view", pro: "Included", enterprise: "Included" },
+      { feature: "Cloud relationships", pro: "Included", enterprise: "Included" },
+      { feature: "Network device dependencies", pro: "Included", enterprise: "Included" },
+      { feature: "Service topology", pro: "Included", enterprise: "Included" },
     ],
   },
   {
-    group: "Platform",
+    group: "ViVID insights",
     rows: [
-      { feature: "ITSM sync and REST API", pro: "Included", enterprise: "Included" },
-      { feature: "SSO and MFA", pro: "Included", enterprise: "Included" },
+      { feature: "Blast radius", pro: "Included", enterprise: "Included" },
+      { feature: "CI incidents and changes", pro: "With a supported ITSM", enterprise: "With a supported ITSM" },
+      { feature: "Vulnerabilities (NIST NVD)", pro: "Included", enterprise: "Included" },
+      { feature: "Host down and impacted CIs", pro: "Included", enterprise: "Included" },
+    ],
+  },
+  {
+    group: "ITAM",
+    rows: [
+      { feature: "Hardware and software inventory", pro: "Included", enterprise: "Included" },
+      { feature: "Certificate management", pro: "Included", enterprise: "Included" },
+      { feature: "Software metering and license management", pro: "Included", enterprise: "Included" },
+      { feature: "Contracts, vendors, and IT finance", pro: "Included", enterprise: "Included" },
+      { feature: "Inventory and stockroom", pro: "Included", enterprise: "Included" },
+    ],
+  },
+  {
+    group: "Reporting",
+    rows: [
+      { feature: "Dashboards", pro: "Included", enterprise: "Included" },
+      { feature: "Report builder and report library", pro: "Included", enterprise: "Included" },
+      { feature: "Share and export", pro: "Included", enterprise: "Included" },
+    ],
+  },
+  {
+    group: "Workflows and automation",
+    rows: [
+      { feature: "Runbooks (event-triggered, CMDB-aware, no-code)", pro: "Included", enterprise: "Included" },
+      { feature: "Business rules", pro: "Included", enterprise: "Included" },
+    ],
+  },
+  {
+    group: "Integrations and API",
+    rows: [
+      { feature: "Bi-directional third-party ITSM", pro: "Included", enterprise: "Included" },
+      { feature: "Full REST API", pro: "Included", enterprise: "Included" },
+      { feature: "Bulk export", pro: "Included", enterprise: "Included" },
+    ],
+  },
+  {
+    group: "Admin and security",
+    rows: [
+      { feature: "SSO, MFA, advanced permissions, site branding", pro: "Included", enterprise: "Included" },
+      { feature: "Multi-tenant portal", pro: "—", enterprise: "Included" },
       { feature: "Private hosting or on-prem", pro: "—", enterprise: "Available" },
-      { feature: "Support", pro: "Standard", enterprise: "Priority" },
-      {
-        feature: "Implementation",
-        pro: "3 hours onboarding",
-        enterprise: "Dedicated manager",
-      },
+      { feature: "Dedicated hosted environment", pro: "—", enterprise: "Available" },
+    ],
+  },
+  {
+    group: "Support",
+    rows: [
+      { feature: "Availability commitment", pro: "99.999%", enterprise: "99.999%" },
+      { feature: "Support", pro: "Standard", enterprise: "Premium" },
+      { feature: "In-app support and feature requests", pro: "Included", enterprise: "Included" },
+      { feature: "Implementation", pro: "3 hours onboarding", enterprise: "Dedicated manager" },
+      { feature: "Assistance for global deployments", pro: "—", enterprise: "Included" },
     ],
   },
 ];
@@ -195,9 +220,9 @@ export const FAQS: { id: string; question: string; answer: string }[] = [
   },
   {
     id: "modules",
-    question: "Are there per-module or per-seat fees?",
+    question: "Are there per-module fees?",
     answer:
-      "No. Discovery, the CMDB, ViVID service mapping, and ITAM are in both plans. The team uses Virima under role-based permissions. You do not buy seats.",
+      "No. Discovery, the CMDB, ViVID service mapping, and ITAM are in both plans. Virima’s pricing is no per-module fees, and no cost spikes mid-contract.",
   },
   {
     id: "overage",
@@ -221,23 +246,9 @@ export const FAQS: { id: string; question: string; answer: string }[] = [
     id: "itsm",
     question: "Does Virima replace our ITSM?",
     answer:
-      "No. Virima feeds ServiceNow, Jira Service Management, Ivanti, HaloITSM, and the rest of the operational stack. Incidents, changes, and requests stay in the tools your teams already run.",
+      "Virima feeds and enriches your ITSM. Incidents, changes, and requests stay in ServiceNow, Jira Service Management, Ivanti, Halo ITSM, and the other platforms you already run. A native ITSM module is also available.",
   },
 ];
-
-export const INTEGRATIONS = [
-  { abbr: "SN", name: "ServiceNow" },
-  { abbr: "JSM", name: "Jira Service Management" },
-  { abbr: "IV", name: "Ivanti" },
-  { abbr: "HAL", name: "HaloITSM" },
-  { abbr: "AWS", name: "AWS" },
-  { abbr: "AZ", name: "Azure" },
-  { abbr: "GCP", name: "GCP" },
-  { abbr: "VM", name: "VMware" },
-  { abbr: "K8s", name: "Kubernetes" },
-  { abbr: "QL", name: "Qualys" },
-  { abbr: "TEN", name: "Tenable" },
-] as const;
 
 export const STORIES = [
   {
@@ -266,66 +277,45 @@ export const STORIES = [
 export const EMA_QUOTE =
   "With its ViVID interface, Virima uniquely combines machine-driven accuracy with human context — addressing critical visibility gaps no ITSM tool alone can solve.";
 
-export const SOLUTIONS = [
-  {
-    title: "IT Ops and CMDB",
-    lede: "For the team that owns the record and gets blamed when it is wrong.",
-    points: [
-      "Discovery that keeps a source on each attribute",
-      "A CMDB reconciled from scans, imports, and owners",
-      "Service maps a change board can actually open",
-    ],
-    href: "/free-trial",
-    cta: "See your first map",
-  },
-  {
-    title: "SecOps and vulnerability context",
-    lede: "Severity without the service behind it is a long list. The map puts findings on what they threaten.",
-    points: [
-      "Vulnerabilities drawn on the CIs and services they affect",
-      "Priority from the service, not from a detached score alone",
-      "Qualys and Tenable stay the scanners",
-    ],
-    href: "/platform#vivid",
-    cta: "See the overlay",
-  },
-  {
-    title: "Cloud and change impact",
-    lede: "Hybrid estates change faster than workshop diagrams. Blast radius belongs in the approval, not the postmortem.",
-    points: [
-      "AWS, Azure, GCP, VMware, and Kubernetes in discovery",
-      "Pending changes and impacted CIs on the same map",
-      "Your ITSM keeps the ticket; Virima shows the reach",
-    ],
-    href: "/platform#vivid",
-    cta: "Review change impact",
-  },
+export const MATURITY_PILLARS = [
+  "Discovery",
+  "Data quality",
+  "Service mapping",
+  "Governance",
+  "ITSM integration",
+  "AI-readiness",
 ] as const;
 
 export const MATURITY_QUESTIONS = [
   {
     id: "q1",
+    pillar: "Discovery",
     prompt: "How fresh is discovery on the estate you actually run?",
   },
   {
     id: "q2",
+    pillar: "Data quality",
     prompt: "Can you trace a CI attribute back to the source that asserted it?",
   },
   {
     id: "q3",
+    pillar: "Service mapping",
     prompt: "Are business services tied to the infrastructure that delivers them?",
   },
   {
     id: "q4",
+    pillar: "Governance",
     prompt: "Before a change is approved, can you see the blast radius?",
   },
   {
     id: "q5",
-    prompt: "Do vulnerabilities sit on the services they threaten?",
+    pillar: "ITSM integration",
+    prompt: "Does your ITSM receive reconciled CI data, rather than a periodic dump?",
   },
   {
     id: "q6",
-    prompt: "Does your ITSM receive reconciled CI data, rather than a periodic dump?",
+    pillar: "AI-readiness",
+    prompt: "Could an agent answer what exists, how it connects, and who owns it from the same record?",
   },
 ] as const;
 

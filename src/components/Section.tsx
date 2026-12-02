@@ -12,7 +12,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={cx("scroll-mt-20 py-14 sm:py-20", className)}>
-      <div className="mx-auto max-w-6xl px-4">{children}</div>
+      <div className="mx-auto max-w-7xl px-4">{children}</div>
     </section>
   );
 }
@@ -48,7 +48,7 @@ export function PageHero({
 }) {
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:py-14">
         <p className="kicker">{kicker}</p>
         <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-ink-950 sm:text-[2.75rem] sm:leading-[1.1]">
           {title}

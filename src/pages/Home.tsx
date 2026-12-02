@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { INTEGRATIONS, SOLUTIONS, STORIES } from "../content";
-import { Estimator } from "../components/Estimator";
+import { STORIES } from "../content";
 import { ArrowIcon, CheckIcon } from "../components/Icons";
-import { PriceCards } from "../components/PriceCards";
 import { ProofBar } from "../components/ProofBar";
 import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
@@ -15,106 +13,132 @@ const STEPS = [
   {
     id: "discover",
     title: "Discover",
-    summary: "Scan the estate and keep the source of every attribute.",
+    summary: "Scan the estate. Keep the source of every attribute.",
     points: [
-      "Agent-based discovery on Windows, Mac, and Linux, plus agentless scans where you already have access.",
-      "Cloud and API connectors for the control plane, not just the guests.",
-      "Each attribute keeps the source that asserted it, so conflicts get resolved instead of averaged away.",
+      "Agent-based discovery on Windows, macOS, and Linux, plus agentless scans with 140+ probes.",
+      "API discovery for AWS, Azure, VMware, and the rest of the control plane.",
+      "Scheduled and on-demand scans. Conflicts resolve by authority rules, not by whichever scan finished last.",
     ],
   },
   {
     id: "map",
     title: "Map",
-    summary: "Turn that inventory into a service someone can name.",
+    summary: "Your team names the service. ViVID draws what it depends on.",
     points: [
-      "Define a service once, in the product or from a CSV. ViVID draws the dependencies.",
-      "The map refreshes when the next scan lands. It is not a workshop poster.",
-      "Business, application, communication, cloud, and network views come from the same data.",
+      "Service definitions are set in the Virima UI or imported from CSV. They are not inferred.",
+      "Dependencies under that definition are built from discovery and refreshed as scans land.",
+      "Six views — business, application, communication, cloud, network, and topology — share one model.",
     ],
   },
   {
     id: "act",
     title: "Act",
-    summary: "Put incidents, changes, and vulnerabilities on that map.",
+    summary: "See incidents, changes, and NIST NVD findings on the map before the window.",
     points: [
-      "Blast radius shows up before the change window, not in the incident channel after it.",
+      "Blast radius is visible before approval, not in the incident channel after it.",
       "Open incidents and pending changes sit on the CIs they touch.",
-      "ServiceNow, Jira Service Management, Ivanti, and HaloITSM keep the workflow. Virima keeps the truth under it.",
+      "ServiceNow, Jira Service Management, and Ivanti keep the workflow. Virima keeps the truth under it.",
     ],
+  },
+] as const;
+
+const SCENARIOS = [
+  {
+    id: "change",
+    title: "A load-balancer change",
+    without: "The ticket is approved. Payments goes down three minutes later.",
+    with: "The CAB sees two services, a pending change, and three open incidents — and reschedules.",
+  },
+  {
+    id: "cpu",
+    title: "A high-CPU alert",
+    without: "An agent restarts the process in 40 seconds. Payments errors 90 seconds later.",
+    with: "The engineer sees the blast radius and overrides autonomous execution.",
+  },
+] as const;
+
+const STACK = ["ServiceNow", "Jira", "Ivanti", "Azure", "AWS", "Okta"] as const;
+
+const OUTCOMES = [
+  {
+    name: "Segra",
+    detail: "Fiber infrastructure across 10,000+ locations",
+    stats: ["37% decrease in Tier 1 ticket volume", "256 weekly discovery scans", "Automated routing to 18 IT departments"],
+  },
+  {
+    name: "Healthcare system",
+    detail: "Upper Midwest consolidation",
+    stats: ["7,000+ server configurations discovered", "2,000 applications", "150+ enterprise services mapped"],
+  },
+  {
+    name: "The Bancorp",
+    detail: "Keith Lee, VP Disaster Recovery and IT Risk",
+    stats: ["CMDB integrated into ITIL processes", "ServiceNow stays the system of workflow", "Virima supplies the runtime record"],
   },
 ] as const;
 
 export function Home() {
   const [tourOpen, setTourOpen] = useState(false);
   const [step, setStep] = useState(0);
+  const [scenario, setScenario] = useState<(typeof SCENARIOS)[number]["id"]>("change");
   const active = STEPS[step];
+  const scene = SCENARIOS.find((item) => item.id === scenario) ?? SCENARIOS[0];
 
   return (
     <>
       <Seo
         title="Virima — Trusted Runtime Truth for Agentic IT"
-        description="Automated IT discovery, CMDB, and ViVID service mapping, live in about 60 minutes. Business Pro is $395/mo with no per-module fees."
+        description="Know what you have, how it's connected, and what breaks before you change it. Discovery, CMDB, and ViVID service maps live in 60 minutes."
       />
-      <section className="bg-paper">
-        <div className="mx-auto grid max-w-6xl items-start gap-4 px-4 py-6 sm:py-10 lg:grid-cols-2 lg:gap-6 lg:py-12">
-          <div className="dark-surface relative overflow-hidden rounded-3xl bg-ink-950 px-5 py-7 text-white sm:px-8 sm:py-9">
-            <div
-              className="pointer-events-none absolute inset-0 opacity-70"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-                backgroundSize: "28px 28px",
-              }}
-            />
-            <div className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-pine/40 blur-3xl" />
-            <div className="relative">
-              <p className="inline-flex max-w-full items-start gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase leading-snug tracking-[0.08em] sm:items-center sm:text-[11px] sm:tracking-[0.12em]">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-mint sm:mt-0" aria-hidden="true" />
-                <span className="text-balance">Trusted Runtime Truth for Agentic IT</span>
-              </p>
-              <h1 className="mt-4 text-[1.7rem] font-semibold leading-[1.12] tracking-tight text-balance sm:text-4xl lg:text-[2.55rem]">
-                Automated IT Discovery, CMDB & Service Mapping—Live in 60 Minutes
-              </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80">
-                Know what exists, how it connects, and what a change will break—before you approve it. ViVID™ keeps that
-                picture current for your team and your agents.
-              </p>
-              <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                <Link to="/free-trial" className="btn-primary">
-                  See Your First Map in 60 Min
-                  <ArrowIcon />
-                </Link>
-                <button type="button" className="btn-dark" onClick={() => setTourOpen(true)}>
-                  Watch 2-Min ViVID Tour
-                </button>
-              </div>
-              <dl className="mt-7 grid grid-cols-3 gap-2 border-t border-white/10 pt-4">
-                <div>
-                  <dt className="text-[11px] text-white/70">First map</dt>
-                  <dd className="text-sm font-semibold">60 min</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] text-white/70">Business Pro</dt>
-                  <dd className="text-sm font-semibold">$395/mo</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] text-white/70">Per module</dt>
-                  <dd className="text-sm font-semibold">$0</dd>
-                </div>
-              </dl>
-              <p className="mt-4 text-xs text-white/75">SOC 2 Type 2 · ISO/IEC 27001 · ISO/IEC 27017</p>
+
+      <section className="bg-[#F6F8FB]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:py-14">
+          <div className="min-w-0">
+            <p className="inline-flex max-w-full items-center gap-2 rounded-full bg-pine-soft px-3 py-1.5 text-xs font-semibold text-pine">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]" aria-hidden="true" />
+              <span>Discovery · CMDB · ViVID™ Service Maps</span>
+            </p>
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-700 sm:text-xs">
+              — Trusted Runtime Truth for Agentic IT
+            </p>
+            <h1 className="mt-3 text-[1.85rem] font-semibold leading-[1.12] tracking-tight text-ink-950 text-balance sm:text-4xl lg:text-[2.7rem]">
+              Know what you have, how it's connected, and <span className="text-[#16A34A]">what breaks</span> before you change it.
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-700 sm:text-[17px]">
+              Automated discovery, CMDB, and ViVID™ service maps—live in your environment in 60 minutes, feeding ServiceNow, Jira, and Ivanti.
+            </p>
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              <Link to="/free-trial" className="btn-primary">
+                See Your First Map in 60 Min
+                <ArrowIcon />
+              </Link>
+              <button type="button" className="btn-line" onClick={() => setTourOpen(true)}>
+                <span aria-hidden="true">▶</span> Watch 2-Min ViVID Tour
+              </button>
             </div>
+            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-semibold text-ink-700 sm:text-sm">
+              <li className="inline-flex items-center gap-1.5">
+                <CheckIcon className="h-4 w-4 text-pine" /> SOC 2 Type 2
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <CheckIcon className="h-4 w-4 text-pine" /> ISO 27001 / 27017
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <CheckIcon className="h-4 w-4 text-pine" /> From $395/mo
+              </li>
+            </ul>
           </div>
           <VividMap />
         </div>
       </section>
+
       <ProofBar />
 
-      <Section id="problem" className="bg-paper">
+      <Section id="problem" className="bg-[#F6F8FB]">
         <SectionHeading
           kicker="The problem"
-          title="Stale CMDBs break agentic IT."
-          lede="An agent, a change board, and the person on call all need the same picture: what exists, how it connects, what changed, and who owns it. A record from last quarter cannot tell them."
+          title="Stale CMDBs and blind changes."
+          lede="An agent, a change board, and the person on call need the same picture: what exists, how it connects, what changed, and who owns it. A record from last quarter cannot tell them."
         />
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           <article className="card p-5">
@@ -125,12 +149,12 @@ export function Home() {
               <li>No relationship to a business service</li>
             </ul>
           </article>
-          <article className="rounded-2xl bg-ink-950 p-5 text-white">
-            <h3 className="text-sm font-semibold text-white/70">What runtime is doing</h3>
-            <ul className="mt-3 space-y-2 text-sm">
+          <article className="card border-pine/30 bg-pine-soft p-5">
+            <h3 className="text-sm font-semibold text-pine">What runtime is doing</h3>
+            <ul className="mt-3 space-y-2 text-sm text-ink-900">
               <li>Same host, new image last night</li>
               <li>Serves Consumer Lending</li>
-              <li>A pending change reaches 4 CIs</li>
+              <li>A pending change reaches the payments path</li>
             </ul>
           </article>
         </div>
@@ -155,21 +179,13 @@ export function Home() {
             </article>
           ))}
         </div>
-        <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-          <Link to="/maturity" className="btn-primary">
-            CMDB maturity quick-check
-          </Link>
-          <Link to="/platform" className="btn-line">
-            How the platform closes the gap
-          </Link>
-        </div>
       </Section>
 
       <Section id="how-it-works" className="bg-white">
         <SectionHeading
           kicker="How it works"
           title="Discover. Map. Act."
-          lede="One path from a scan to a service map you can use in a change window. The first map is the point of the 60 minutes."
+          lede="One path from a scan to a service map a change window can use. The first map is the point of the 60 minutes."
         />
         <div className="mt-8 grid gap-2 md:grid-cols-3" role="group" aria-label="Discover, map, act">
           {STEPS.map((item, index) => (
@@ -180,7 +196,7 @@ export function Home() {
               onClick={() => setStep(index)}
               className={cx(
                 "rounded-2xl border px-4 py-3 text-left",
-                step === index ? "border-pine bg-pine-soft shadow-sm" : "border-line bg-paper",
+                step === index ? "border-pine bg-pine-soft shadow-sm" : "border-line bg-[#F6F8FB]",
               )}
             >
               <span className="font-mono text-[11px] text-pine">0{index + 1}</span>
@@ -189,7 +205,7 @@ export function Home() {
             </button>
           ))}
         </div>
-        <div className="mt-4 grid gap-6 rounded-3xl border border-line bg-paper p-5 sm:p-6 lg:grid-cols-2" aria-live="polite">
+        <div className="mt-4 grid gap-6 rounded-3xl border border-line bg-[#F6F8FB] p-5 sm:p-6 lg:grid-cols-2" aria-live="polite">
           <div>
             <h3 className="text-2xl font-semibold tracking-tight">{active.title}</h3>
             <ul className="mt-4 space-y-3">
@@ -205,113 +221,143 @@ export function Home() {
         </div>
       </Section>
 
-      <Section id="integrations" className="bg-paper">
+      <Section id="vivid" className="bg-[#F6F8FB]">
         <SectionHeading
-          kicker="Integrations"
-          title="Works with the stack you already run."
-          lede="These are connectors, not customers. Virima feeds your ITSM, cloud platforms, and scanners. It does not replace them."
+          kicker="Interactive ViVID moment"
+          title="Click a CI. See the blast radius."
+          lede="Open incidents, pending changes, and NIST NVD findings sit on the service — not in a spreadsheet that forgot the service. No form required. Try the map above, or read the two situations ViVID is built for."
         />
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {INTEGRATIONS.map((item) => (
-            <li key={item.name} className="flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-paper font-mono text-[10px] font-medium text-ink-700">
-                {item.abbr}
-              </span>
-              <span className="text-sm font-semibold">{item.name}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-500">
-          The same sync pattern covers other ITSM tools teams already run, including Hornbill, TeamDynamix, and Xurrent.
-          Incident and change overlays need one of the supported ITSM connections.
-        </p>
-      </Section>
-
-      <Section id="solutions" className="bg-white">
-        <SectionHeading
-          kicker="Use cases"
-          title="Three jobs. One runtime picture."
-          lede="IT operations, security, and change each feel the stale CMDB differently. They should not need three products to fix it."
-        />
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {SOLUTIONS.map((item, index) => (
-            <article key={item.title} className="card flex h-full flex-col p-5">
-              <p className="font-mono text-[11px] text-pine">0{index + 1}</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.lede}</p>
-              <ul className="mt-4 space-y-2 text-sm">
-                {item.points.map((point) => (
-                  <li key={point} className="flex gap-2">
-                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link to={item.href} className="btn-line mt-auto w-full pt-5">
-                {item.cta}
-              </Link>
-            </article>
+        <div className="mt-8 grid gap-3 md:grid-cols-2">
+          {SCENARIOS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={scenario === item.id}
+              onClick={() => setScenario(item.id)}
+              className={cx(
+                "rounded-2xl border px-4 py-3 text-left text-sm font-semibold",
+                scenario === item.id ? "border-pine bg-white shadow-card" : "border-line bg-white",
+              )}
+            >
+              {item.title}
+            </button>
           ))}
         </div>
-      </Section>
-
-      <Section id="pricing-preview" className="bg-paper">
-        <SectionHeading
-          kicker="Pricing"
-          title="Public price. No per-module fees."
-          lede="Business Pro is $395 a month, $4,740 a year, for up to 2,000 assets. Discovery, CMDB, and ViVID™ mapping are included. Enterprise is a custom quote."
-        />
-        <div className="mt-8">
-          <PriceCards compact />
+        <div className="mt-3 grid gap-3 md:grid-cols-2" aria-live="polite">
+          <article className="card p-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-500">Without ViVID</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-900">{scene.without}</p>
+          </article>
+          <article className="card border-pine/30 bg-pine-soft p-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine">With ViVID</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-900">{scene.with}</p>
+          </article>
         </div>
-        <div className="mt-4">
-          <Estimator compact />
-        </div>
-      </Section>
-
-      <Section id="customers-preview" className="bg-white">
-        <SectionHeading
-          kicker="Customer proof"
-          title="Named teams. Published words."
-          lede="The Bancorp and Hexagon sit with the other teams Virima is public about. The quotes below are the ones those teams and EMA put their names on."
-        />
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {STORIES.map((story) => (
-            <figure key={story.name} className="card flex h-full flex-col p-5">
-              <blockquote className="text-sm leading-relaxed text-ink-900">“{story.quote}”</blockquote>
-              <figcaption className="mt-4 border-t border-line pt-3">
-                <p className="text-sm font-semibold">{story.name}</p>
-                <p className="text-sm text-ink-500">{story.role}</p>
-              </figcaption>
-              <p className="mt-3 text-sm leading-relaxed text-ink-500">
-                <span className="font-semibold text-ink-950">What it shows. </span>
-                {story.outcome}
-              </p>
-            </figure>
-          ))}
-        </div>
-        <Link to="/customers" className="btn-line mt-5">
-          Ratings, EMA quote, and stories
+        <Link to="/platform/vivid" className="btn-line mt-5">
+          How ViVID service mapping works
         </Link>
       </Section>
 
-      <section className="bg-paper px-4 pb-14 sm:pb-20">
-        <div className="dark-surface mx-auto max-w-6xl rounded-3xl bg-ink-950 px-5 py-8 text-white sm:px-10 sm:py-12">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mint">Start</p>
+      <Section id="integrations" className="bg-white">
+        <SectionHeading
+          kicker="Works with your stack"
+          title="Virima feeds the tools you already run."
+          lede="ServiceNow, Jira, Ivanti, Azure, AWS, and Okta stay in place. Virima adds discovery, the CMDB, and the map. It does not replace your ITSM. A native ITSM module is also available."
+        />
+        <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          {STACK.map((name) => (
+            <li key={name} className="card grid min-h-16 place-items-center px-3 text-center text-sm font-semibold text-ink-950">
+              {name}
+            </li>
+          ))}
+        </ul>
+        <Link to="/integrations" className="btn-line mt-5">
+          Browse the integrations directory
+        </Link>
+      </Section>
+
+      <Section id="customers" className="bg-[#F6F8FB]">
+        <SectionHeading
+          kicker="Named customer outcomes"
+          title="Results with the names attached."
+          lede="Hexagon appears as a logo. These three are the published stories: what changed, in the customer’s own environment."
+        />
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {OUTCOMES.map((item) => (
+            <article key={item.name} className="card flex h-full flex-col p-5">
+              <h3 className="text-xl font-semibold tracking-tight">{item.name}</h3>
+              <p className="mt-1 text-sm text-ink-500">{item.detail}</p>
+              <ul className="mt-4 space-y-2 text-sm">
+                {item.stats.map((stat) => (
+                  <li key={stat} className="flex gap-2">
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
+                    <span>{stat}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <figure className="card mt-4 p-5">
+          <blockquote className="text-sm leading-relaxed text-ink-900">“{STORIES[0].quote}”</blockquote>
+          <figcaption className="mt-3 text-sm">
+            <span className="font-semibold">{STORIES[0].name}</span>
+            <span className="text-ink-500"> · {STORIES[0].role}</span>
+          </figcaption>
+        </figure>
+        <Link to="/customers" className="btn-line mt-5">
+          Customers, reviews, and certifications
+        </Link>
+      </Section>
+
+      <Section id="pricing" className="bg-white">
+        <SectionHeading
+          kicker="Pricing"
+          title="Transparent pricing. No per-module fees."
+          lede="Business Pro is $395 a month, $4,740 a year, for 2,000 assets. Discovery, CMDB, ViVID™ service mapping, and ITAM are in that price. There is no per-module fee and no mid-contract cost spike for turning a capability on."
+        />
+        <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <article className="rounded-3xl border-2 border-pine bg-white p-6 shadow-card">
+            <p className="kicker">Business Pro</p>
+            <p className="mt-3 flex items-end gap-1">
+              <span className="text-5xl font-semibold tracking-tight">$395</span>
+              <span className="mb-1 text-lg font-medium text-ink-500">/mo</span>
+            </p>
+            <p className="mt-1 text-sm font-medium text-ink-700">$4,740/yr · 2,000 assets included</p>
+            <Link to="/pricing" className="btn-line mt-5">
+              See all plans
+            </Link>
+          </article>
+          <article className="card p-6">
+            <p className="kicker">Enterprise</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">Custom</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-500">
+              Pricing is based on server operating systems and physical devices. Private hosting, a multi-tenant portal, and a dedicated implementation manager are on this tier.
+            </p>
+            <Link to="/demo?focus=pricing" className="btn-line mt-5">
+              Request a quote
+            </Link>
+          </article>
+        </div>
+      </Section>
+
+      <section className="dark-surface bg-ink-950 text-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mint">60 minutes</p>
           <h2 className="mt-2 max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            See your first map before you sign anything.
+            Your first dependency map in 60 minutes
           </h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/80">
-            A discovery pass and a ViVID™ view in about 60 minutes. Bring an engineer. Keep your ITSM.
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-white/75">
+            A discovery pass and a ViVID™ view, in about 60 minutes. Bring an engineer. Keep your ITSM.
           </p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             <Link to="/free-trial" className="btn-primary">
-              See Your First Map in 60 Min
+              See Your First Map
               <ArrowIcon />
             </Link>
-            <Link to="/demo" className="btn-dark">
-              Schedule a demo
-            </Link>
+            <button type="button" className="btn-dark" onClick={() => setTourOpen(true)}>
+              Watch 2-Min ViVID Tour
+            </button>
           </div>
         </div>
       </section>
@@ -349,15 +395,16 @@ function StepArt({ id }: { id: (typeof STEPS)[number]["id"] }) {
   if (id === "map") {
     return (
       <div className="rounded-2xl border border-line bg-white p-4">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">Service map</p>
-        <svg viewBox="0 0 320 160" className="mt-3 h-40 w-full" aria-hidden="true">
-          <line x1="60" y1="80" x2="160" y2="40" stroke="#C5D0DC" strokeWidth="2" />
-          <line x1="160" y1="40" x2="260" y2="80" stroke="#C5D0DC" strokeWidth="2" />
-          <line x1="160" y1="40" x2="160" y2="120" stroke="#0E7C4F" strokeWidth="2" />
-          <circle cx="60" cy="80" r="16" fill="#07111F" />
-          <circle cx="160" cy="40" r="16" fill="#0E7C4F" />
-          <circle cx="260" cy="80" r="16" fill="#fff" stroke="#07111F" strokeWidth="2" />
-          <circle cx="160" cy="120" r="16" fill="#fff" stroke="#0E7C4F" strokeWidth="2" />
+        <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">Service definition</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">Defined in the UI or by CSV import. Dependencies underneath are discovered.</p>
+        <svg viewBox="0 0 320 140" className="mt-3 h-32 w-full" aria-hidden="true">
+          <path d="M60 70 C110 70 110 36 160 36" fill="none" stroke="#16A34A" strokeWidth="2" />
+          <path d="M160 36 C210 36 210 70 260 70" fill="none" stroke="#C5D0DC" strokeWidth="2" />
+          <path d="M160 36 C160 70 160 90 160 108" fill="none" stroke="#16A34A" strokeWidth="2" />
+          <circle cx="60" cy="70" r="14" fill="#07111F" />
+          <circle cx="160" cy="36" r="14" fill="#16A34A" />
+          <circle cx="260" cy="70" r="14" fill="#fff" stroke="#07111F" strokeWidth="2" />
+          <circle cx="160" cy="108" r="14" fill="#fff" stroke="#16A34A" strokeWidth="2" />
         </svg>
         <p className="text-center text-xs text-ink-500">Lending → app-srv-03 → database, queue, payments</p>
       </div>
@@ -367,11 +414,11 @@ function StepArt({ id }: { id: (typeof STEPS)[number]["id"] }) {
     <div className="rounded-2xl border border-line bg-white p-4">
       <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">Before approval</p>
       <div className="mt-3 rounded-xl bg-ink-950 p-4 text-white">
-        <p className="text-xs text-white/70">CHG-1048 · pending</p>
-        <p className="mt-1 text-base font-semibold">Patch app-srv-03 image</p>
-        <p className="mt-3 text-sm text-mint">Blast radius known · 4 CIs in this sample</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">Blast radius</p>
+        <p className="mt-1 text-base font-semibold">app-srv-03</p>
+        <p className="mt-2 text-sm text-rose-200">12 impacted services · 2 open incidents · 1 pending change</p>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-ink-500">The change board sees the reach before the window, not after the page.</p>
+      <p className="mt-3 text-xs leading-relaxed text-ink-500">Sample counts from the ViVID card. The change board sees them before the window.</p>
     </div>
   );
 }
