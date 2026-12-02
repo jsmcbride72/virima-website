@@ -14,11 +14,11 @@ module.exports = {
         paper: "#F4F6F8",
         line: "#E2E8EF",
         pine: {
-          DEFAULT: "#0E7C4F",
-          dark: "#0B6540",
-          soft: "#E5F6ED",
+          DEFAULT: "#15803D",
+          dark: "#116B34",
+          soft: "#E8F8EE",
         },
-        mint: "#8EEDC4",
+        mint: "#10B981",
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07111F" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Virima delivers Trusted Runtime Truth for agentic IT: automated discovery, CMDB, and ViVID service mapping live in about 60 minutes. Business Pro is $395/mo."
@@ -52,6 +52,15 @@
       <input name="q5" />
       <input name="q6" />
       <input name="score" />
+    </form>
+    <form name="contact" method="POST" netlify netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <input name="company" />
+      <input name="role" />
+      <textarea name="message"></textarea>
     </form>
   </body>
 </html>

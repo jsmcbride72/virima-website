@@ -15,12 +15,12 @@ export function Maturity() {
     <>
       <Seo
         title="CMDB maturity quick-check | Virima"
-        description="Six questions on discovery freshness, ownership, service maps, blast radius, vulnerabilities, and ITSM sync. No company-size gate."
+        description="A six-question teaser for Virima’s CMDB maturity assessment: 27 questions, 6 pillars, 72 points. Discovery, data quality, service mapping, governance, ITSM integration, and AI-readiness."
       />
       <PageHero
         kicker="CMDB quick-check"
-        title="How much would you trust this CMDB tomorrow morning?"
-        lede="Six questions. Gap means you would not bet a change window on it. Solid means you would. Partial is the honest middle. You’ll see a score before you send it."
+        title="Six pillars. A five-minute read on whether the CMDB is ready."
+        lede="Virima’s full CMDB Maturity Assessment is 27 questions across 6 pillars — discovery, data quality, service mapping, governance, ITSM integration, and AI-readiness — scored out of 72 points in about five or six minutes. This page is the unscored-style teaser: one question per pillar, so you can see the shape of the gap before a longer pass."
       />
       <section className="bg-paper">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:py-14">
@@ -61,6 +61,7 @@ export function Maturity() {
                 <li key={question.id}>
                   <fieldset>
                     <legend className="text-sm font-semibold text-ink-950">
+                      <span className="mr-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-pine">{question.pillar}</span>
                       {index + 1}. {question.prompt}
                     </legend>
                     <div className="mt-2 grid grid-cols-3 gap-2">

@@ -26,7 +26,7 @@ const STEPS = [
   {
     id: "change",
     title: "Blast radius before the window",
-    body: "CHG-1048 is a pending image patch. Amber marks the CIs it reaches. That is the conversation for the change board — four CIs in this sample, known before approval.",
+    body: "The blast-radius card names impacted services, open incidents, and the pending change on the CI you select. Amber marks the path. That is the conversation for the change board — known before approval.",
     vuln: false,
     change: true,
   },

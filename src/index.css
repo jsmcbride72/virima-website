@@ -48,7 +48,7 @@ body {
   }
 
   .btn-primary {
-    @apply btn bg-pine text-white hover:bg-pine-dark;
+    @apply btn bg-pine text-white shadow-sm hover:bg-pine-dark;
   }
 
   .btn-dark {

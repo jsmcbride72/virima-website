@@ -1,143 +1,249 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { cx } from "../lib/cx";
 import { useMedia } from "../lib/useMedia";
 
-type NodeId = "lending" | "appsrv" | "db" | "pay" | "identity" | "queue" | "edge";
+type NodeId =
+  | "lending"
+  | "lb"
+  | "appsrv"
+  | "db"
+  | "pay"
+  | "identity"
+  | "queue"
+  | "edge"
+  | "cache";
 
-type TopologyNode = {
+type Tone = "green" | "blue" | "amber" | "red";
+type IconName = "service" | "lb" | "server" | "db" | "pay" | "id" | "queue" | "k8s" | "cache";
+
+type MapNode = {
   id: NodeId;
   label: string;
   short: string;
   kind: string;
-  owner: string;
-  environment: string;
-  blurb: string;
-  vulns: { severity: string; note: string }[];
+  tone: Tone;
+  icon: IconName;
+  incident?: boolean;
+  pendingChange?: boolean;
+  vuln?: boolean;
+  impacted: NodeId[];
+  blast: { services: number; incidents: number; changes: number; summary: string };
 };
 
-const NODES: TopologyNode[] = [
+const NODES: MapNode[] = [
   {
     id: "lending",
     label: "Consumer Lending",
     short: "Lending",
     kind: "Business service",
-    owner: "Retail banking",
-    environment: "Production",
-    blurb: "The service this sample is drawn around. Infrastructure hangs under a name the business recognizes.",
-    vulns: [],
+    tone: "green",
+    icon: "service",
+    incident: true,
+    impacted: ["lending", "lb", "appsrv", "db", "queue", "pay"],
+    blast: { services: 6, incidents: 2, changes: 1, summary: "The business service this sample is drawn around." },
+  },
+  {
+    id: "lb",
+    label: "lb-edge-01",
+    short: "lb-edge",
+    kind: "Load balancer",
+    tone: "green",
+    icon: "lb",
+    pendingChange: true,
+    impacted: ["lb", "lending", "appsrv", "pay"],
+    blast: { services: 4, incidents: 1, changes: 1, summary: "Front door for Consumer Lending. A change here reaches payments." },
   },
   {
     id: "appsrv",
     label: "app-srv-03",
     short: "app-srv-03",
     kind: "Application server",
-    owner: "Lending platform",
-    environment: "Production · us-east",
-    blurb: "Runs the lending API. The sample pending change starts here.",
-    vulns: [
-      { severity: "Critical", note: "Sample finding on the host image." },
-      { severity: "High", note: "Sample finding on the proxy in front of this node." },
-    ],
+    tone: "red",
+    icon: "server",
+    incident: true,
+    pendingChange: true,
+    vuln: true,
+    impacted: ["lending", "lb", "appsrv", "db", "queue", "pay", "identity"],
+    blast: {
+      services: 12,
+      incidents: 2,
+      changes: 1,
+      summary: "Pending image patch. Lending, payments, the database, and the queue sit inside this radius.",
+    },
   },
   {
     id: "db",
     label: "db-core-01",
     short: "db-core",
     kind: "Database",
-    owner: "Lending platform",
-    environment: "Production",
-    blurb: "System of record for applications. It sits inside the sample blast radius.",
-    vulns: [{ severity: "Medium", note: "Sample finding on the database engine." }],
+    tone: "blue",
+    icon: "db",
+    vuln: true,
+    impacted: ["db", "appsrv", "lending", "queue"],
+    blast: { services: 3, incidents: 0, changes: 1, summary: "System of record for applications. Inside the app-server radius." },
   },
   {
     id: "pay",
     label: "pay-gateway",
     short: "payments",
     kind: "Integration",
-    owner: "Payments",
-    environment: "Production",
-    blurb: "External authorization hop. A change on the app server reaches it.",
-    vulns: [],
+    tone: "amber",
+    icon: "pay",
+    pendingChange: true,
+    impacted: ["pay", "appsrv", "lending"],
+    blast: { services: 2, incidents: 1, changes: 0, summary: "External authorization hop reached by the app server." },
   },
   {
     id: "identity",
     label: "id-broker",
     short: "identity",
-    kind: "Integration",
-    owner: "Identity",
-    environment: "Production",
-    blurb: "OIDC broker. On the map, and outside the sample blast radius.",
-    vulns: [],
+    kind: "Identity",
+    tone: "blue",
+    icon: "id",
+    impacted: ["identity", "appsrv", "lb"],
+    blast: { services: 2, incidents: 0, changes: 0, summary: "OIDC broker. On the map, outside the sample change window." },
   },
   {
     id: "queue",
     label: "msg-queue",
     short: "queue",
-    kind: "Platform",
-    owner: "Lending platform",
-    environment: "Production",
-    blurb: "Async jobs for decisions and notices. Inside the sample blast radius.",
-    vulns: [],
+    kind: "Queue",
+    tone: "amber",
+    icon: "queue",
+    pendingChange: true,
+    impacted: ["queue", "appsrv", "db"],
+    blast: { services: 3, incidents: 1, changes: 1, summary: "Async jobs for decisions and notices." },
   },
   {
     id: "edge",
     label: "k8s-edge",
     short: "k8s-edge",
     kind: "Platform",
-    owner: "Platform engineering",
-    environment: "Production",
-    blurb: "Ingress for the cluster that hosts app-srv-03. Outside the sample blast radius.",
-    vulns: [],
+    tone: "green",
+    icon: "k8s",
+    vuln: true,
+    impacted: ["edge", "appsrv", "cache"],
+    blast: { services: 5, incidents: 0, changes: 1, summary: "Ingress for the cluster that hosts app-srv-03." },
+  },
+  {
+    id: "cache",
+    label: "cache-01",
+    short: "cache",
+    kind: "Cache",
+    tone: "blue",
+    icon: "cache",
+    impacted: ["cache", "edge"],
+    blast: { services: 1, incidents: 0, changes: 0, summary: "Session cache. Outside the sample app-server radius." },
   },
 ];
 
 const EDGES: [NodeId, NodeId][] = [
+  ["lending", "lb"],
   ["lending", "appsrv"],
+  ["lb", "appsrv"],
   ["appsrv", "db"],
-  ["appsrv", "pay"],
   ["appsrv", "queue"],
+  ["appsrv", "pay"],
   ["appsrv", "identity"],
-  ["edge", "appsrv"],
+  ["appsrv", "edge"],
+  ["edge", "cache"],
+  ["db", "queue"],
+  ["identity", "lb"],
 ];
 
-const IMPACTED = new Set<NodeId>(["lending", "appsrv", "db", "pay", "queue"]);
-
 const DESKTOP: Record<NodeId, { x: number; y: number }> = {
-  lending: { x: 16, y: 28 },
-  appsrv: { x: 42, y: 48 },
-  db: { x: 68, y: 22 },
-  pay: { x: 86, y: 46 },
-  identity: { x: 16, y: 74 },
-  queue: { x: 44, y: 78 },
-  edge: { x: 72, y: 74 },
+  lending: { x: 18, y: 30 },
+  lb: { x: 38, y: 14 },
+  identity: { x: 16, y: 56 },
+  appsrv: { x: 40, y: 46 },
+  db: { x: 16, y: 82 },
+  queue: { x: 40, y: 78 },
+  pay: { x: 60, y: 82 },
+  edge: { x: 58, y: 18 },
+  cache: { x: 74, y: 84 },
 };
 
 const MOBILE: Record<NodeId, { x: number; y: number }> = {
-  lending: { x: 50, y: 12 },
-  appsrv: { x: 50, y: 32 },
-  db: { x: 24, y: 52 },
-  pay: { x: 76, y: 52 },
-  identity: { x: 24, y: 76 },
-  queue: { x: 50, y: 76 },
-  edge: { x: 76, y: 76 },
+  lending: { x: 50, y: 11 },
+  lb: { x: 20, y: 30 },
+  appsrv: { x: 78, y: 30 },
+  identity: { x: 20, y: 52 },
+  db: { x: 50, y: 50 },
+  pay: { x: 80, y: 52 },
+  queue: { x: 22, y: 74 },
+  edge: { x: 50, y: 74 },
+  cache: { x: 78, y: 74 },
 };
 
-const NODE_MAP = Object.fromEntries(NODES.map((node) => [node.id, node])) as Record<NodeId, TopologyNode>;
+const NODE_MAP = Object.fromEntries(NODES.map((node) => [node.id, node])) as Record<NodeId, MapNode>;
 
-function neighbors(id: NodeId): string[] {
-  const names = new Set<string>();
-  for (const [from, to] of EDGES) {
-    if (from === id) names.add(NODE_MAP[to].label);
-    if (to === id) names.add(NODE_MAP[from].label);
-  }
-  return [...names];
+const TONE: Record<Tone, { box: string; icon: string }> = {
+  green: { box: "border-emerald-500 bg-emerald-50", icon: "text-emerald-600" },
+  blue: { box: "border-sky-500 bg-sky-50", icon: "text-sky-600" },
+  amber: { box: "border-amber-500 bg-amber-50", icon: "text-amber-600" },
+  red: { box: "border-red-500 bg-red-50", icon: "text-red-600" },
+};
+
+function curve(from: { x: number; y: number }, to: { x: number; y: number }) {
+  const mx = (from.x + to.x) / 2;
+  const my = (from.y + to.y) / 2;
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const ox = (-dy / len) * 6;
+  const oy = (dx / len) * 6;
+  return `M ${from.x} ${from.y} Q ${mx + ox} ${my + oy} ${to.x} ${to.y}`;
+}
+
+function NodeGlyph({ name }: { name: IconName }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+      {name === "service" ? <path {...common} d="M12 3.5 19 7.5v9L12 20.5 5 16.5v-9L12 3.5zM12 8v5" /> : null}
+      {name === "lb" ? <path {...common} d="M5 7h14M7 7v4a5 5 0 0 0 10 0V7M12 16v4M8 20h8" /> : null}
+      {name === "server" ? <path {...common} d="M5 6h14v4H5zM5 14h14v4H5zM8 8h.1M8 16h.1" /> : null}
+      {name === "db" ? <path {...common} d="M6 7c0-1.7 2.7-3 6-3s6 1.3 6 3-2.7 3-6 3-6-1.3-6-3zm12 0v10c0 1.7-2.7 3-6 3s-6-1.3-6-3V7m12 5c0 1.7-2.7 3-6 3s-6-1.3-6-3" /> : null}
+      {name === "pay" ? <path {...common} d="M5 8h14v9H5zM5 11h14M8 14h3" /> : null}
+      {name === "id" ? <path {...common} d="M12 12a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-6 7.5a6 6 0 0 1 12 0" /> : null}
+      {name === "queue" ? <path {...common} d="M7 7h10M7 12h10M7 17h6" /> : null}
+      {name === "k8s" ? <path {...common} d="M12 4 5 8v8l7 4 7-4V8l-7-4zM12 12l7-4M12 12v8M12 12 5 8" /> : null}
+      {name === "cache" ? <path {...common} d="M7 8h10l-1 9H8L7 8zm2 0V6h6v2" /> : null}
+    </svg>
+  );
+}
+
+function BlastCard({ node, className }: { node: MapNode; className?: string }) {
+  return (
+    <aside className={cx("rounded-2xl bg-ink-950 p-3.5 text-white shadow-[0_18px_40px_rgba(7,17,31,0.28)]", className)}>
+      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">Blast radius</p>
+      <p className="mt-1 truncate text-base font-semibold tracking-tight">{node.label}</p>
+      <ul className="mt-3 space-y-1.5 text-[12px] font-semibold leading-tight">
+        <li className="flex items-center gap-2 rounded-lg bg-rose-500/15 px-2 py-1.5 text-rose-100">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden="true" />
+          {node.blast.services} impacted {node.blast.services === 1 ? "service" : "services"}
+        </li>
+        <li className="flex items-center gap-2 rounded-lg bg-amber-400/15 px-2 py-1.5 text-amber-100">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" aria-hidden="true" />
+          {node.blast.incidents} open {node.blast.incidents === 1 ? "incident" : "incidents"}
+        </li>
+        <li className="flex items-center gap-2 rounded-lg bg-sky-400/15 px-2 py-1.5 text-sky-100">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" aria-hidden="true" />
+          {node.blast.changes} pending {node.blast.changes === 1 ? "change" : "changes"}
+        </li>
+      </ul>
+      <Link to="/platform/vivid" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-mint hover:text-white">
+        View full impact →
+      </Link>
+    </aside>
+  );
 }
 
 export function VividMap({
   className,
   density = "full",
   initialSelected = "appsrv",
-  initialVuln = false,
+  initialVuln = true,
   initialChange = true,
 }: {
   className?: string;
@@ -149,178 +255,164 @@ export function VividMap({
   const narrow = useMedia("(max-width: 767px)");
   const positions = narrow ? MOBILE : DESKTOP;
   const [selectedId, setSelectedId] = useState<NodeId>(initialSelected);
+  const [deps, setDeps] = useState(true);
   const [vuln, setVuln] = useState(initialVuln);
   const [change, setChange] = useState(initialChange);
   const selected = NODE_MAP[selectedId];
+  const impacted = useMemo(() => new Set(selected.impacted), [selected]);
 
-  const links = useMemo(() => neighbors(selectedId), [selectedId]);
+  const compact = density === "compact";
 
   return (
-    <div className={cx("card flex flex-col overflow-hidden", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5 sm:px-4">
-        <p className="text-sm font-semibold text-ink-950">ViVID service map</p>
-        <p className="text-xs font-medium text-ink-500">
-          Sample topology{change ? " · blast radius on" : ""}
+    <div className={cx("flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_16px_40px_rgba(7,17,31,0.08)]", className)}>
+      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5 sm:px-4">
+        <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-ink-950">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" aria-hidden="true" />
+          <span className="truncate">ViVID service map</span>
+          <span className="hidden text-ink-500 sm:inline" aria-hidden="true">
+            ·
+          </span>
+          <span className="hidden truncate font-medium text-ink-500 sm:inline">Consumer Lending</span>
         </p>
-      </div>
-      <div className="flex flex-wrap gap-2 border-b border-line px-3 py-2.5 sm:px-4">
-        <span className="inline-flex min-h-[36px] items-center rounded-full bg-ink-950 px-3 text-xs font-semibold text-white">
-          Dependencies · on
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-pine-soft px-2.5 py-1 text-xs font-semibold text-pine">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
+          Live
         </span>
-        <button
-          type="button"
-          aria-pressed={vuln}
-          onClick={() => setVuln((value) => !value)}
-          className={cx(
-            "inline-flex min-h-[36px] items-center rounded-full border px-3 text-xs font-semibold",
-            vuln ? "border-red-700 bg-red-50 text-red-900" : "border-line bg-white text-ink-700",
-          )}
-        >
-          Vulnerabilities
-          <span className="ml-1.5 font-mono text-[10px] uppercase tracking-wide">{vuln ? "On" : "Off"}</span>
-        </button>
-        <button
-          type="button"
-          aria-pressed={change}
-          onClick={() => setChange((value) => !value)}
-          className={cx(
-            "inline-flex min-h-[36px] items-center rounded-full border px-3 text-xs font-semibold",
-            change ? "border-amber-700 bg-amber-50 text-amber-950" : "border-line bg-white text-ink-700",
-          )}
-        >
-          Change impact
-          <span className="ml-1.5 font-mono text-[10px] uppercase tracking-wide">{change ? "On" : "Off"}</span>
-        </button>
       </div>
-      <div>
+      <div className="flex flex-wrap gap-1.5 border-b border-line px-3 py-2 sm:px-4">
+        <Toggle pressed={deps} onClick={() => setDeps((value) => !value)} label="Dependencies" />
+        <Toggle pressed={vuln} onClick={() => setVuln((value) => !value)} label="Vulnerabilities / NIST NVD" tone="red" />
+        <Toggle pressed={change} onClick={() => setChange((value) => !value)} label="Change impact" tone="amber" />
+      </div>
+      <div className="relative">
         <div
-          className={cx(
-            "map-grid relative w-full",
-            density === "compact" ? "aspect-[4/3]" : "aspect-[4/5] sm:aspect-[16/9] sm:min-h-[300px]",
-          )}
+          className={cx("map-grid relative w-full", compact ? "aspect-[4/3]" : "aspect-[5/4] sm:aspect-[16/10]")}
           role="group"
-          aria-label="Sample ViVID topology"
+          aria-label="Sample ViVID topology. Select a node to update blast radius."
         >
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {EDGES.map(([from, to]) => {
-              const hot = change && IMPACTED.has(from) && IMPACTED.has(to);
-              return (
-                <line
-                  key={`${from}-${to}`}
-                  x1={positions[from].x}
-                  y1={positions[from].y}
-                  x2={positions[to].x}
-                  y2={positions[to].y}
-                  stroke={hot ? "#B45309" : "#C5D0DC"}
-                  strokeWidth="1.4"
-                  vectorEffect="non-scaling-stroke"
-                  strokeDasharray={hot ? "4 5" : undefined}
-                  className={hot ? "motion-safe:animate-dash" : undefined}
-                />
-              );
-            })}
+          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {deps
+              ? EDGES.map(([from, to]) => {
+                  const hot = change && impacted.has(from) && impacted.has(to);
+                  const touch = from === selectedId || to === selectedId;
+                  return (
+                    <path
+                      key={`${from}-${to}`}
+                      d={curve(positions[from], positions[to])}
+                      fill="none"
+                      stroke={hot ? "#D97706" : touch ? "#16A34A" : "#C9D4E0"}
+                      strokeWidth={hot ? 1.7 : 1.15}
+                      vectorEffect="non-scaling-stroke"
+                      strokeDasharray={hot ? "5 4" : undefined}
+                      className={hot ? "motion-safe:animate-dash" : undefined}
+                    />
+                  );
+                })
+              : null}
           </svg>
           {NODES.map((node) => {
             const point = positions[node.id];
             const active = node.id === selectedId;
-            const impacted = change && IMPACTED.has(node.id);
-            const vulnCount = vuln ? node.vulns.length : 0;
+            const inRadius = change && impacted.has(node.id);
             return (
               <button
                 key={node.id}
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedId(node.id)}
-                className={cx("absolute flex flex-col items-center", active ? "z-20" : "z-10")}
-                style={{
-                  left: `${point.x}%`,
-                  top: `${point.y}%`,
-                  transform: "translate(-50%, -20px)",
-                }}
+                className={cx("absolute flex max-w-[5.5rem] flex-col items-center", active ? "z-20" : "z-10")}
+                style={{ left: `${point.x}%`, top: `${point.y}%`, transform: "translate(-50%, -18px)" }}
               >
                 <span
                   className={cx(
-                    "relative grid h-10 w-10 place-items-center rounded-full border-2 bg-white",
-                    active ? "border-pine bg-pine-soft" : impacted ? "border-amber-600 bg-amber-50" : "border-ink-900",
-                    node.kind === "Business service" && !active && !impacted ? "bg-ink-950" : "",
+                    "relative grid h-9 w-9 place-items-center rounded-xl border-2 bg-white shadow-sm sm:h-10 sm:w-10",
+                    TONE[node.tone].box,
+                    active && "ring-2 ring-ink-950 ring-offset-2",
+                    inRadius && !active && "ring-2 ring-amber-400/80 ring-offset-1",
                   )}
                 >
-                  <span
-                    className={cx(
-                      "h-2.5 w-2.5 rounded-full",
-                      node.kind === "Business service" && !active && !impacted ? "bg-mint" : active ? "bg-pine" : "bg-ink-900",
-                    )}
-                  />
-                  {vulnCount > 0 ? (
-                    <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-red-700 px-1 text-[10px] font-bold text-white">
-                      {vulnCount}
+                  <span className={TONE[node.tone].icon}>
+                    <NodeGlyph name={node.icon} />
+                  </span>
+                  {node.incident ? (
+                    <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border border-white bg-red-600" title="Open incident" />
+                  ) : null}
+                  {change && node.pendingChange ? (
+                    <span className="absolute -left-1 -top-1 text-[9px] leading-none text-amber-600" aria-hidden="true">
+                      ▲
+                    </span>
+                  ) : null}
+                  {vuln && node.vuln ? (
+                    <span className="absolute -bottom-1 -right-1 rounded bg-red-700 px-0.5 text-[8px] font-bold leading-tight text-white">
+                      NVD
                     </span>
                   ) : null}
                   <span className="sr-only">
                     {node.label}, {node.kind}
                   </span>
                 </span>
-                <span className="mt-1 whitespace-nowrap text-center text-[10px] font-semibold leading-none text-ink-900 sm:text-[11px]">
+                <span className="mt-1 max-w-full truncate text-center text-[10px] font-semibold leading-none text-ink-900 sm:text-[11px]">
                   {node.short}
                 </span>
               </button>
             );
           })}
+          {narrow ? null : (
+            <BlastCard node={selected} className="absolute right-3 top-3 z-30 w-[13.5rem]" />
+          )}
         </div>
-        <aside className="border-t border-line bg-white p-4" aria-live="polite">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-ink-500">Selected CI · sample</p>
-          <h3 className="mt-1 text-lg font-semibold tracking-tight text-ink-950">{selected.label}</h3>
-          <p className="text-sm text-ink-500">{selected.kind}</p>
-          <dl className="mt-3 space-y-2 text-sm">
-            <div className="flex justify-between gap-3">
-              <dt className="text-ink-500">Owner</dt>
-              <dd className="text-right font-medium">{selected.owner}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-ink-500">Environment</dt>
-              <dd className="text-right font-medium">{selected.environment}</dd>
-            </div>
-            <div>
-              <dt className="text-ink-500">Connected to</dt>
-              <dd className="mt-0.5 font-medium leading-snug">{links.join(", ")}</dd>
-            </div>
-          </dl>
-            </div>
-            <div>
-          {change ? (
-            <div className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">
-              <p className="font-semibold">Change impact · CHG-1048</p>
-              <p className="mt-1 leading-snug">
-                {IMPACTED.has(selected.id)
-                  ? "Pending image patch on app-srv-03. This CI is inside the sample blast radius, with 2 open incidents on the changed host."
-                  : "Pending image patch on app-srv-03. This CI is on the map and outside the sample blast radius."}
-              </p>
-            </div>
-          ) : null}
-          {vuln ? (
-            <div className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-950">
-              <p className="font-semibold">Vulnerability overlay</p>
-              {selected.vulns.length ? (
-                <ul className="mt-1 space-y-1">
-                  {selected.vulns.map((item) => (
-                    <li key={item.note}>
-                      <span className="font-semibold">{item.severity}.</span> {item.note}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-1">No sample findings on this CI.</p>
-              )}
-            </div>
-          ) : null}
-          <p className="mt-3 text-sm leading-relaxed text-ink-500">{selected.blurb}</p>
-          <p className="mt-3 text-xs leading-relaxed text-ink-500">Illustrative CIs for the layout. Not a live estate.</p>
-            </div>
-          </div>
-        </aside>
+        {narrow ? <BlastCard node={selected} className="mx-3 mb-3" /> : null}
       </div>
+      <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-3 py-2 text-[11px] font-medium text-ink-500 sm:px-4" aria-hidden="true">
+        <span className="inline-flex items-center gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-red-600" /> Open incident
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="text-amber-600">▲</span> Pending change
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-red-700" /> Vulnerability (NVD)
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="h-1.5 w-1.5 bg-ink-500" /> Sample topology
+        </span>
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {selected.label}. {selected.blast.services} impacted services, {selected.blast.incidents} open incidents,{" "}
+        {selected.blast.changes} pending {selected.blast.changes === 1 ? "change" : "changes"}. {selected.blast.summary}
+      </p>
     </div>
+  );
+}
+
+function Toggle({
+  pressed,
+  onClick,
+  label,
+  tone = "green",
+}: {
+  pressed: boolean;
+  onClick: () => void;
+  label: string;
+  tone?: "green" | "red" | "amber";
+}) {
+  const on =
+    tone === "red"
+      ? "border-red-700 bg-red-50 text-red-900"
+      : tone === "amber"
+        ? "border-amber-700 bg-amber-50 text-amber-950"
+        : "border-pine bg-pine-soft text-pine";
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={cx(
+        "inline-flex min-h-9 items-center rounded-full border px-2.5 text-[11px] font-semibold sm:text-xs",
+        pressed ? on : "border-line bg-white text-ink-700",
+      )}
+    >
+      {label}
+    </button>
   );
 }
