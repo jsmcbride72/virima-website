@@ -92,17 +92,17 @@ export function Pricing() {
         <div className="mt-8 space-y-4 md:hidden">
           {COMPARISON.map((group) => (
             <article key={group.group} className="card p-4">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{group.group}</h3>
+              <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">{group.group}</h3>
               <ul className="mt-3 divide-y divide-line">
                 {group.rows.map((row) => (
                   <li key={row.feature} className="py-3">
-                    <p className="font-medium">{row.feature}</p>
-                    <p className="mt-1 text-sm">
-                      <span className="text-ink-500">Business Pro · </span>
+                    <p className="text-base font-semibold">{row.feature}</p>
+                    <p className="mt-1 text-base">
+                      <span className="text-ink-700">Business Pro · </span>
                       <Cell value={row.pro} />
                     </p>
-                    <p className="mt-1 text-sm">
-                      <span className="text-ink-500">Enterprise · </span>
+                    <p className="mt-1 text-base">
+                      <span className="text-ink-700">Enterprise · </span>
                       <Cell value={row.enterprise} />
                     </p>
                   </li>
@@ -111,7 +111,7 @@ export function Pricing() {
             </article>
           ))}
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink-500">
+        <p className="mt-4 text-base leading-relaxed text-ink-700">
           Incident and change overlays need a supported ITSM integration. Enterprise pricing for very large estates is
           based on server operating systems and physical devices. White-glove onboarding is available as an add-on.
         </p>

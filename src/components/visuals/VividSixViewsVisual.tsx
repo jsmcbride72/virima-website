@@ -153,7 +153,7 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <div className="border-b border-line p-3">
-        <p className="px-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pine">ViVID™ · six views</p>
+        <p className="px-0.5 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">ViVID™ · six views</p>
         <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3" role="group" aria-label="ViVID map views">
           {VIEWS.map((item) => {
             const on = item.id === view.id;
@@ -165,7 +165,7 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
                 aria-pressed={on}
                 onClick={() => setViewId(item.id)}
                 className={cx(
-                  "min-w-0 rounded-xl border px-2.5 py-2 text-left text-xs font-semibold leading-tight",
+                  "min-h-11 min-w-0 rounded-xl border px-3 py-2 text-left text-sm font-semibold leading-snug",
                   on ? "border-[#16A34A] bg-[#E8F8EE] text-ink-950" : "border-line bg-white text-ink-700",
                 )}
               >
@@ -176,7 +176,7 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
         </div>
       </div>
       <div className="map-grid p-3 sm:p-4" aria-live="polite">
-        <svg viewBox="0 0 360 228" className="h-auto w-full" aria-hidden="true">
+        <svg viewBox="0 0 360 248" className="h-auto w-full" aria-hidden="true">
           {view.links.map(([from, to]) => {
             const a = NODES[from];
             const b = NODES[to];
@@ -201,13 +201,13 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
             <TopologyNode key={id} id={id} view={view} />
           ))}
         </svg>
-        <p className="mt-2 text-sm font-semibold text-ink-950">{view.title}</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink-500">{view.summary}</p>
+        <p className="mt-3 text-base font-semibold text-ink-950">{view.title}</p>
+        <p className="mt-1 text-base leading-relaxed text-ink-700">{view.summary}</p>
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {view.legend.map((item) => (
             <li
               key={item.label}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-2 py-1 text-[11px] font-semibold text-ink-700"
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-sm font-semibold text-ink-700"
             >
               <span className={cx("h-2 w-2 rounded-full", SWATCH[item.swatch])} aria-hidden="true" />
               {item.label}
@@ -228,8 +228,8 @@ function TopologyNode({ id, view }: { id: NodeKey; view: View }) {
   const stroke = !on ? "#E2E8EF" : fill === "#FFFFFF" ? "#0B1F3A" : fill;
   return (
     <g opacity={on ? 1 : 0.32}>
-      <rect x={node.x - 40} y={node.y - 14} width="80" height="28" rx="8" fill={fill} stroke={stroke} strokeWidth="1.5" />
-      <text x={node.x} y={node.y + 4} textAnchor="middle" fontSize="11" fontWeight="650" fill={ink} fontFamily="inherit">
+      <rect x={node.x - 48} y={node.y - 16} width="96" height="34" rx="8" fill={fill} stroke={stroke} strokeWidth="1.5" />
+      <text x={node.x} y={node.y + 5} textAnchor="middle" fontSize="15" fontWeight="650" fill={ink} fontFamily="inherit">
         {node.label}
       </text>
     </g>

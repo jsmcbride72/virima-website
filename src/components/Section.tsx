@@ -29,8 +29,8 @@ export function SectionHeading({
   return (
     <div className="max-w-3xl">
       <p className="kicker">{kicker}</p>
-      <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance text-ink-950 sm:text-4xl">{title}</h2>
-      {lede ? <p className="mt-3 text-base leading-relaxed text-pretty text-ink-500 sm:text-lg">{lede}</p> : null}
+      <h2 className="mt-2 text-[1.875rem] font-semibold leading-tight tracking-tight text-balance text-ink-950 sm:text-4xl">{title}</h2>
+      {lede ? <p className="mt-3 text-lg leading-relaxed text-pretty text-ink-700">{lede}</p> : null}
     </div>
   );
 }
@@ -58,10 +58,10 @@ export function PageHero({
       >
         <div className="min-w-0">
           <p className="kicker">{kicker}</p>
-          <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-ink-950 sm:text-[2.75rem] sm:leading-[1.1]">
+          <h1 className="mt-2 max-w-3xl text-4xl font-semibold leading-[1.15] tracking-tight text-balance text-ink-950 sm:text-[2.75rem] sm:leading-[1.1]">
             {title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-ink-500 sm:text-lg">{lede}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-ink-700">{lede}</p>
           {children ? <div className="mt-6">{children}</div> : null}
         </div>
         {visual ? <div className="min-w-0">{visual}</div> : null}

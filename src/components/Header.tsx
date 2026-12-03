@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { LOGIN_URL, NAV, type NavItem } from "../data/nav";
 import { cx } from "../lib/cx";
@@ -29,8 +30,20 @@ export function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const scrollY = window.scrollY;
+    const pathAtOpen = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    const body = document.body;
+    const previous = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+    };
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+
     const panel = panelRef.current;
     const first = panel?.querySelector<HTMLElement>("a, button");
     first?.focus();
@@ -57,7 +70,12 @@ export function Header() {
 
     document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
+      body.style.overflow = previous.overflow;
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.width = previous.width;
+      const here = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (here === pathAtOpen) window.scrollTo(0, scrollY);
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -71,8 +89,67 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [menu]);
 
+  const closeMenu = () => setOpen(false);
+
+  const mobileNav =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <>
+            <div className="fixed inset-0 z-[100] bg-ink-950/40 xl:hidden" onClick={closeMenu} />
+            <div
+              id="mobile-nav"
+              ref={panelRef}
+              className="mobile-drawer fixed inset-x-0 top-16 bottom-0 z-[105] overflow-y-auto overscroll-contain border-t border-line bg-white px-4 pt-2 shadow-card xl:hidden"
+            >
+              <nav aria-label="Mobile" className="flex flex-col">
+                {NAV.map((item) =>
+                  item.children ? (
+                    <MobileGroup
+                      key={item.label}
+                      item={item}
+                      expanded={mobileGroup === item.label}
+                      onToggle={() => setMobileGroup((current) => (current === item.label ? null : item.label))}
+                      onNavigate={closeMenu}
+                    />
+                  ) : (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeMenu}
+                      className="flex min-h-11 items-center border-b border-line py-3 text-base font-semibold text-ink-950"
+                    >
+                      {item.label}
+                    </Link>
+                  ),
+                )}
+                <a
+                  href={LOGIN_URL}
+                  onClick={closeMenu}
+                  className="flex min-h-11 items-center border-b border-line py-3 text-base font-semibold text-ink-950"
+                >
+                  Log in
+                </a>
+                <Link to="/free-trial" onClick={closeMenu} className="btn-primary mt-3 mb-2 w-full">
+                  See Your First Map
+                  <ArrowIcon />
+                </Link>
+                <button type="button" className="btn-line mb-2 w-full" onClick={closeMenu}>
+                  Close menu
+                </button>
+              </nav>
+            </div>
+          </>,
+          document.body,
+        )
+      : null;
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+    <header
+      className={cx(
+        "sticky top-0 border-b border-line bg-white/95 backdrop-blur",
+        open ? "z-[110]" : "z-50",
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">
         <Logo />
         <nav className="ml-3 hidden items-center gap-0.5 xl:flex" aria-label="Primary">
@@ -104,7 +181,7 @@ export function Header() {
         <button
           ref={buttonRef}
           type="button"
-          className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-line xl:hidden"
+          className="ml-auto inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-line xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
@@ -113,57 +190,60 @@ export function Header() {
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         </button>
       </div>
-      {open ? (
-        <>
-          <div className="fixed inset-0 top-16 z-40 bg-ink-950/40 xl:hidden" onClick={() => setOpen(false)} />
-          <div
-            id="mobile-nav"
-            ref={panelRef}
-            className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto border-b border-line bg-white px-4 py-2 shadow-card animate-rise xl:hidden"
-          >
-            <nav aria-label="Mobile" className="flex flex-col">
-              {NAV.map((item) =>
-                item.children ? (
-                  <div key={item.label} className="border-b border-line">
-                    <button
-                      type="button"
-                      className="flex w-full items-center justify-between py-3 text-left text-base font-semibold text-ink-950"
-                      aria-expanded={mobileGroup === item.label}
-                      onClick={() => setMobileGroup((current) => (current === item.label ? null : item.label))}
-                    >
-                      {item.label}
-                      <Chevron className={cx("h-4 w-4 transition-transform", mobileGroup === item.label && "rotate-180")} />
-                    </button>
-                    {mobileGroup === item.label ? (
-                      <ul className="mb-3 space-y-1">
-                        {item.children.map((child) => (
-                          <li key={child.to}>
-                            <Link to={child.to} className="block rounded-lg px-2 py-2 text-sm font-medium text-ink-700 hover:bg-paper">
-                              {child.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                ) : (
-                  <Link key={item.to} to={item.to} className="block border-b border-line py-3 text-base font-semibold text-ink-950">
-                    {item.label}
-                  </Link>
-                ),
-              )}
-              <a href={LOGIN_URL} className="block border-b border-line py-3 text-base font-semibold text-ink-950">
-                Log in
-              </a>
-              <Link to="/free-trial" className="btn-primary mt-3 mb-2 w-full">
-                See Your First Map
-                <ArrowIcon />
-              </Link>
-            </nav>
-          </div>
-        </>
-      ) : null}
+      {mobileNav}
     </header>
+  );
+}
+
+function MobileGroup({
+  item,
+  expanded,
+  onToggle,
+  onNavigate,
+}: {
+  item: NavItem;
+  expanded: boolean;
+  onToggle: () => void;
+  onNavigate: () => void;
+}) {
+  const panelId = `mobile-sub-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  return (
+    <div className="border-b border-line">
+      <div className="flex items-stretch">
+        <Link
+          to={item.to}
+          onClick={onNavigate}
+          className="flex min-h-11 flex-1 items-center py-3 text-base font-semibold text-ink-950"
+        >
+          {item.label}
+        </Link>
+        <button
+          type="button"
+          className="inline-flex min-h-11 w-11 items-center justify-center text-ink-700"
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          onClick={onToggle}
+        >
+          <Chevron className={cx("h-4 w-4 transition-transform", expanded && "rotate-180")} />
+          <span className="sr-only">{expanded ? `Collapse ${item.label}` : `Expand ${item.label}`}</span>
+        </button>
+      </div>
+      {expanded ? (
+        <ul id={panelId} className="mb-2 space-y-0.5">
+          {item.children?.map((child) => (
+            <li key={child.to}>
+              <Link
+                to={child.to}
+                onClick={onNavigate}
+                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium text-ink-700 hover:bg-paper"
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
   );
 }
 

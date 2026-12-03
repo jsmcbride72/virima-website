@@ -167,7 +167,7 @@ export function NetlifyForm({
       <button type="submit" className="btn-primary w-full" disabled={pending} aria-busy={pending}>
         {pending ? "Sending…" : submitLabel}
       </button>
-      <p className="text-xs leading-relaxed text-ink-500">
+      <p className="text-sm leading-relaxed text-ink-700">
         Required fields are marked with *. We’ll use this only to reply about Virima.
       </p>
     </form>

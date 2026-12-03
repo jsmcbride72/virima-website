@@ -29,7 +29,7 @@ export function FaqList() {
                 </span>
               </button>
             </h3>
-            <div id={panelId} role="region" hidden={!expanded} className="px-4 pb-4 text-sm leading-relaxed text-ink-500">
+            <div id={panelId} role="region" hidden={!expanded} className="px-4 pb-4 text-base leading-relaxed text-ink-700">
               {item.answer}
             </div>
           </div>

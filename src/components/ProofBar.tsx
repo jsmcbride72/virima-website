@@ -40,7 +40,7 @@ export function ProofBar() {
             The Bancorp <span className="font-normal text-ink-500">·</span> Hexagon{" "}
             <span className="font-normal text-ink-500">·</span> Segra
           </p>
-          <Link to="/customers" className="mt-2 inline-flex text-sm font-semibold text-pine">
+          <Link to="/customers" className="mt-1 inline-flex min-h-11 items-center text-base font-semibold text-pine">
             + more
           </Link>
         </div>

@@ -34,7 +34,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
       </label>
       <input
         id="asset-count"
-        className="mt-2 w-full accent-pine"
+        className="mt-2 h-11 w-full accent-pine"
         type="range"
         min={ASSET_MIN}
         max={ASSET_MAX}
@@ -43,7 +43,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
         onChange={(event) => setAssets(Number(event.target.value))}
         aria-valuetext={`${assets.toLocaleString("en-US")} assets, ${estimate.plan}, ${estimate.price}`}
       />
-      <div className="mt-1 flex justify-between text-[11px] font-medium text-ink-500">
+      <div className="mt-1 flex justify-between text-sm font-medium text-ink-700">
         <span>{ASSET_MIN.toLocaleString("en-US")}</span>
         <span>2,000 included</span>
         <span>6,000</span>
@@ -57,7 +57,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
             aria-pressed={assets === preset}
             onClick={() => setAssets(preset)}
             className={cx(
-              "min-h-[36px] rounded-full border px-3 text-sm font-semibold",
+              "min-h-11 rounded-full border px-4 text-base font-semibold",
               assets === preset ? "border-pine bg-pine-soft text-ink-950" : "border-line bg-white text-ink-700",
             )}
           >

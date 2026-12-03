@@ -66,10 +66,10 @@ export function CmdbHealthVisual() {
     <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
         <div>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pine">CMDB health</p>
-          <h3 className="mt-1 text-base font-semibold text-ink-950">This cycle</h3>
+          <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">CMDB health</p>
+          <h3 className="mt-1 text-lg font-semibold text-ink-950">This cycle</h3>
         </div>
-        <p className="text-xs text-ink-500">Scores refresh when discovery lands.</p>
+        <p className="text-base text-ink-700">Scores refresh when discovery lands.</p>
       </div>
       <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="border-b border-line p-4 sm:p-5 lg:border-b-0 lg:border-r">
@@ -77,7 +77,7 @@ export function CmdbHealthVisual() {
             <ScoreDial score={meter.score} label={meter.label} />
             <div className="min-w-0">
               <p className="text-sm font-semibold text-ink-950">{meter.label}</p>
-              <p className="text-xs text-ink-500">{meter.hint}</p>
+              <p className="text-base text-ink-700">{meter.hint}</p>
               <p className="mt-1 text-sm leading-relaxed text-ink-700">{meter.note}</p>
             </div>
           </div>
@@ -90,11 +90,11 @@ export function CmdbHealthVisual() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setMeterId(item.id)}
-                  className={cx("block w-full rounded-xl px-2 py-2 text-left", on ? "bg-[#F6F8FB]" : "hover:bg-[#F6F8FB]")}
+                  className={cx("block min-h-11 w-full rounded-xl px-2 py-2 text-left", on ? "bg-[#F6F8FB]" : "hover:bg-[#F6F8FB]")}
                 >
-                  <span className="flex items-baseline justify-between gap-3 text-xs font-semibold text-ink-950">
+                  <span className="flex items-baseline justify-between gap-3 text-base font-semibold text-ink-950">
                     <span>{item.label}</span>
-                    <span className="font-mono text-[11px] text-ink-500">{item.score}</span>
+                    <span className="font-mono text-sm text-ink-700">{item.score}</span>
                   </span>
                   <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
                     <span className="block h-full rounded-full bg-[#16A34A]" style={{ width: `${item.score}%` }} />
@@ -108,7 +108,7 @@ export function CmdbHealthVisual() {
           </div>
         </div>
         <div className="p-4 sm:p-5">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-500">CI lifecycle</p>
+          <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink-700">CI lifecycle</p>
           <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4" role="group" aria-label="CI lifecycle stages">
             {STAGES.map((item, index) => {
               const on = item.id === stage.id;
@@ -119,22 +119,22 @@ export function CmdbHealthVisual() {
                   aria-pressed={on}
                   onClick={() => setStageId(item.id)}
                   className={cx(
-                    "min-w-0 rounded-xl border px-2 py-2 text-left",
+                    "min-h-11 min-w-0 rounded-xl border px-2 py-2 text-left",
                     on ? "border-[#16A34A] bg-[#E8F8EE]" : "border-line bg-white",
                   )}
                 >
-                  <span className="font-mono text-[10px] text-pine">0{index + 1}</span>
-                  <span className="mt-0.5 block text-xs font-semibold leading-tight text-ink-950">{item.label}</span>
+                  <span className="font-mono text-sm text-pine">0{index + 1}</span>
+                  <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-ink-950">{item.label}</span>
                 </button>
               );
             })}
           </div>
           <div className="mt-3 rounded-xl border border-slate-200/80 bg-[#F6F8FB] p-3" aria-live="polite">
             <div className="flex items-baseline justify-between gap-3">
-              <p className="font-mono text-sm font-semibold text-ink-950">{stage.ci}</p>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-pine">{stage.state}</p>
+              <p className="font-mono text-base font-semibold text-ink-950">{stage.ci}</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-pine">{stage.state}</p>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-ink-700">{stage.detail}</p>
+            <p className="mt-2 text-base leading-relaxed text-ink-700">{stage.detail}</p>
           </div>
         </div>
       </div>
