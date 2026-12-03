@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { NavMark } from "../components/affordance";
-import { CheckIcon } from "../components/Icons";
+import { Glyph, type GlyphName } from "../components/Glyph";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { StudioFrame, VISUALS } from "../components/visuals";
@@ -31,11 +31,11 @@ const PILLARS = [
   },
 ];
 
-const CONDITIONS = [
-  "Fresh at the moment of the decision.",
-  "Relationships present, not implied.",
-  "Every action traces back to the data it used.",
-  "Rules travel with the data. Treat an override as diagnostic information, not as noise.",
+const CONDITIONS: { icon: GlyphName; text: string }[] = [
+  { icon: "refresh", text: "Fresh at the moment of the decision." },
+  { icon: "git", text: "Relationships present, not implied." },
+  { icon: "link", text: "Every action traces back to the data it used." },
+  { icon: "shield", text: "Rules travel with the data. Treat an override as diagnostic information, not as noise." },
 ];
 
 const AUDIENCES = [
@@ -68,7 +68,7 @@ export function TrustedTruth() {
           {QUESTIONS.map((question, index) => (
             <li key={question} className="card p-4">
               <span className="font-mono text-[11px] text-pine">0{index + 1}</span>
-              <p className="mt-2 text-sm font-semibold leading-snug">{question}</p>
+              <p className="mt-2 text-base font-semibold leading-snug">{question}</p>
             </li>
           ))}
         </ol>
@@ -83,7 +83,7 @@ export function TrustedTruth() {
                 <NavMark />
               </span>
               <h3 className="mt-2 text-xl font-semibold text-ink-950">{pillar.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-500">{pillar.body}</p>
+              <p className="mt-2 flex-1 text-base leading-relaxed text-ink-700">{pillar.body}</p>
               <span className="mt-4 text-sm font-semibold text-pine">Go deeper</span>
             </Link>
           ))}
@@ -95,15 +95,20 @@ export function TrustedTruth() {
           title="Four conditions before an agent acts."
           lede="Freshness, relationships, traceability, and rules that travel with the data. If an agent overrides the record, that override is diagnostic — it is telling you the data or the rule was not good enough."
         />
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {CONDITIONS.map((item) => (
-            <li key={item} className="card flex gap-2 p-4 text-sm leading-relaxed">
-              <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
-              <span>{item}</span>
+        <ol className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {CONDITIONS.map((item, index) => (
+            <li key={item.text} className="card flex h-full flex-col p-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#E8F8EE] text-[#116B34]">
+                  <Glyph name={item.icon} />
+                </span>
+                <span className="font-mono text-sm font-semibold text-[#116B34]">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <p className="mt-4 text-base font-semibold leading-relaxed text-pretty text-ink-950">{item.text}</p>
             </li>
           ))}
-        </ul>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-500">
+        </ol>
+        <p className="card mt-4 p-5 text-base leading-relaxed text-ink-700">
           Virima works with any AI agent through the REST API. The same context syncs bi-directionally to ServiceNow, Jira Service Management, Ivanti, Halo, Xurrent, Hornbill, and TeamDynamix. Other sources on the positioning page include AWS, Azure, Kubernetes, OpenShift, VMware, Nutanix, NetApp, Okta, CyberArk, Intune, SCCM, and NIST NVD. That page’s longer text also names GCP. Cloud discovery on the integrations directory is led by AWS and Azure.
         </p>
       </Section>
@@ -113,11 +118,11 @@ export function TrustedTruth() {
           {AUDIENCES.map((item) => (
             <article key={item.title} className="card p-5">
               <h3 className="font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.body}</p>
+              <p className="mt-2 text-base leading-relaxed text-ink-700">{item.body}</p>
             </article>
           ))}
         </div>
-        <p className="mt-6 text-sm text-ink-500">First map target: 60 minutes. Attribute authority is the point of the reconciliation rules — a source on every field, not a silent overwrite.</p>
+        <p className="mt-6 text-base leading-relaxed text-ink-700">First map target: 60 minutes. Attribute authority is the point of the reconciliation rules — a source on every field, not a silent overwrite.</p>
       </Section>
     </>
   );

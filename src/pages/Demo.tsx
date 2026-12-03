@@ -3,6 +3,7 @@ import { ASSET_RANGES, DEMO_FOCUS, DEMO_TIMING, ROLES, assetRangeFromCount } fro
 import { Field, NetlifyForm } from "../components/forms";
 import { PageHero } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { NumberedNotes } from "../components/topicBands";
 
 export function Demo() {
   const [params] = useSearchParams();
@@ -26,11 +27,15 @@ export function Demo() {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-14">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Useful things to bring</h2>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-700">
-              <li>A service you do not trust the CMDB to describe.</li>
-              <li>The ITSM you want Virima to feed — ServiceNow, Jira Service Management, Ivanti, HaloITSM, or another.</li>
-              <li>A rough CI count, if you have one. The public price starts at $395/mo for 2,000 assets.</li>
-            </ul>
+            <div className="mt-4">
+              <NumberedNotes
+                items={[
+                  "A service you do not trust the CMDB to describe.",
+                  "The ITSM you want Virima to feed — ServiceNow, Jira Service Management, Ivanti, HaloITSM, or another.",
+                  "A rough CI count, if you have one. The public price starts at $395/mo for 2,000 assets.",
+                ]}
+              />
+            </div>
           </div>
           <NetlifyForm
             name="demo-request"

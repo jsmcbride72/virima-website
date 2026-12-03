@@ -4,6 +4,7 @@ import { NavMark } from "../components/affordance";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { StudioFrame, VISUALS } from "../components/visuals";
 
 export function Resources() {
   return (
@@ -16,6 +17,7 @@ export function Resources() {
         kicker="Resources"
         title="Whitepapers, guides, and a maturity check."
         lede="Seventeen whitepapers and data sheets, six learning-center guides, the questions buyers actually ask, and a maturity check across six pillars. The long-form PDFs stay on virima.com."
+        visual={<StudioFrame {...VISUALS.runtime} priority badge="Library" />}
       >
         <Link to="/maturity" className="btn-primary">
           Start the maturity check
@@ -77,14 +79,19 @@ export function Resources() {
         </div>
       </Section>
       <Section className="bg-white">
-        <SectionHeading
-          kicker="CMDB maturity"
-          title="27 questions. 6 pillars. 72 points."
-          lede="Discovery, data quality, service mapping, governance, ITSM integration, and AI-readiness. The full assessment is about five or six minutes. This site’s check is the one-question-per-pillar teaser, scored before you send it."
-        />
-        <Link to="/maturity" className="btn-primary mt-6">
-          Open the six-pillar check
-        </Link>
+        <div className="grid items-center gap-8 xl:grid-cols-2">
+          <div>
+            <SectionHeading
+              kicker="CMDB maturity"
+              title="27 questions. 6 pillars. 72 points."
+              lede="Discovery, data quality, service mapping, governance, ITSM integration, and AI-readiness. The full assessment is about five or six minutes. This site’s check is the one-question-per-pillar teaser, scored before you send it."
+            />
+            <Link to="/maturity" className="btn-primary mt-6">
+              Open the six-pillar check
+            </Link>
+          </div>
+          <StudioFrame {...VISUALS.discovery} badge="6 pillars" aspect="4/3" />
+        </div>
       </Section>
     </>
   );

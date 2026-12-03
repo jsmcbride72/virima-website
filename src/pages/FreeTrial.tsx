@@ -3,6 +3,7 @@ import { ASSET_RANGES, ROLES, assetRangeFromCount } from "../content";
 import { Field, NetlifyForm } from "../components/forms";
 import { PageHero } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { NumberedNotes } from "../components/topicBands";
 
 export function FreeTrial() {
   const [params] = useSearchParams();
@@ -24,17 +25,21 @@ export function FreeTrial() {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-14">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">What the hour is for</h2>
-            <ol className="mt-4 space-y-3 text-sm leading-relaxed">
-              <li>
-                <span className="font-semibold">1. Point discovery at a slice of the estate.</span> Agent, agentless, or a cloud account — whichever you can reach this week.
-              </li>
-              <li>
-                <span className="font-semibold">2. Open the map.</span> A service, its CIs, and the relationships ViVID can already draw.
-              </li>
-              <li>
-                <span className="font-semibold">3. Decide with the picture in front of you.</span> Keep your ITSM. Pricing stays the public Business Pro number unless the estate needs Enterprise.
-              </li>
-            </ol>
+            <div className="mt-4">
+              <NumberedNotes
+                items={[
+                  <>
+                    <span className="font-semibold text-ink-950">Point discovery at a slice of the estate.</span> Agent, agentless, or a cloud account — whichever you can reach this week.
+                  </>,
+                  <>
+                    <span className="font-semibold text-ink-950">Open the map.</span> A service, its CIs, and the relationships ViVID can already draw.
+                  </>,
+                  <>
+                    <span className="font-semibold text-ink-950">Decide with the picture in front of you.</span> Keep your ITSM. Pricing stays the public Business Pro number unless the estate needs Enterprise.
+                  </>,
+                ]}
+              />
+            </div>
           </div>
           <NetlifyForm
             name="free-trial"

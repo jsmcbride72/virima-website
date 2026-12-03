@@ -22,6 +22,7 @@ export function Platform() {
         kicker="Platform"
         title="The runtime layer under your ITSM."
         lede="Discovery, the CMDB, and ViVID™ service mapping are one platform. Your tickets stay where they are. The picture those tickets depend on stops going stale. Service definitions are set by your team — in the UI or from a CSV — and the dependencies underneath are discovered."
+        visual={<StudioFrame {...VISUALS.runtime} priority badge="Discovery · CMDB · ViVID" />}
       >
         <div className="flex flex-col gap-2 sm:flex-row">
           <Link to="/free-trial" className="btn-primary">

@@ -1,10 +1,10 @@
 import { Link, useParams } from "react-router-dom";
 import { PERSONAS, USE_CASES, getUseCase } from "../data/useCases";
 import { NavMark } from "../components/affordance";
-import { CheckIcon } from "../components/Icons";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { PointCards } from "../components/topicBands";
 import { StudioFrame, VISUALS } from "../components/visuals";
 import { NotFound } from "./NotFound";
 
@@ -14,6 +14,19 @@ const SPOTLIGHTS = [
   { slug: "change-management", visual: VISUALS.vivid, badge: "Blast radius" },
   { slug: "build-a-cmdb", visual: VISUALS.runtime, badge: "Runtime truth" },
 ] as const;
+
+const USE_CASE_VISUAL: Record<string, { badge: string; visual: (typeof VISUALS)[keyof typeof VISUALS] }> = {
+  "incident-response": { visual: VISUALS.vivid, badge: "Incident" },
+  "service-availability": { visual: VISUALS.vivid, badge: "Availability" },
+  "change-management": { visual: VISUALS.vivid, badge: "Change" },
+  migrations: { visual: VISUALS.discovery, badge: "Migration" },
+  cloud: { visual: VISUALS.discovery, badge: "AWS · Azure" },
+  "audit-readiness": { visual: VISUALS.security, badge: "NIST NVD" },
+  "configuration-management": { visual: VISUALS.runtime, badge: "Configuration" },
+  "build-a-cmdb": { visual: VISUALS.runtime, badge: "CMDB" },
+  "mergers-acquisitions": { visual: VISUALS.discovery, badge: "Two estates" },
+  "it-asset-discovery": { visual: VISUALS.discovery, badge: "Discovery" },
+};
 
 export function UseCases() {
   return (
@@ -26,6 +39,7 @@ export function UseCases() {
         kicker="Use cases"
         title="Ten operational jobs. Pick the one in front of you."
         lede="Incidents, availability, change, migration, cloud, audit, configuration, a new CMDB, an acquisition, and asset discovery. Each page has the problem, what Virima does, and the figures Virima publishes. Or start from the seat you sit in."
+        visual={<StudioFrame {...VISUALS.runtime} priority badge="Operational jobs" />}
       />
       <Section className="bg-white">
         <SectionHeading
@@ -92,11 +106,17 @@ export function UseCaseDetail() {
   const { slug = "" } = useParams();
   const page = getUseCase(slug);
   if (!page) return <NotFound />;
+  const scene = USE_CASE_VISUAL[page.slug];
 
   return (
     <>
       <Seo title={`${page.nav} | Virima`} description={page.description} />
-      <PageHero kicker={page.nav} title={page.title} lede={page.problem}>
+      <PageHero
+        kicker={page.nav}
+        title={page.title}
+        lede={page.problem}
+        visual={scene ? <StudioFrame {...scene.visual} priority badge={scene.badge} /> : undefined}
+      >
         <Link to="/free-trial" className="btn-primary">
           See your first map
         </Link>
@@ -115,14 +135,7 @@ export function UseCaseDetail() {
       ) : null}
       <Section className="bg-[#F6F8FB]">
         <SectionHeading kicker="How Virima helps" title="What changes in the workflow." lede={page.help} />
-        <ul className="mt-6 grid gap-3 md:grid-cols-2">
-          {page.capabilities.map((item) => (
-            <li key={item} className="card flex gap-2 p-4 text-sm leading-relaxed">
-              <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+        <PointCards points={page.capabilities} className="mt-8 sm:grid-cols-2" />
       </Section>
       <Section className="bg-white">
         <SectionHeading kicker="FAQ" title="The short version." />
