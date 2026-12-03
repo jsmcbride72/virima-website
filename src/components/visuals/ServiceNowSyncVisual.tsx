@@ -27,16 +27,16 @@ export function ServiceNowSyncVisual() {
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-pine">ServiceNow sync</p>
-        <p className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-[#F6F8FB] px-2.5 py-1 text-[11px] font-semibold text-ink-950">
+        <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">ServiceNow sync</p>
+        <p className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-slate-200/80 bg-[#F6F8FB] px-3 py-1 text-sm font-semibold text-ink-950">
           <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
           No admin agent · Zero custom code
         </p>
       </div>
       <div className="p-3 sm:p-4">
         <div className="relative">
-          <div className="pointer-events-none absolute left-[12%] right-[12%] top-[1.35rem] hidden h-px bg-line lg:block" aria-hidden="true" />
-          <div className="pointer-events-none absolute left-[12%] top-[1.35rem] hidden h-px bg-[#10B981] lg:block" style={{ width: `${(step / 3) * 76}%` }} aria-hidden="true" />
+          <div className="pointer-events-none absolute left-[12%] right-[12%] top-[2.15rem] hidden h-px bg-line lg:block" aria-hidden="true" />
+          <div className="pointer-events-none absolute left-[12%] top-[2.15rem] hidden h-px bg-[#10B981] lg:block" style={{ width: `${(step / 3) * 76}%` }} aria-hidden="true" />
           <ol className="relative grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((item, index) => {
               const on = index === step;
@@ -47,20 +47,20 @@ export function ServiceNowSyncVisual() {
                     aria-pressed={on}
                     onClick={() => setStep(index)}
                     className={cx(
-                      "flex h-full w-full flex-col rounded-xl border px-3 py-3 text-left",
+                      "flex min-h-11 h-full w-full flex-col rounded-xl border px-3 py-3 text-left",
                       on ? "border-[#16A34A] bg-[#E8F8EE]" : "border-line bg-white",
                     )}
                   >
                     <span
                       className={cx(
-                        "grid h-7 w-7 place-items-center rounded-full font-mono text-[11px] font-semibold",
+                        "grid h-11 w-11 place-items-center rounded-full font-mono text-sm font-semibold",
                         on ? "bg-[#16A34A] text-white" : "bg-[#F6F8FB] text-ink-700",
                       )}
                     >
                       0{index + 1}
                     </span>
                     <StepIcon index={index} />
-                    <span className="mt-2 text-sm font-semibold leading-snug text-ink-950">{item.title}</span>
+                    <span className="mt-2 text-base font-semibold leading-snug text-ink-950">{item.title}</span>
                   </button>
                 </li>
               );
@@ -68,9 +68,9 @@ export function ServiceNowSyncVisual() {
           </ol>
         </div>
         <div className="mt-3 rounded-xl border border-slate-200/80 bg-[#F6F8FB] p-4" aria-live="polite">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pine">Step 0{step + 1}</p>
-          <h3 className="mt-1 text-base font-semibold text-ink-950">{active.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink-700">{active.body}</p>
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-pine">Step 0{step + 1}</p>
+          <h3 className="mt-1 text-lg font-semibold text-ink-950">{active.title}</h3>
+          <p className="mt-2 text-base leading-relaxed text-ink-700">{active.body}</p>
         </div>
       </div>
     </div>

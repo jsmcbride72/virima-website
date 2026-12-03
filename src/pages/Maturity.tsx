@@ -60,7 +60,7 @@ export function Maturity() {
               {MATURITY_QUESTIONS.map((question, index) => (
                 <li key={question.id}>
                   <fieldset>
-                    <legend className="text-sm font-semibold text-ink-950">
+                    <legend className="text-base font-semibold leading-snug text-ink-950">
                       <span className="mr-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-pine">{question.pillar}</span>
                       {index + 1}. {question.prompt}
                     </legend>

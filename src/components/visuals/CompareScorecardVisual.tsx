@@ -91,7 +91,7 @@ export function CompareScorecardVisual({ slug }: { slug: string }) {
     <div className="min-w-0">
       <p className="kicker">Scorecard</p>
       <h2 className="mt-1 text-xl font-semibold tracking-tight text-ink-950 sm:text-2xl">Where the products actually separate.</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">
+      <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-700">
         A relative reading of this comparison. Bar length summarizes that reading. It is not a third-party benchmark.
       </p>
       <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
@@ -105,27 +105,29 @@ export function CompareScorecardVisual({ slug }: { slug: string }) {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setMetric(index)}
-                    className="shrink-0 text-left sm:w-48 sm:pt-1"
+                    className="inline-flex min-h-11 shrink-0 items-center text-left sm:w-48 sm:pt-1"
                   >
-                    <span className="text-sm font-semibold text-ink-950">{name}</span>
+                    <span className="text-base font-semibold text-ink-950">{name}</span>
                   </button>
                   <div
-                    className="grid min-w-0 flex-1 gap-3"
-                    style={{ gridTemplateColumns: `repeat(${vendors.length}, minmax(0, 1fr))` }}
+                    className={cx(
+                      "grid min-w-0 flex-1 gap-3",
+                      vendors.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2",
+                    )}
                   >
                     {vendors.map((vendor) => {
                       const score = vendor.scores[index];
                       const virima = vendor.name === "Virima";
                       return (
                         <div key={vendor.name} className="min-w-0">
-                          <p className={cx("truncate text-[11px] font-semibold", virima ? "text-[#116B34]" : "text-ink-700")}>{vendor.name}</p>
-                          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
+                          <p className={cx("text-base font-semibold", virima ? "text-[#116B34]" : "text-ink-950")}>{vendor.name}</p>
+                          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
                             <div
-                              className={cx("h-full rounded-full", virima ? "bg-[#16A34A]" : "bg-[#0B1F3A]")}
+                              className={cx("h-full rounded-full", virima ? "bg-[#15803D]" : "bg-[#0B1F3A]")}
                               style={{ width: `${score.fill}%` }}
                             />
                           </div>
-                          <p className="mt-1 text-[11px] leading-snug text-ink-500">{score.label}</p>
+                          <p className="mt-1 text-[15px] leading-snug text-ink-700">{score.label}</p>
                         </div>
                       );
                     })}

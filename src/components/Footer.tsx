@@ -62,27 +62,27 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-6">
         <div>
           <Logo tone="light" />
-          <p className="mt-4 text-sm leading-relaxed text-white/75">
+          <p className="mt-4 text-base leading-relaxed text-[#E6E7E9]">
             Trusted Runtime Truth for agentic IT. Discovery, CMDB, and ViVID™ service mapping in one platform.
           </p>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-4">
             <li>
-              <a href={LOGIN_URL} className="text-white/80 hover:text-white">
+              <a href={LOGIN_URL} className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Log in
               </a>
             </li>
             <li>
-              <a href={SUPPORT_URL} className="text-white/80 hover:text-white">
+              <a href={SUPPORT_URL} className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Support
               </a>
             </li>
             <li>
-              <a href={PARTNER_PORTAL_URL} className="text-white/80 hover:text-white">
+              <a href={PARTNER_PORTAL_URL} className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Partner portal
               </a>
             </li>
             <li>
-              <a href="https://virima.com/privacy-policy" className="text-white/80 hover:text-white">
+              <a href="https://virima.com/privacy-policy" className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Privacy policy
               </a>
             </li>
@@ -90,11 +90,14 @@ export function Footer() {
         </div>
         {columns.map((column) => (
           <div key={column.title}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mint">{column.title}</p>
-            <ul className="mt-3 space-y-2">
+            <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-mint">{column.title}</p>
+            <ul className="mt-2">
               {column.links.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-sm text-white/80 hover:text-white">
+                  <Link
+                    to={link.to}
+                    className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -104,7 +107,7 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs leading-relaxed text-white/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-sm leading-relaxed text-[#D5DEE8] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Virima. SOC 2 Type 2 · ISO/IEC 27001:2022 · ISO/IEC 27017:2015.</p>
           <p>ViVID and Trusted Runtime Truth are Virima product names. No per-module fees.</p>
         </div>

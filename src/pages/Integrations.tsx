@@ -52,7 +52,7 @@ export function Integrations() {
               aria-pressed={open === item.id}
               onClick={() => setOpen(item.id)}
               className={cx(
-                "rounded-full border px-3 py-1.5 text-sm font-semibold",
+                "inline-flex min-h-11 items-center rounded-full border px-4 text-base font-semibold",
                 open === item.id ? "border-pine bg-pine-soft text-pine" : "border-line bg-white text-ink-700",
               )}
             >
@@ -75,9 +75,10 @@ export function Integrations() {
       <Section className="bg-white">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading kicker="Directory" title={`${visible.length} integrations`} />
-          <label className="block text-sm font-medium">
+          <label htmlFor="integration-search" className="block text-base font-medium">
             Search
             <input
+              id="integration-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className="field mt-1.5 sm:w-64"
@@ -92,10 +93,12 @@ export function Integrations() {
               key={item}
               type="button"
               role="tab"
+              id={`integration-tab-${item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
               aria-selected={category === item}
+              aria-controls="integration-directory"
               onClick={() => setCategory(item)}
               className={cx(
-                "shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold",
+                "inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-base font-semibold",
                 category === item ? "border-pine bg-ink-950 text-white" : "border-line bg-white text-ink-700",
               )}
             >
@@ -103,7 +106,12 @@ export function Integrations() {
             </button>
           ))}
         </div>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          id="integration-directory"
+          role="tabpanel"
+          aria-labelledby={`integration-tab-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+          className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {visible.map((item) => (
             <li key={item.name} className="card p-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.category}</p>

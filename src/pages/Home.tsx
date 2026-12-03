@@ -101,17 +101,17 @@ export function Home() {
       <section className="bg-[#F6F8FB]">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:py-14">
           <div className="min-w-0">
-            <p className="inline-flex max-w-full items-center gap-2 rounded-full bg-pine-soft px-3 py-1.5 text-xs font-semibold text-pine">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]" aria-hidden="true" />
+            <p className="inline-flex max-w-full items-center gap-2 rounded-full bg-pine-soft px-3 py-2 text-sm font-semibold text-pine">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#15803D]" aria-hidden="true" />
               <span>Discovery · CMDB · ViVID™ Service Maps</span>
             </p>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-700 sm:text-xs">
+            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink-700">
               — Trusted Runtime Truth for Agentic IT
             </p>
-            <h1 className="mt-3 text-[1.85rem] font-semibold leading-[1.12] tracking-tight text-ink-950 text-balance sm:text-4xl lg:text-[2.7rem]">
-              Know what you have, how it's connected, and <span className="text-[#16A34A]">what breaks</span> before you change it.
+            <h1 className="mt-3 text-4xl font-semibold leading-[1.15] tracking-tight text-ink-950 text-balance lg:text-[2.7rem]">
+              Know what you have, how it's connected, and <span className="text-[#15803D]">what breaks</span> before you change it.
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-700 sm:text-[17px]">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-700">
               Automated discovery, CMDB, and ViVID™ service maps—live in your environment in 60 minutes, feeding ServiceNow, Jira, and Ivanti.
             </p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -123,7 +123,7 @@ export function Home() {
                 <span aria-hidden="true">▶</span> Watch 2-Min ViVID Tour
               </button>
             </div>
-            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-semibold text-ink-700 sm:text-sm">
+            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-base font-semibold text-ink-700">
               <li className="inline-flex items-center gap-1.5">
                 <CheckIcon className="h-4 w-4 text-pine" /> SOC 2 Type 2
               </li>
@@ -167,7 +167,7 @@ export function Home() {
           ].map((item) => (
             <article key={item.title} className="card p-5">
               <h3 className="text-base font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.body}</p>
+              <p className="mt-2 text-base leading-relaxed text-ink-700">{item.body}</p>
             </article>
           ))}
         </div>
@@ -187,15 +187,15 @@ export function Home() {
               aria-pressed={step === index}
               onClick={() => setStep(index)}
               className={cx(
-                "overflow-hidden rounded-2xl border bg-white text-left",
+                "min-h-11 overflow-hidden rounded-2xl border bg-white text-left",
                 step === index ? "border-pine shadow-sm" : "border-slate-200/80",
               )}
             >
               <StudioFrame {...STEP_VISUAL[item.id]} alt="" flush aspect="4/3" />
               <span className="block px-4 py-3">
-                <span className="font-mono text-[11px] text-pine">0{index + 1}</span>
-                <span className="mt-1 block text-base font-semibold">{item.title}</span>
-                <span className="mt-1 block text-sm leading-snug text-ink-500">{item.summary}</span>
+                <span className="font-mono text-sm text-pine">0{index + 1}</span>
+                <span className="mt-1 block text-lg font-semibold">{item.title}</span>
+                <span className="mt-1 block text-base leading-relaxed text-ink-700">{item.summary}</span>
               </span>
             </button>
           ))}
@@ -205,7 +205,7 @@ export function Home() {
             <h3 className="text-2xl font-semibold tracking-tight">{active.title}</h3>
             <ul className="mt-4 space-y-3">
               {active.points.map((point) => (
-                <li key={point} className="flex gap-2 text-sm leading-relaxed">
+                <li key={point} className="flex gap-2 text-base leading-relaxed">
                   <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
                   <span>{point}</span>
                 </li>
@@ -233,7 +233,7 @@ export function Home() {
               aria-pressed={scenario === item.id}
               onClick={() => setScenario(item.id)}
               className={cx(
-                "rounded-2xl border px-4 py-3 text-left text-sm font-semibold",
+                "min-h-11 rounded-2xl border px-4 py-3 text-left text-base font-semibold",
                 scenario === item.id ? "border-pine bg-white shadow-card" : "border-line bg-white",
               )}
             >
@@ -243,12 +243,12 @@ export function Home() {
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-2" aria-live="polite">
           <article className="card p-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-500">Without ViVID</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-900">{scene.without}</p>
+            <p className="font-mono text-sm uppercase tracking-[0.12em] text-ink-700">Without ViVID</p>
+            <p className="mt-2 text-base leading-relaxed text-ink-950">{scene.without}</p>
           </article>
           <article className="card border-pine/30 bg-pine-soft p-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine">With ViVID</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-900">{scene.with}</p>
+            <p className="font-mono text-sm uppercase tracking-[0.12em] text-pine">With ViVID</p>
+            <p className="mt-2 text-base leading-relaxed text-ink-950">{scene.with}</p>
           </article>
         </div>
         <Link to="/platform/vivid" className="btn-line mt-5">
@@ -275,7 +275,7 @@ export function Home() {
           <ul className="flex flex-wrap justify-center gap-1.5 border-t border-slate-200/80 bg-white px-3 py-3 sm:absolute sm:inset-x-5 sm:bottom-4 sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0">
             {STACK_PILLS.map((name) => (
               <li key={name}>
-                <span className="inline-flex rounded-full border border-slate-200/80 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-ink-950 shadow-sm sm:text-xs">
+                <span className="inline-flex min-h-8 items-center rounded-full border border-slate-200/80 bg-white/95 px-3 py-1.5 text-sm font-semibold text-ink-950 shadow-sm">
                   {name}
                 </span>
               </li>
@@ -297,8 +297,8 @@ export function Home() {
           {OUTCOMES.map((item) => (
             <article key={item.name} className="card flex h-full flex-col p-5">
               <h3 className="text-xl font-semibold tracking-tight">{item.name}</h3>
-              <p className="mt-1 text-sm text-ink-500">{item.detail}</p>
-              <ul className="mt-4 space-y-2 text-sm">
+              <p className="mt-1 text-base text-ink-700">{item.detail}</p>
+              <ul className="mt-4 space-y-2 text-base">
                 {item.stats.map((stat) => (
                   <li key={stat} className="flex gap-2">
                     <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
@@ -310,8 +310,8 @@ export function Home() {
           ))}
         </div>
         <figure className="card mt-4 p-5">
-          <blockquote className="text-sm leading-relaxed text-ink-900">“{STORIES[0].quote}”</blockquote>
-          <figcaption className="mt-3 text-sm">
+          <blockquote className="text-base leading-relaxed text-ink-950">“{STORIES[0].quote}”</blockquote>
+          <figcaption className="mt-3 text-base">
             <span className="font-semibold">{STORIES[0].name}</span>
             <span className="text-ink-500"> · {STORIES[0].role}</span>
           </figcaption>
@@ -334,7 +334,7 @@ export function Home() {
               <span className="text-5xl font-semibold tracking-tight">$395</span>
               <span className="mb-1 text-lg font-medium text-ink-500">/mo</span>
             </p>
-            <p className="mt-1 text-sm font-medium text-ink-700">$4,740/yr · 2,000 assets included</p>
+            <p className="mt-1 text-base font-medium text-ink-700">$4,740/yr · 2,000 assets included</p>
             <Link to="/pricing" className="btn-line mt-5">
               See all plans
             </Link>
@@ -342,7 +342,7 @@ export function Home() {
           <article className="card p-6">
             <p className="kicker">Enterprise</p>
             <p className="mt-3 text-3xl font-semibold tracking-tight">Custom</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-500">
+            <p className="mt-2 text-base leading-relaxed text-ink-700">
               Pricing is based on server operating systems and physical devices. Private hosting, a multi-tenant portal, and a dedicated implementation manager are on this tier.
             </p>
             <Link to="/demo?focus=pricing" className="btn-line mt-5">
@@ -365,11 +365,11 @@ export function Home() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#08172B] via-[#08172B]/92 to-[#08172B]/35 lg:bg-gradient-to-r lg:from-[#08172B] lg:via-[#08172B]/88 lg:to-[#08172B]/10" />
         <div className="relative mx-auto grid min-h-[28rem] max-w-7xl items-center px-4 py-14 sm:min-h-[30rem] sm:py-16 lg:min-h-[26rem] lg:grid-cols-2">
           <div className="max-w-xl">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mint">60 minutes</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            <p className="font-mono text-sm font-medium uppercase tracking-[0.12em] text-mint">60 minutes</p>
+            <h2 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
               Your first dependency map in 60 minutes
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-white/80">
+            <p className="mt-3 text-lg leading-relaxed text-[#E6E7E9]">
               A discovery pass and a ViVID™ view, in about 60 minutes. Bring an engineer. Keep your ITSM.
             </p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row">
@@ -393,8 +393,8 @@ function StepArt({ id }: { id: (typeof STEPS)[number]["id"] }) {
   if (id === "discover") {
     return (
       <div className="rounded-2xl border border-line bg-white p-4">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">Attribute authority</p>
-        <ul className="mt-3 space-y-2 font-mono text-xs leading-relaxed">
+        <p className="font-mono text-sm uppercase tracking-wider text-ink-700">Attribute authority</p>
+        <ul className="mt-3 space-y-2 font-mono text-base leading-relaxed">
           <li className="flex justify-between gap-3 border-b border-line pb-2">
             <span>ci</span>
             <span>app-srv-03</span>
@@ -418,30 +418,42 @@ function StepArt({ id }: { id: (typeof STEPS)[number]["id"] }) {
   if (id === "map") {
     return (
       <div className="rounded-2xl border border-line bg-white p-4">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">Service definition</p>
-        <p className="mt-2 text-sm leading-relaxed text-ink-700">Defined in the UI or by CSV import. Dependencies underneath are discovered.</p>
-        <svg viewBox="0 0 320 140" className="mt-3 h-32 w-full" aria-hidden="true">
-          <path d="M60 70 C110 70 110 36 160 36" fill="none" stroke="#16A34A" strokeWidth="2" />
-          <path d="M160 36 C210 36 210 70 260 70" fill="none" stroke="#C5D0DC" strokeWidth="2" />
-          <path d="M160 36 C160 70 160 90 160 108" fill="none" stroke="#16A34A" strokeWidth="2" />
-          <circle cx="60" cy="70" r="14" fill="#07111F" />
-          <circle cx="160" cy="36" r="14" fill="#16A34A" />
-          <circle cx="260" cy="70" r="14" fill="#fff" stroke="#07111F" strokeWidth="2" />
-          <circle cx="160" cy="108" r="14" fill="#fff" stroke="#16A34A" strokeWidth="2" />
+        <p className="font-mono text-sm uppercase tracking-wider text-ink-700">Service definition</p>
+        <p className="mt-2 text-base leading-relaxed text-ink-700">Defined in the UI or by CSV import. Dependencies underneath are discovered.</p>
+        <svg viewBox="0 0 320 210" className="mt-4 h-52 w-full" aria-hidden="true">
+          <path d="M60 44 C110 44 110 96 160 96" fill="none" stroke="#15803D" strokeWidth="2.5" />
+          <path d="M160 96 C210 96 210 44 260 44" fill="none" stroke="#64748B" strokeWidth="2.5" />
+          <path d="M160 96 C160 130 160 148 160 156" fill="none" stroke="#15803D" strokeWidth="2.5" />
+          <circle cx="60" cy="44" r="16" fill="#07111F" />
+          <circle cx="160" cy="96" r="16" fill="#15803D" />
+          <circle cx="260" cy="44" r="16" fill="#fff" stroke="#07111F" strokeWidth="2" />
+          <circle cx="160" cy="156" r="16" fill="#fff" stroke="#15803D" strokeWidth="2" />
+          <text x="60" y="82" textAnchor="middle" fontSize="16" fontWeight="650" fill="#122033">
+            Lending
+          </text>
+          <text x="260" y="82" textAnchor="middle" fontSize="16" fontWeight="650" fill="#122033">
+            Payments
+          </text>
+          <text x="160" y="134" textAnchor="middle" fontSize="16" fontWeight="650" fill="#122033">
+            app-srv-03
+          </text>
+          <text x="160" y="196" textAnchor="middle" fontSize="16" fontWeight="650" fill="#122033">
+            Database
+          </text>
         </svg>
-        <p className="text-center text-xs text-ink-500">Lending → app-srv-03 → database, queue, payments</p>
+        <p className="text-center text-base text-ink-700">Lending → app-srv-03 → database, queue, payments</p>
       </div>
     );
   }
   return (
     <div className="rounded-2xl border border-line bg-white p-4">
-      <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">Before approval</p>
+      <p className="font-mono text-sm uppercase tracking-wider text-ink-700">Before approval</p>
       <div className="mt-3 rounded-xl bg-ink-950 p-4 text-white">
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">Blast radius</p>
-        <p className="mt-1 text-base font-semibold">app-srv-03</p>
-        <p className="mt-2 text-sm text-rose-200">12 impacted services · 2 open incidents · 1 pending change</p>
+        <p className="font-mono text-sm uppercase tracking-[0.12em] text-[#D5DEE8]">Blast radius</p>
+        <p className="mt-1 text-lg font-semibold">app-srv-03</p>
+        <p className="mt-2 text-base leading-relaxed text-rose-100">12 impacted services · 2 open incidents · 1 pending change</p>
       </div>
-      <p className="mt-3 text-xs leading-relaxed text-ink-500">Sample counts from the ViVID card. The change board sees them before the window.</p>
+      <p className="mt-3 text-base leading-relaxed text-ink-700">Sample counts from the ViVID card. The change board sees them before the window.</p>
     </div>
   );
 }

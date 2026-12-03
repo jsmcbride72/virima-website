@@ -165,15 +165,15 @@ const DESKTOP: Record<NodeId, { x: number; y: number }> = {
 };
 
 const MOBILE: Record<NodeId, { x: number; y: number }> = {
-  lending: { x: 50, y: 11 },
-  lb: { x: 20, y: 30 },
-  appsrv: { x: 78, y: 30 },
-  identity: { x: 20, y: 52 },
+  lending: { x: 50, y: 12 },
+  lb: { x: 18, y: 30 },
+  appsrv: { x: 82, y: 30 },
+  identity: { x: 18, y: 52 },
   db: { x: 50, y: 50 },
-  pay: { x: 80, y: 52 },
-  queue: { x: 22, y: 74 },
+  pay: { x: 82, y: 52 },
+  queue: { x: 18, y: 76 },
   edge: { x: 50, y: 74 },
-  cache: { x: 78, y: 74 },
+  cache: { x: 82, y: 76 },
 };
 
 const NODE_MAP = Object.fromEntries(NODES.map((node) => [node.id, node])) as Record<NodeId, MapNode>;
@@ -215,24 +215,24 @@ function NodeGlyph({ name }: { name: IconName }) {
 
 function BlastCard({ node, className }: { node: MapNode; className?: string }) {
   return (
-    <aside className={cx("rounded-2xl bg-ink-950 p-3.5 text-white shadow-[0_18px_40px_rgba(7,17,31,0.28)]", className)}>
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">Blast radius</p>
-      <p className="mt-1 truncate text-base font-semibold tracking-tight">{node.label}</p>
-      <ul className="mt-3 space-y-1.5 text-[12px] font-semibold leading-tight">
-        <li className="flex items-center gap-2 rounded-lg bg-rose-500/15 px-2 py-1.5 text-rose-100">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden="true" />
+    <aside className={cx("rounded-2xl bg-ink-950 p-4 text-white shadow-[0_18px_40px_rgba(7,17,31,0.28)]", className)}>
+      <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-[#D5DEE8]">Blast radius</p>
+      <p className="mt-1 text-lg font-semibold tracking-tight">{node.label}</p>
+      <ul className="mt-3 space-y-2 text-base font-semibold leading-snug">
+        <li className="flex min-h-11 items-center gap-2 rounded-lg bg-rose-500/15 px-3 py-2 text-rose-100">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-rose-300" aria-hidden="true" />
           {node.blast.services} impacted {node.blast.services === 1 ? "service" : "services"}
         </li>
-        <li className="flex items-center gap-2 rounded-lg bg-amber-400/15 px-2 py-1.5 text-amber-100">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" aria-hidden="true" />
+        <li className="flex min-h-11 items-center gap-2 rounded-lg bg-amber-400/15 px-3 py-2 text-amber-100">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-amber-300" aria-hidden="true" />
           {node.blast.incidents} open {node.blast.incidents === 1 ? "incident" : "incidents"}
         </li>
-        <li className="flex items-center gap-2 rounded-lg bg-sky-400/15 px-2 py-1.5 text-sky-100">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" aria-hidden="true" />
+        <li className="flex min-h-11 items-center gap-2 rounded-lg bg-sky-400/15 px-3 py-2 text-sky-100">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-sky-300" aria-hidden="true" />
           {node.blast.changes} pending {node.blast.changes === 1 ? "change" : "changes"}
         </li>
       </ul>
-      <Link to="/platform/vivid" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-mint hover:text-white">
+      <Link to="/platform/vivid" onClick={(event) => event.stopPropagation()} className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-mint hover:text-white">
         View full impact →
       </Link>
     </aside>
@@ -266,7 +266,7 @@ export function VividMap({
   return (
     <div className={cx("flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_16px_40px_rgba(7,17,31,0.08)]", className)}>
       <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5 sm:px-4">
-        <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-ink-950">
+        <p className="flex min-w-0 items-center gap-2 text-base font-semibold text-ink-950">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" aria-hidden="true" />
           <span className="truncate">ViVID service map</span>
           <span className="hidden text-ink-500 sm:inline" aria-hidden="true">
@@ -274,7 +274,7 @@ export function VividMap({
           </span>
           <span className="hidden truncate font-medium text-ink-500 sm:inline">Consumer Lending</span>
         </p>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-pine-soft px-2.5 py-1 text-xs font-semibold text-pine">
+        <span className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full bg-pine-soft px-3 py-1 text-sm font-semibold text-pine">
           <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
           Live
         </span>
@@ -286,7 +286,7 @@ export function VividMap({
       </div>
       <div className="relative">
         <div
-          className={cx("map-grid relative w-full", compact ? "aspect-[4/3]" : "aspect-[5/4] sm:aspect-[16/10]")}
+          className={cx("map-grid relative w-full", compact ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/5] sm:aspect-[16/10]")}
           role="group"
           aria-label="Sample ViVID topology. Select a node to update blast radius."
         >
@@ -320,12 +320,12 @@ export function VividMap({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedId(node.id)}
-                className={cx("absolute flex max-w-[5.5rem] flex-col items-center", active ? "z-20" : "z-10")}
+                className={cx("absolute flex w-16 max-w-[6.25rem] flex-col items-center sm:w-auto", active ? "z-20" : "z-10")}
                 style={{ left: `${point.x}%`, top: `${point.y}%`, transform: "translate(-50%, -18px)" }}
               >
                 <span
                   className={cx(
-                    "relative grid h-9 w-9 place-items-center rounded-xl border-2 bg-white shadow-sm sm:h-10 sm:w-10",
+                    "relative grid h-11 w-11 place-items-center rounded-xl border-2 bg-white shadow-sm sm:h-10 sm:w-10",
                     TONE[node.tone].box,
                     active && "ring-2 ring-ink-950 ring-offset-2",
                     inRadius && !active && "ring-2 ring-amber-400/80 ring-offset-1",
@@ -338,12 +338,12 @@ export function VividMap({
                     <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border border-white bg-red-600" title="Open incident" />
                   ) : null}
                   {change && node.pendingChange ? (
-                    <span className="absolute -left-1 -top-1 text-[9px] leading-none text-amber-600" aria-hidden="true">
+                    <span className="absolute -left-1.5 -top-2 text-sm leading-none text-amber-800" aria-hidden="true">
                       ▲
                     </span>
                   ) : null}
                   {vuln && node.vuln ? (
-                    <span className="absolute -bottom-1 -right-1 rounded bg-red-700 px-0.5 text-[8px] font-bold leading-tight text-white">
+                    <span className="absolute -bottom-1.5 -right-2 rounded bg-red-800 px-1 py-0.5 text-[11px] font-bold leading-none text-white">
                       NVD
                     </span>
                   ) : null}
@@ -351,7 +351,7 @@ export function VividMap({
                     {node.label}, {node.kind}
                   </span>
                 </span>
-                <span className="mt-1 max-w-full truncate text-center text-[10px] font-semibold leading-none text-ink-900 sm:text-[11px]">
+                <span className="mt-1 max-w-full text-center text-[15px] font-semibold leading-tight text-ink-950 md:text-xs">
                   {node.short}
                 </span>
               </button>
@@ -363,12 +363,12 @@ export function VividMap({
         </div>
         {narrow ? <BlastCard node={selected} className="mx-3 mb-3" /> : null}
       </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-3 py-2 text-[11px] font-medium text-ink-500 sm:px-4" aria-hidden="true">
-        <span className="inline-flex items-center gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-red-600" /> Open incident
+      <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-3 py-3 text-sm font-medium text-ink-700 sm:px-4" aria-hidden="true">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-red-700" /> Open incident
         </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="text-amber-600">▲</span> Pending change
+        <span className="inline-flex items-center gap-1.5">
+          <span className="text-amber-800">▲</span> Pending change
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="h-1.5 w-1.5 rounded-full bg-red-700" /> Vulnerability (NVD)
@@ -408,7 +408,7 @@ function Toggle({
       aria-pressed={pressed}
       onClick={onClick}
       className={cx(
-        "inline-flex min-h-9 items-center rounded-full border px-2.5 text-[11px] font-semibold sm:text-xs",
+        "inline-flex min-h-11 items-center rounded-full border px-3 py-2 text-left text-sm font-semibold leading-snug md:min-h-9 md:text-xs",
         pressed ? on : "border-line bg-white text-ink-700",
       )}
     >

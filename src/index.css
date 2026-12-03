@@ -64,7 +64,8 @@ body {
   }
 
   .field {
-    @apply w-full rounded-xl border border-line bg-white px-3 py-2.5 text-base text-ink-950 shadow-sm;
+    @apply min-h-11 w-full rounded-xl border border-line bg-white px-3 py-2.5 text-base text-ink-950 shadow-sm;
+    font-size: 16px;
   }
 
   .field:focus {
@@ -88,5 +89,82 @@ body {
   .animate-rise,
   .animate-dash {
     animation: none !important;
+  }
+}
+
+/* Phones and small tablets: body copy stays at least 16px, micro-labels
+   move up to 14px, and controls keep a 44px target. Unlayered so these
+   beat Tailwind utilities on narrow viewports only. */
+@media (max-width: 767px) {
+  .text-sm,
+  p.text-sm,
+  li.text-sm,
+  blockquote.text-sm,
+  figcaption.text-sm,
+  td.text-sm,
+  th.text-sm,
+  dd.text-sm,
+  dt.text-sm,
+  h2.text-sm,
+  h3.text-sm,
+  h4.text-sm,
+  span.text-sm,
+  label.text-sm,
+  legend.text-sm,
+  summary.text-sm,
+  ul.text-sm,
+  ol.text-sm,
+  div.text-sm,
+  button.text-sm,
+  a.text-sm {
+    font-size: 1rem;
+    line-height: 1.625;
+  }
+
+  .btn {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .text-xs,
+  .text-\[8px\],
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\],
+  .text-\[12px\],
+  .text-\[13px\] {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .kicker {
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+  }
+
+  .field,
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  summary {
+    min-height: 44px;
+  }
+
+  .mobile-drawer {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  button,
+  a,
+  summary,
+  label,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
   }
 }
