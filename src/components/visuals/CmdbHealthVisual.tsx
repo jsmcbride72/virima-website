@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SelectMark, TapHint } from "../affordance";
 import { cx } from "../../lib/cx";
 
 const METERS = [
@@ -81,7 +82,10 @@ export function CmdbHealthVisual() {
               <p className="mt-1 text-sm leading-relaxed text-ink-700">{meter.note}</p>
             </div>
           </div>
-          <div className="mt-4 space-y-1.5" role="group" aria-label="Health scores">
+          <div className="mt-4 flex justify-end">
+            <TapHint>Tap a score</TapHint>
+          </div>
+          <div className="mt-2 space-y-2" role="group" aria-label="Health scores">
             {METERS.map((item) => {
               const on = item.id === meter.id;
               return (
@@ -90,11 +94,14 @@ export function CmdbHealthVisual() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setMeterId(item.id)}
-                  className={cx("block min-h-11 w-full rounded-xl px-2 py-2 text-left", on ? "bg-[#F6F8FB]" : "hover:bg-[#F6F8FB]")}
+                  className={cx("group tap-tile block w-full min-h-11 rounded-xl px-3 py-2", on && "tap-tile-on")}
                 >
-                  <span className="flex items-baseline justify-between gap-3 text-base font-semibold text-ink-950">
+                  <span className="flex items-center justify-between gap-3 text-base font-semibold text-ink-950">
                     <span>{item.label}</span>
-                    <span className="font-mono text-sm text-ink-700">{item.score}</span>
+                    <span className="flex items-center gap-2">
+                      <span className="font-mono text-sm text-ink-700">{item.score}</span>
+                      <SelectMark active={on} />
+                    </span>
                   </span>
                   <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
                     <span className="block h-full rounded-full bg-[#16A34A]" style={{ width: `${item.score}%` }} />
@@ -108,8 +115,11 @@ export function CmdbHealthVisual() {
           </div>
         </div>
         <div className="p-4 sm:p-5">
-          <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink-700">CI lifecycle</p>
-          <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4" role="group" aria-label="CI lifecycle stages">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink-700">CI lifecycle</p>
+            <TapHint>Tap a stage</TapHint>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="CI lifecycle stages">
             {STAGES.map((item, index) => {
               const on = item.id === stage.id;
               return (
@@ -118,11 +128,9 @@ export function CmdbHealthVisual() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setStageId(item.id)}
-                  className={cx(
-                    "min-h-11 min-w-0 rounded-xl border px-2 py-2 text-left",
-                    on ? "border-[#16A34A] bg-[#E8F8EE]" : "border-line bg-white",
-                  )}
+                  className={cx("group tap-tile min-h-11 min-w-0 rounded-xl px-2.5 py-2 pr-7", on && "tap-tile-on")}
                 >
+                  <SelectMark active={on} className="absolute right-1.5 top-1.5" />
                   <span className="font-mono text-sm text-pine">0{index + 1}</span>
                   <span className="mt-0.5 block text-[15px] font-semibold leading-snug text-ink-950">{item.label}</span>
                 </button>

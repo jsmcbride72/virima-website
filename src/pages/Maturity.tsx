@@ -3,6 +3,7 @@ import { MATURITY_LEVELS, MATURITY_QUESTIONS, ROLES, maturityBand, maturityScore
 import { Field, NetlifyForm } from "../components/forms";
 import { PageHero } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { SelectMark } from "../components/affordance";
 import { cx } from "../lib/cx";
 
 export function Maturity() {
@@ -78,13 +79,12 @@ export function Maturity() {
                           />
                           <span
                             className={cx(
-                              "flex min-h-[44px] items-center justify-center rounded-xl border text-sm font-semibold peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink-950",
-                              answers[question.id] === level.value
-                                ? "border-pine bg-pine-soft text-ink-950"
-                                : "border-line bg-white text-ink-700",
+                              "group tap-tile flex min-h-11 items-center justify-between gap-1 rounded-xl px-2.5 text-sm font-semibold text-ink-950 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[-2px] peer-focus-visible:outline-ink-950",
+                              answers[question.id] === level.value && "tap-tile-on",
                             )}
                           >
                             {level.label}
+                            <SelectMark active={answers[question.id] === level.value} />
                           </span>
                         </label>
                       ))}

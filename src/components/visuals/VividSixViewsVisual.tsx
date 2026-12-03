@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { SelectMark, TapHint } from "../affordance";
 import { cx } from "../../lib/cx";
 
 type NodeKey = "lending" | "lb" | "api" | "pay" | "db" | "srv";
@@ -153,8 +154,11 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <div className="border-b border-line p-3">
-        <p className="px-0.5 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">ViVID™ · six views</p>
-        <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3" role="group" aria-label="ViVID map views">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-0.5">
+          <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">ViVID™ · six views</p>
+          <TapHint>Tap a view</TapHint>
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="ViVID map views">
           {VIEWS.map((item) => {
             const on = item.id === view.id;
             return (
@@ -165,11 +169,12 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
                 aria-pressed={on}
                 onClick={() => setViewId(item.id)}
                 className={cx(
-                  "min-h-11 min-w-0 rounded-xl border px-3 py-2 text-left text-sm font-semibold leading-snug",
-                  on ? "border-[#16A34A] bg-[#E8F8EE] text-ink-950" : "border-line bg-white text-ink-700",
+                  "group tap-tile flex min-h-11 min-w-0 items-center justify-between gap-1.5 rounded-xl px-2.5 py-2 text-sm font-semibold leading-snug text-ink-950",
+                  on && "tap-tile-on",
                 )}
               >
-                {item.tab}
+                <span className="min-w-0">{item.tab}</span>
+                <SelectMark active={on} />
               </button>
             );
           })}

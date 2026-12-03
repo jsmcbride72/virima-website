@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SelectMark, TapHint } from "../affordance";
 import { cx } from "../../lib/cx";
 
 const METRICS = ["Discovery Depth", "ViVID Visual Mapping", "Time to First Map", "Pricing Transparency"] as const;
@@ -94,22 +95,27 @@ export function CompareScorecardVisual({ slug }: { slug: string }) {
       <p className="mt-2 max-w-2xl text-base leading-relaxed text-ink-700">
         A relative reading of this comparison. Bar length summarizes that reading. It is not a third-party benchmark.
       </p>
-      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div className="mt-5 overflow-hidden rounded-2xl border border-slate-300/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-3 sm:px-4">
+          <p className="text-sm font-semibold text-ink-950">Metrics</p>
+          <TapHint>Tap a metric</TapHint>
+        </div>
         <ul>
           {METRICS.map((name, index) => {
             const on = metric === index;
             return (
-              <li key={name} className={cx("border-b border-line last:border-b-0", on && "bg-[#F6F8FB]")}>
-                <div className="flex flex-col gap-3 px-3 py-3 sm:flex-row sm:items-start sm:px-4">
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => setMetric(index)}
-                    className="inline-flex min-h-11 shrink-0 items-center text-left sm:w-48 sm:pt-1"
-                  >
+              <li key={name} className="border-b border-line last:border-b-0">
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setMetric(index)}
+                  className={cx("group tap-row flex-col gap-3 px-3 py-3 sm:flex-row sm:px-4", on && "tap-row-on")}
+                >
+                  <span className="flex min-h-11 shrink-0 items-center justify-between gap-3 sm:w-48 sm:pt-1">
                     <span className="text-base font-semibold text-ink-950">{name}</span>
-                  </button>
-                  <div
+                    <SelectMark active={on} />
+                  </span>
+                  <span
                     className={cx(
                       "grid min-w-0 flex-1 gap-3",
                       vendors.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2",
@@ -119,20 +125,22 @@ export function CompareScorecardVisual({ slug }: { slug: string }) {
                       const score = vendor.scores[index];
                       const virima = vendor.name === "Virima";
                       return (
-                        <div key={vendor.name} className="min-w-0">
-                          <p className={cx("text-base font-semibold", virima ? "text-[#116B34]" : "text-ink-950")}>{vendor.name}</p>
-                          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
-                            <div
-                              className={cx("h-full rounded-full", virima ? "bg-[#15803D]" : "bg-[#0B1F3A]")}
+                        <span key={vendor.name} className="min-w-0 text-left">
+                          <span className={cx("block text-base font-semibold", virima ? "text-[#116B34]" : "text-ink-950")}>
+                            {vendor.name}
+                          </span>
+                          <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
+                            <span
+                              className={cx("block h-full rounded-full", virima ? "bg-[#15803D]" : "bg-[#0B1F3A]")}
                               style={{ width: `${score.fill}%` }}
                             />
-                          </div>
-                          <p className="mt-1 text-[15px] leading-snug text-ink-700">{score.label}</p>
-                        </div>
+                          </span>
+                          <span className="mt-1 block text-[15px] leading-snug text-ink-700">{score.label.replaceAll("-", "\u2011")}</span>
+                        </span>
                       );
                     })}
-                  </div>
-                </div>
+                  </span>
+                </button>
               </li>
             );
           })}

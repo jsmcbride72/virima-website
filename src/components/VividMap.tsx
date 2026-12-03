@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowUpRight, choiceChipClass, TapHint } from "./affordance";
+import { CheckIcon } from "./Icons";
 import { cx } from "../lib/cx";
 import { useMedia } from "../lib/useMedia";
 
@@ -232,8 +234,13 @@ function BlastCard({ node, className }: { node: MapNode; className?: string }) {
           {node.blast.changes} pending {node.blast.changes === 1 ? "change" : "changes"}
         </li>
       </ul>
-      <Link to="/platform/vivid" onClick={(event) => event.stopPropagation()} className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-mint hover:text-white">
-        View full impact →
+      <Link
+        to="/platform/vivid"
+        onClick={(event) => event.stopPropagation()}
+        className="mt-2 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-mint hover:text-white"
+      >
+        View full impact
+        <ArrowUpRight className="h-3.5 w-3.5" />
       </Link>
     </aside>
   );
@@ -279,10 +286,11 @@ export function VividMap({
           Live
         </span>
       </div>
-      <div className="flex flex-wrap gap-1.5 border-b border-line px-3 py-2 sm:px-4">
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-line px-3 py-2 sm:px-4">
         <Toggle pressed={deps} onClick={() => setDeps((value) => !value)} label="Dependencies" />
         <Toggle pressed={vuln} onClick={() => setVuln((value) => !value)} label="Vulnerabilities / NIST NVD" tone="red" />
         <Toggle pressed={change} onClick={() => setChange((value) => !value)} label="Change impact" tone="amber" />
+        <TapHint className="ml-auto py-1">Tap a node</TapHint>
       </div>
       <div className="relative">
         <div
@@ -320,12 +328,12 @@ export function VividMap({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedId(node.id)}
-                className={cx("absolute flex w-16 max-w-[6.25rem] flex-col items-center sm:w-auto", active ? "z-20" : "z-10")}
-                style={{ left: `${point.x}%`, top: `${point.y}%`, transform: "translate(-50%, -18px)" }}
+                className={cx("group absolute flex min-h-11 min-w-11 cursor-pointer flex-col items-center", active ? "z-20" : "z-10")}
+                style={{ left: `${point.x}%`, top: `${point.y}%`, transform: "translate(-50%, -22px)" }}
               >
                 <span
                   className={cx(
-                    "relative grid h-11 w-11 place-items-center rounded-xl border-2 bg-white shadow-sm sm:h-10 sm:w-10",
+                    "relative grid h-11 w-11 place-items-center rounded-xl border-2 bg-white shadow-[0_2px_6px_rgba(15,23,42,0.12)] transition duration-150 group-hover:-translate-y-0.5 group-hover:shadow-md group-active:scale-95 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-active:scale-100",
                     TONE[node.tone].box,
                     active && "ring-2 ring-ink-950 ring-offset-2",
                     inRadius && !active && "ring-2 ring-amber-400/80 ring-offset-1",
@@ -347,11 +355,16 @@ export function VividMap({
                       NVD
                     </span>
                   ) : null}
+                  {active ? (
+                    <span className="absolute bottom-0.5 left-1/2 grid h-3.5 w-3.5 -translate-x-1/2 place-items-center rounded-full border border-white bg-[#15803D] text-white">
+                      <CheckIcon className="h-2.5 w-2.5" />
+                    </span>
+                  ) : null}
                   <span className="sr-only">
                     {node.label}, {node.kind}
                   </span>
                 </span>
-                <span className="mt-1 max-w-full text-center text-[15px] font-semibold leading-tight text-ink-950 md:text-xs">
+                <span className="mt-1.5 max-w-full text-center text-[15px] font-semibold leading-tight text-ink-950 md:text-sm">
                   {node.short}
                 </span>
               </button>
@@ -396,22 +409,16 @@ function Toggle({
   label: string;
   tone?: "green" | "red" | "amber";
 }) {
-  const on =
-    tone === "red"
-      ? "border-red-700 bg-red-50 text-red-900"
-      : tone === "amber"
-        ? "border-amber-700 bg-amber-50 text-amber-950"
-        : "border-pine bg-pine-soft text-pine";
   return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={cx(
-        "inline-flex min-h-11 items-center rounded-full border px-3 py-2 text-left text-sm font-semibold leading-snug md:min-h-9 md:text-xs",
-        pressed ? on : "border-line bg-white text-ink-700",
-      )}
-    >
+    <button type="button" aria-pressed={pressed} onClick={onClick} className={cx(choiceChipClass(pressed, tone), "px-3 text-left text-sm leading-snug")}>
+      {pressed ? (
+        <CheckIcon
+          className={cx(
+            "h-3.5 w-3.5 shrink-0",
+            tone === "red" ? "text-red-800" : tone === "amber" ? "text-amber-800" : "text-[#15803D]",
+          )}
+        />
+      ) : null}
       {label}
     </button>
   );

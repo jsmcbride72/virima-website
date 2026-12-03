@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CheckIcon } from "../Icons";
 import { cx } from "../../lib/cx";
 
 const AUDIENCE = {
@@ -53,21 +54,25 @@ export function StaleVsRuntimeVisual() {
       <article className="overflow-hidden rounded-2xl border border-[#16A34A]/35 bg-white shadow-card">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
           <h3 className="text-base font-semibold text-ink-950">Trusted Runtime Truth</h3>
-          <div className="flex rounded-full border border-line bg-[#F6F8FB] p-0.5" role="group" aria-label="Who runs the pre-change check">
-            {(Object.keys(AUDIENCE) as Array<keyof typeof AUDIENCE>).map((key) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={who === key}
-                onClick={() => setWho(key)}
-                className={cx(
-                  "min-h-11 rounded-full px-3 py-2 text-sm font-semibold",
-                  who === key ? "bg-white text-ink-950 shadow-sm" : "text-ink-500",
-                )}
-              >
-                {AUDIENCE[key].label}
-              </button>
-            ))}
+          <div className="flex rounded-full border border-slate-300/80 bg-[#F6F8FB] p-1 shadow-[0_1px_2px_rgba(15,23,42,0.06)]" role="group" aria-label="Who runs the pre-change check">
+            {(Object.keys(AUDIENCE) as Array<keyof typeof AUDIENCE>).map((key) => {
+              const on = who === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setWho(key)}
+                  className={cx(
+                    "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition active:scale-[0.985] motion-reduce:active:scale-100",
+                    on ? "bg-white text-ink-950 shadow-sm" : "text-ink-700 hover:bg-white/80 hover:text-ink-950",
+                  )}
+                >
+                  {on ? <CheckIcon className="h-3.5 w-3.5 text-[#15803D]" /> : null}
+                  {AUDIENCE[key].label}
+                </button>
+              );
+            })}
           </div>
         </header>
         <div className="map-grid px-3 py-4 sm:px-4">

@@ -7,7 +7,7 @@ import {
   ASSET_STEP,
   estimateAssets,
 } from "../content";
-import { cx } from "../lib/cx";
+import { ChoiceChip } from "./affordance";
 
 export function Estimator({ compact = false }: { compact?: boolean }) {
   const [assets, setAssets] = useState(2000);
@@ -51,18 +51,9 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {ASSET_PRESETS.map((preset) => (
-          <button
-            key={preset}
-            type="button"
-            aria-pressed={assets === preset}
-            onClick={() => setAssets(preset)}
-            className={cx(
-              "min-h-11 rounded-full border px-4 text-base font-semibold",
-              assets === preset ? "border-pine bg-pine-soft text-ink-950" : "border-line bg-white text-ink-700",
-            )}
-          >
+          <ChoiceChip key={preset} active={assets === preset} onClick={() => setAssets(preset)} className="px-4 text-base">
             {preset.toLocaleString("en-US")}
-          </button>
+          </ChoiceChip>
         ))}
       </div>
       <p className="mt-4 text-sm font-semibold text-ink-950">{estimate.annual}</p>

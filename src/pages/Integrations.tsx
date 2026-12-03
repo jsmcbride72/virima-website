@@ -4,7 +4,7 @@ import { INTEGRATION_CATEGORIES, INTEGRATIONS, ITSM_DETAILS } from "../data/inte
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { ServiceNowSyncVisual, StudioFrame, VISUALS } from "../components/visuals";
-import { cx } from "../lib/cx";
+import { ChoiceChip } from "../components/affordance";
 
 export function Integrations() {
   const [category, setCategory] = useState<(typeof INTEGRATION_CATEGORIES)[number]>("All");
@@ -46,18 +46,9 @@ export function Integrations() {
         <SectionHeading kicker="ITSM" title="Seven bi-directional connectors." lede="Cherwell is covered with Ivanti. These are the ITSM platforms on virima.com." />
         <div className="mt-6 flex flex-wrap gap-2">
           {ITSM_DETAILS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={open === item.id}
-              onClick={() => setOpen(item.id)}
-              className={cx(
-                "inline-flex min-h-11 items-center rounded-full border px-4 text-base font-semibold",
-                open === item.id ? "border-pine bg-pine-soft text-pine" : "border-line bg-white text-ink-700",
-              )}
-            >
+            <ChoiceChip key={item.id} active={open === item.id} onClick={() => setOpen(item.id)} className="px-4 text-base">
               {item.name}
-            </button>
+            </ChoiceChip>
           ))}
         </div>
         {ITSM_DETAILS.filter((item) => item.id === open).map((item) => (
@@ -89,21 +80,18 @@ export function Integrations() {
         </div>
         <div className="mt-5 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Integration categories">
           {INTEGRATION_CATEGORIES.map((item) => (
-            <button
+            <ChoiceChip
               key={item}
-              type="button"
               role="tab"
-              id={`integration-tab-${item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              aria-selected={category === item}
-              aria-controls="integration-directory"
+              tone="inverse"
+              active={category === item}
               onClick={() => setCategory(item)}
-              className={cx(
-                "inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-base font-semibold",
-                category === item ? "border-pine bg-ink-950 text-white" : "border-line bg-white text-ink-700",
-              )}
+              id={`integration-tab-${item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+              ariaControls="integration-directory"
+              className="px-4 text-base"
             >
               {item}
-            </button>
+            </ChoiceChip>
           ))}
         </div>
         <ul

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FAQS } from "../content";
+import { DisclosureMark } from "./affordance";
 
 export function FaqList() {
   const [open, setOpen] = useState<string[]>(["asset"]);
@@ -24,9 +25,7 @@ export function FaqList() {
                 }
               >
                 {item.question}
-                <span aria-hidden="true" className="font-mono text-lg text-pine">
-                  {expanded ? "–" : "+"}
-                </span>
+                <DisclosureMark open={expanded} />
               </button>
             </h3>
             <div id={panelId} role="region" hidden={!expanded} className="px-4 pb-4 text-base leading-relaxed text-ink-700">
