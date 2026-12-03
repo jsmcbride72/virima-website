@@ -4,6 +4,7 @@ import { LOGO_WALL } from "../data/company";
 import { ArrowIcon } from "../components/Icons";
 import { PageHero, Section } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { StudioFrame, VISUALS } from "../components/visuals";
 
 const CASES = [
   {
@@ -37,6 +38,7 @@ export function Customers() {
         kicker="Customers"
         title="Proof, with the names attached."
         lede="Hexagon is a logo. Segra and the healthcare system are published outcomes. The quotes below are the ones people signed."
+        visual={<StudioFrame {...VISUALS.runtime} priority badge="Named outcomes" />}
       />
       <section className="border-b border-line bg-[#F6F8FB]">
         <div className="mx-auto max-w-7xl px-4 py-8">
@@ -98,9 +100,11 @@ export function Customers() {
               <h3 className="text-2xl font-semibold tracking-tight">{item.name}</h3>
               <p className="mt-1 text-sm text-ink-500">{item.role}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-700">{item.summary}</p>
-              <ul className="mt-4 space-y-2 text-sm">
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {item.stats.map((stat) => (
-                  <li key={stat}>{stat}</li>
+                  <li key={stat} className="rounded-xl border border-line bg-[#F6F8FB] px-3 py-2.5 text-base font-semibold leading-snug text-ink-950">
+                    {stat}
+                  </li>
                 ))}
               </ul>
             </article>

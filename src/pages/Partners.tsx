@@ -3,6 +3,7 @@ import { SOLUTION_PARTNERS, TECH_PARTNERS } from "../data/company";
 import { PARTNER_PORTAL_URL } from "../data/nav";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { StudioFrame, VISUALS } from "../components/visuals";
 
 export function Partners() {
   return (
@@ -15,6 +16,7 @@ export function Partners() {
         kicker="Partners"
         title="Technology alliances and the firms that deliver them."
         lede="Ivanti, Halo, TeamDynamix, Xurrent, Jira Service Management, and Hornbill on the technology side. Eighteen solution partners and distributors across the regions Virima publishes."
+        visual={<StudioFrame {...VISUALS.integrations} priority badge="Alliances" />}
       >
         <a href={PARTNER_PORTAL_URL} className="btn-primary">
           Partner portal

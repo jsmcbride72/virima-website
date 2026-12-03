@@ -6,7 +6,7 @@ import { CheckIcon } from "../components/Icons";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
-import { CompareScorecardVisual } from "../components/visuals";
+import { CompareScorecardVisual, StudioFrame, VISUALS } from "../components/visuals";
 import { NotFound } from "./NotFound";
 
 function Mark({ value }: { value: string }) {
@@ -35,6 +35,7 @@ export function CompareHub() {
         kicker="Compare"
         title="Four comparisons. The same public sources."
         lede="Virima’s own reading of Device42, ServiceNow, BMC Discovery, Lansweeper, and Faddom. Each page keeps the capability matrix, the limits Virima states about itself, and the September 2026 note."
+        visual={<StudioFrame {...VISUALS.runtime} priority badge="Side by side" />}
       />
       <Section className="bg-[#F6F8FB]">
         <div className="grid gap-4 md:grid-cols-2">
@@ -80,7 +81,10 @@ export function CompareDetail() {
         </div>
       </div>
       <Section className="bg-[#F6F8FB]">
-        <SectionHeading kicker="What changed in 2026" title="The context around this comparison." lede={page.context} />
+        <div className="grid items-center gap-8 xl:grid-cols-2">
+          <SectionHeading kicker="What changed in 2026" title="The context around this comparison." lede={page.context} />
+          <StudioFrame {...VISUALS.vivid} badge="ViVID" aspect="16/9" />
+        </div>
       </Section>
       <Section id="matrix" className="bg-white">
         <SectionHeading kicker="At a glance" title="Capability by capability." />
@@ -168,15 +172,21 @@ export function CompareDetail() {
             <article key={profile.name} className="card flex h-full flex-col p-5">
               <h3 className="text-xl font-semibold">{profile.name}</h3>
               <p className="mt-3 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">Strengths</p>
-              <ul className="mt-2 space-y-1 text-sm">
+              <ul className="mt-2 space-y-2 text-base">
                 {profile.strengths.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} className="flex gap-2">
+                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-pine" />
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
               <p className="mt-3 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink-700">Limitations</p>
-              <ul className="mt-2 space-y-1 text-sm text-ink-700">
+              <ul className="mt-2 space-y-2 text-base text-ink-700">
                 {profile.limitations.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} className="flex gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-500" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
               <p className="mt-4 text-base leading-relaxed text-ink-700">{profile.choose}</p>

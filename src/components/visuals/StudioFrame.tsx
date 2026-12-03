@@ -9,6 +9,7 @@ export function StudioFrame({
   badge,
   flush = false,
   aspect,
+  fill = false,
   className,
 }: {
   src: string;
@@ -19,6 +20,8 @@ export function StudioFrame({
   badge?: string;
   flush?: boolean;
   aspect?: "4/3" | "16/9";
+  /** Stretch to the grid cell so a short photo does not leave an empty column. */
+  fill?: boolean;
   className?: string;
 }) {
   const ratio = aspect ? aspect.replace("/", " / ") : `${width} / ${height}`;
@@ -28,9 +31,10 @@ export function StudioFrame({
       className={cx(
         "relative overflow-hidden bg-[#F7F6F3]",
         flush ? "border-b border-slate-200/80" : "rounded-2xl border border-slate-200/80 shadow-card",
+        fill && "min-h-64 xl:h-full xl:min-h-[28rem]",
         className,
       )}
-      style={{ aspectRatio: ratio }}
+      style={fill ? undefined : { aspectRatio: ratio }}
     >
       <img
         src={src}

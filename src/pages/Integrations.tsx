@@ -5,6 +5,7 @@ import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { ServiceNowSyncVisual, StudioFrame, VISUALS } from "../components/visuals";
 import { ChoiceChip } from "../components/affordance";
+import { PointCards } from "../components/topicBands";
 
 export function Integrations() {
   const [category, setCategory] = useState<(typeof INTEGRATION_CATEGORIES)[number]>("All");
@@ -52,14 +53,12 @@ export function Integrations() {
           ))}
         </div>
         {ITSM_DETAILS.filter((item) => item.id === open).map((item) => (
-          <article key={item.id} className="card mt-4 p-5" aria-live="polite">
-            <h3 className="text-2xl font-semibold tracking-tight">{item.name}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-700">{item.summary}</p>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-500">
-              {item.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
+          <article key={item.id} className="mt-4 space-y-3" aria-live="polite">
+            <div className="card p-5">
+              <h3 className="text-2xl font-semibold tracking-tight">{item.name}</h3>
+              <p className="mt-2 text-base leading-relaxed text-ink-700">{item.summary}</p>
+            </div>
+            <PointCards points={item.points} className={item.points.length > 1 ? "sm:grid-cols-2" : undefined} />
           </article>
         ))}
       </Section>
