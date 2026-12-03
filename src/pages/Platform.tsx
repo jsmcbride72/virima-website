@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { PLATFORM_TOPICS } from "../data/platform";
+import { NavMark } from "../components/affordance";
 import { ArrowIcon } from "../components/Icons";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
@@ -88,16 +89,22 @@ export function Platform() {
         <SectionHeading kicker="Deep dives" title="The rest of the platform." />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {PLATFORM_TOPICS.filter((topic) => topic.slug !== "itsm").map((topic) => (
-            <Link key={topic.slug} to={`/platform/${topic.slug}`} className="card flex h-full flex-col p-5 hover:border-pine/40">
-              <p className="kicker">{topic.kicker}</p>
+            <Link key={topic.slug} to={`/platform/${topic.slug}`} className="card group tap-card flex h-full flex-col p-5">
+              <span className="flex items-start justify-between gap-3">
+                <p className="kicker">{topic.kicker}</p>
+                <NavMark />
+              </span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">{topic.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-500">{topic.lede}</p>
               <span className="mt-4 text-sm font-semibold text-pine">Open the deep dive</span>
             </Link>
           ))}
           {extras.map((item) => (
-            <Link key={item.to} to={item.to} className="card flex h-full flex-col p-5 hover:border-pine/40">
-              <p className="kicker">Also on the platform</p>
+            <Link key={item.to} to={item.to} className="card group tap-card flex h-full flex-col p-5">
+              <span className="flex items-start justify-between gap-3">
+                <p className="kicker">Also on the platform</p>
+                <NavMark />
+              </span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">{item.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.lede}</p>
               <span className="mt-4 text-sm font-semibold text-pine">Read it</span>

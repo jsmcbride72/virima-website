@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { LOGIN_URL, NAV, type NavItem } from "../data/nav";
 import { cx } from "../lib/cx";
+import { ChevronRight } from "./affordance";
 import { ArrowIcon, CloseIcon, MenuIcon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -235,9 +236,10 @@ function MobileGroup({
               <Link
                 to={child.to}
                 onClick={onNavigate}
-                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium text-ink-700 hover:bg-paper"
+                className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-base font-medium text-ink-700 hover:bg-paper"
               >
                 {child.label}
+                <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
               </Link>
             </li>
           ))}
@@ -302,11 +304,14 @@ function DesktopItem({
               <Link
                 key={child.to}
                 to={child.to}
-                className="block rounded-xl px-3 py-2 hover:bg-paper"
+                className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-paper"
                 onClick={onClose}
               >
-                <span className="block text-sm font-semibold text-ink-950">{child.label}</span>
-                {child.note ? <span className="block text-xs text-ink-500">{child.note}</span> : null}
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink-950">{child.label}</span>
+                  {child.note ? <span className="block text-xs leading-snug text-ink-500">{child.note}</span> : null}
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
               </Link>
             ))}
           </div>

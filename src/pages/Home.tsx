@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { STORIES } from "../content";
+import { SelectMark, TapHint } from "../components/affordance";
 import { ArrowIcon, CheckIcon } from "../components/Icons";
 import { ProofBar } from "../components/ProofBar";
 import { Section, SectionHeading } from "../components/Section";
@@ -179,26 +180,32 @@ export function Home() {
           title="Discover. Map. Act."
           lede="One path from a scan to a service map a change window can use. The first map is the point of the 60 minutes."
         />
-        <div className="mt-8 grid gap-2 md:grid-cols-3" role="group" aria-label="Discover, map, act">
-          {STEPS.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={step === index}
-              onClick={() => setStep(index)}
-              className={cx(
-                "min-h-11 overflow-hidden rounded-2xl border bg-white text-left",
-                step === index ? "border-pine shadow-sm" : "border-slate-200/80",
-              )}
-            >
-              <StudioFrame {...STEP_VISUAL[item.id]} alt="" flush aspect="4/3" />
-              <span className="block px-4 py-3">
-                <span className="font-mono text-sm text-pine">0{index + 1}</span>
-                <span className="mt-1 block text-lg font-semibold">{item.title}</span>
-                <span className="mt-1 block text-base leading-relaxed text-ink-700">{item.summary}</span>
-              </span>
-            </button>
-          ))}
+        <div className="mt-8 flex justify-end">
+          <TapHint>Tap a step</TapHint>
+        </div>
+        <div className="mt-2 grid gap-2 md:grid-cols-3" role="group" aria-label="Discover, map, act">
+          {STEPS.map((item, index) => {
+            const on = step === index;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setStep(index)}
+                className={cx("group tap-tile min-h-11 rounded-2xl", on && "tap-tile-on")}
+              >
+                <span className="block overflow-hidden rounded-t-2xl">
+                  <StudioFrame {...STEP_VISUAL[item.id]} alt="" flush aspect="4/3" />
+                </span>
+                <SelectMark active={on} className="absolute right-3 top-3 z-10" />
+                <span className="block px-4 py-3">
+                  <span className="font-mono text-sm text-pine">0{index + 1}</span>
+                  <span className="mt-1 block text-lg font-semibold">{item.title}</span>
+                  <span className="mt-1 block text-base leading-relaxed text-ink-700">{item.summary}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
         <div className="mt-4 grid gap-6 rounded-3xl border border-line bg-[#F6F8FB] p-5 sm:p-6 lg:grid-cols-2" aria-live="polite">
           <div>
@@ -225,21 +232,28 @@ export function Home() {
         <div className="mt-8">
           <VividSixViewsVisual initial="blast" />
         </div>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {SCENARIOS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={scenario === item.id}
-              onClick={() => setScenario(item.id)}
-              className={cx(
-                "min-h-11 rounded-2xl border px-4 py-3 text-left text-base font-semibold",
-                scenario === item.id ? "border-pine bg-white shadow-card" : "border-line bg-white",
-              )}
-            >
-              {item.title}
-            </button>
-          ))}
+        <div className="mt-4 flex justify-end">
+          <TapHint>Tap a situation</TapHint>
+        </div>
+        <div className="mt-2 grid gap-3 md:grid-cols-2">
+          {SCENARIOS.map((item) => {
+            const on = scenario === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setScenario(item.id)}
+                className={cx(
+                  "group tap-tile flex min-h-11 items-center justify-between gap-3 rounded-2xl px-4 py-3 text-base font-semibold text-ink-950",
+                  on && "tap-tile-on",
+                )}
+              >
+                <span>{item.title}</span>
+                <SelectMark active={on} />
+              </button>
+            );
+          })}
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-2" aria-live="polite">
           <article className="card p-5">

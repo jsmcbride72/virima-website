@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SelectMark, TapHint } from "../affordance";
 import { cx } from "../../lib/cx";
 
 const SOURCES = [
@@ -55,12 +56,15 @@ export function DiscoveryPipelineVisual() {
 
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
-      <div className="border-b border-line px-4 py-3">
-        <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">Discovery pipeline</p>
-        <p className="mt-1 text-base text-ink-700">Click a source. The CI keeps the attributes that source just saw.</p>
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 border-b border-line px-4 py-3">
+        <div className="min-w-0">
+          <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">Discovery pipeline</p>
+          <p className="mt-1 text-base text-ink-700">The CI keeps the attributes that source just saw.</p>
+        </div>
+        <TapHint className="ml-auto pt-0.5">Tap a source</TapHint>
       </div>
       <div className="p-3 sm:p-4">
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2" role="group" aria-label="Discovery sources">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" role="group" aria-label="Discovery sources">
           {SOURCES.map((item) => {
             const on = item.id === source.id;
             return (
@@ -69,19 +73,22 @@ export function DiscoveryPipelineVisual() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setActive(item.id)}
-                className={cx(
-                  "min-h-11 min-w-0 rounded-xl border px-2 py-2 text-left",
-                  on ? "border-[#16A34A] bg-[#E8F8EE]" : "border-line bg-[#F6F8FB]",
-                )}
+                className={cx("group tap-tile flex min-h-11 min-w-0 items-start justify-between gap-1 rounded-xl px-2.5 py-2", on && "tap-tile-on")}
               >
-                <span className="block text-[15px] font-semibold leading-snug text-ink-950">{item.title}</span>
-                <span className="mt-0.5 block text-sm leading-snug text-ink-700">{item.detail}</span>
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-semibold leading-snug text-ink-950">{item.title}</span>
+                  <span className="mt-0.5 block text-sm leading-snug text-ink-700">{item.detail}</span>
+                </span>
+                <SelectMark active={on} />
               </button>
             );
           })}
         </div>
 
-        <svg viewBox="0 0 300 36" preserveAspectRatio="none" className="mt-1 h-8 w-full" aria-hidden="true">
+        <div className="flex justify-center py-1 sm:hidden" aria-hidden="true">
+          <span className="h-4 w-px bg-[#10B981]" />
+        </div>
+        <svg viewBox="0 0 300 36" preserveAspectRatio="none" className="mt-1 hidden h-8 w-full sm:block" aria-hidden="true">
           <Connector d="M50 0 C50 20, 150 16, 150 36" on={source.id === "agentless"} />
           <Connector d="M150 0 V36" on={source.id === "cloud"} />
           <Connector d="M250 0 C250 20, 150 16, 150 36" on={source.id === "agent"} />

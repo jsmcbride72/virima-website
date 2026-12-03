@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { NavMark } from "../components/affordance";
 import { CheckIcon } from "../components/Icons";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
@@ -76,14 +77,15 @@ export function TrustedTruth() {
         <SectionHeading kicker="Three pillars" title="Discover. Understand. Govern." />
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {PILLARS.map((pillar, index) => (
-            <article key={pillar.title} className="card flex h-full flex-col p-5">
-              <p className="font-mono text-[11px] text-pine">0{index + 1}</p>
-              <h3 className="mt-2 text-xl font-semibold">{pillar.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-500">{pillar.body}</p>
-              <Link to={pillar.to} className="mt-4 text-sm font-semibold text-pine">
-                Go deeper
-              </Link>
-            </article>
+            <Link key={pillar.title} to={pillar.to} className="card group tap-card flex h-full flex-col p-5">
+              <span className="flex items-start justify-between gap-3">
+                <span className="font-mono text-xs text-pine">0{index + 1}</span>
+                <NavMark />
+              </span>
+              <h3 className="mt-2 text-xl font-semibold text-ink-950">{pillar.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-500">{pillar.body}</p>
+              <span className="mt-4 text-sm font-semibold text-pine">Go deeper</span>
+            </Link>
           ))}
         </div>
       </Section>

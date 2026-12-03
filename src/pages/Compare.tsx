@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { COMPARE_DISCLAIMER, COMPARE_UPDATED, COMPARES, getCompare } from "../data/compare";
 import { STORIES } from "../content";
+import { NavMark } from "../components/affordance";
 import { CheckIcon } from "../components/Icons";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
@@ -38,8 +39,11 @@ export function CompareHub() {
       <Section className="bg-[#F6F8FB]">
         <div className="grid gap-4 md:grid-cols-2">
           {COMPARES.map((item) => (
-            <Link key={item.slug} to={`/compare/${item.slug}`} className="card flex h-full flex-col p-5 hover:border-pine/40">
-              <p className="kicker">{item.kicker}</p>
+            <Link key={item.slug} to={`/compare/${item.slug}`} className="card group tap-card flex h-full flex-col p-5">
+              <span className="flex items-start justify-between gap-3">
+                <p className="kicker">{item.kicker}</p>
+                <NavMark />
+              </span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">{item.title}</h2>
               <p className="mt-2 text-base leading-relaxed text-ink-700">{item.lede}</p>
               <span className="mt-4 text-base font-semibold text-pine">Read the comparison</span>

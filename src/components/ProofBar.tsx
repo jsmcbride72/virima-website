@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "./affordance";
 
 function Stars({ value }: { value: number }) {
   return (
@@ -40,8 +41,9 @@ export function ProofBar() {
             The Bancorp <span className="font-normal text-ink-500">·</span> Hexagon{" "}
             <span className="font-normal text-ink-500">·</span> Segra
           </p>
-          <Link to="/customers" className="mt-1 inline-flex min-h-11 items-center text-base font-semibold text-pine">
+          <Link to="/customers" className="mt-1 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
             + more
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
         <div className="border-b border-line px-4 py-4 lg:border-b-0 lg:border-r">

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { LEARNING, OUTBOUND, RESOURCE_FAQS, WHITEPAPERS } from "../data/resources";
+import { NavMark } from "../components/affordance";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
@@ -29,8 +30,11 @@ export function Resources() {
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
           {WHITEPAPERS.map((item) => (
             <li key={item.title}>
-              <a href="https://virima.com/whitepapers" className="card flex h-full flex-col p-4 hover:border-pine/40">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.note}</span>
+              <a href="https://virima.com/whitepapers" className="card group tap-card flex h-full flex-col p-4">
+                <span className="flex items-start justify-between gap-3">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-pine">{item.note}</span>
+                  <NavMark />
+                </span>
                 <span className="mt-2 font-semibold text-ink-950">{item.title}</span>
               </a>
             </li>
@@ -46,8 +50,9 @@ export function Resources() {
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {LEARNING.map((item) => (
             <li key={item.title}>
-              <a href={item.href} className="card block p-4 font-semibold hover:border-pine/40">
-                {item.title}
+              <a href={item.href} className="card group tap-card flex min-h-11 items-start justify-between gap-3 p-4 font-semibold text-ink-950">
+                <span>{item.title}</span>
+                <NavMark />
               </a>
             </li>
           ))}

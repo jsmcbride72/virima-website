@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { PERSONAS, USE_CASES, getUseCase } from "../data/useCases";
+import { NavMark } from "../components/affordance";
 import { CheckIcon } from "../components/Icons";
 import { Qa } from "../components/Qa";
 import { PageHero, Section, SectionHeading } from "../components/Section";
@@ -37,8 +38,11 @@ export function UseCases() {
             const item = USE_CASES.find((entry) => entry.slug === spot.slug);
             if (!item) return null;
             return (
-              <Link key={item.slug} to={`/use-cases/${item.slug}`} className="card flex h-full flex-col overflow-hidden p-0 hover:border-pine/40">
-                <StudioFrame {...spot.visual} alt="" badge={spot.badge} flush aspect="4/3" />
+              <Link key={item.slug} to={`/use-cases/${item.slug}`} className="card group tap-card flex h-full flex-col p-0">
+                <span className="relative block overflow-hidden rounded-t-2xl">
+                  <StudioFrame {...spot.visual} alt="" badge={spot.badge} flush aspect="4/3" />
+                  <NavMark className="absolute right-3 top-3 z-10" />
+                </span>
                 <span className="flex flex-1 flex-col p-5">
                   <span className="kicker">{item.nav}</span>
                   <span className="mt-2 text-2xl font-semibold tracking-tight text-ink-950">{item.title}</span>
@@ -54,9 +58,12 @@ export function UseCases() {
         <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">Start from a persona</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {PERSONAS.map((persona) => (
-            <Link key={persona.id} to={persona.to} className="card p-4 hover:border-pine/40">
-              <p className="text-lg font-semibold">{persona.label}</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-500">{persona.blurb}</p>
+            <Link key={persona.id} to={persona.to} className="card group tap-card block p-4">
+              <span className="flex items-start justify-between gap-2">
+                <span className="text-lg font-semibold text-ink-950">{persona.label}</span>
+                <NavMark />
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-ink-500">{persona.blurb}</span>
             </Link>
           ))}
         </div>
@@ -65,8 +72,11 @@ export function UseCases() {
         <SectionHeading kicker="More use cases" title="The rest of the operational list." />
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {USE_CASES.filter((item) => !SPOTLIGHTS.some((spot) => spot.slug === item.slug)).map((item) => (
-            <Link key={item.slug} to={`/use-cases/${item.slug}`} className="card flex h-full flex-col p-5 hover:border-pine/40">
-              <p className="kicker">{item.nav}</p>
+            <Link key={item.slug} to={`/use-cases/${item.slug}`} className="card group tap-card flex h-full flex-col p-5">
+              <span className="flex items-start justify-between gap-3">
+                <p className="kicker">{item.nav}</p>
+                <NavMark />
+              </span>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">{item.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-500">{item.problem}</p>
               <span className="mt-4 text-sm font-semibold text-pine">Open this use case</span>
