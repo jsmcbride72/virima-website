@@ -160,6 +160,31 @@ body {
     outline: 2px solid #07111f;
     outline-offset: -2px;
   }
+
+  .logo-wall {
+    @apply mt-6 grid grid-cols-2 items-center gap-x-6 gap-y-8 sm:mt-8 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-4;
+  }
+
+  .logo-wall li {
+    @apply flex min-h-16 items-center justify-center px-1 sm:min-h-[4.75rem];
+  }
+
+  .logo-wall img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.12);
+    opacity: 0.94;
+    transition: filter 180ms ease, opacity 180ms ease;
+  }
+
+  .logo-wall li:hover img,
+  .logo-wall li:focus-within img {
+    filter: none;
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -175,7 +200,8 @@ body {
   .tap-tile,
   .tap-card,
   .tap-chip,
-  .tap-row {
+  .tap-row,
+  .logo-wall img {
     transition: none;
   }
 

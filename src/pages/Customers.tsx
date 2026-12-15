@@ -41,16 +41,16 @@ export function Customers() {
         visual={<StudioFrame {...VISUALS.runtime} priority badge="Named outcomes" />}
       />
       <section className="border-b border-line bg-[#F6F8FB]">
-        <div className="mx-auto max-w-7xl px-4 py-8">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:py-12">
           <p className="kicker">Logo wall</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {LOGO_WALL.map((name) => (
-              <li key={name} className="rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold text-ink-950">
-                {name}
+          <ul className="logo-wall" aria-label="Customer and partner logos">
+            {LOGO_WALL.map((logo) => (
+              <li key={logo.name}>
+                <img src={logo.src} alt={`${logo.name} logo`} style={{ maxHeight: logo.height }} />
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-ink-500">Hexagon is shown as a logo. Virima has not published a Hexagon case study.</p>
+          <p className="mt-6 text-xs text-ink-500">Hexagon is shown as a logo. Virima has not published a Hexagon case study.</p>
         </div>
       </section>
       <section className="border-b border-line bg-white">
