@@ -47,15 +47,21 @@ export const SOLUTION_PARTNERS: { name: string; region: string; note?: string }[
   { name: "Process Panda", region: "Australia, United Kingdom, and North America", note: "Halo reseller" },
 ];
 
-export const LOGO_WALL = [
-  "The Bancorp",
-  "Hexagon",
-  "Corient",
-  "County of Los Angeles",
-  "Greif",
-  "National General",
-  "Stifel",
-  "StreamLine Partners",
+/**
+ * Customer and partner marks in public/assets/logos.
+ * `height` is the optical cap, in pixels.
+ * The Bancorp and Corient SVGs use the official reversed wordmark paths,
+ * with the white fill set to the positive ink so they read on this light band.
+ */
+export const LOGO_WALL: { name: string; src: string; height: number }[] = [
+  { name: "The Bancorp", src: "/assets/logos/the-bancorp.svg", height: 34 },
+  { name: "Hexagon", src: "/assets/logos/hexagon.svg", height: 40 },
+  { name: "Corient", src: "/assets/logos/corient.svg", height: 28 },
+  { name: "County of Los Angeles", src: "/assets/logos/county-of-los-angeles.png", height: 76 },
+  { name: "Greif", src: "/assets/logos/greif.svg", height: 32 },
+  { name: "National General", src: "/assets/logos/national-general.png", height: 70 },
+  { name: "Stifel", src: "/assets/logos/stifel.svg", height: 38 },
+  { name: "StreamLine Partners", src: "/assets/logos/streamline-partners.png", height: 54 },
 ];
 
 export const WHY = [
