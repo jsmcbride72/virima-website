@@ -143,7 +143,7 @@ function HolidayCard() {
       />
       <WrapRibbons />
       <div
-        className="pointer-events-none absolute -right-4 top-1 z-[2] w-[12.25rem] sm:-right-5 sm:top-0.5 sm:w-[15.25rem] lg:-right-6 lg:top-4 lg:w-[17rem]"
+        className="pointer-events-none absolute right-3 top-2 z-[2] w-[12rem] sm:right-3 sm:top-1.5 sm:w-[15rem] lg:right-5 lg:top-6 lg:w-[16.25rem]"
         aria-hidden="true"
       >
         <div className="bow-frame relative origin-[62%_26%] rotate-[8deg]">
