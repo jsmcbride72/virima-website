@@ -4,7 +4,7 @@ import { BusinessProBanner } from "../components/BusinessProBanner";
 import { ArrowIcon, CheckIcon } from "../components/Icons";
 import { Seo } from "../components/Seo";
 import { ChoiceChip } from "../components/affordance";
-import { ThemeToggle } from "../components/theme";
+import { ThemeToggle, useTheme } from "../components/theme";
 import { BUILD_WAVES, PROGRESS_LOG, ROLLOUT, STATUS_FILTERS, type BuildStatus, type StatusFilter } from "../data/buildProgression";
 import { INTEGRATION_LOGOS, INTEGRATIONS } from "../data/integrations";
 import { NAV } from "../data/nav";
@@ -65,10 +65,25 @@ const TOKEN_TABS = [
   { id: "script", label: "FOUC-Free Theme Script", code: THEME_SCRIPT },
 ] as const;
 
-function scrollToId(id: string) {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  window.history.replaceState(null, "", `#${id}`);
+const SPY_LINE = 132;
+
+function sectionThreshold(headerHeight: number) {
+  return Math.max(SPY_LINE, headerHeight + 8);
+}
+
+function sectionInView(headerHeight: number) {
+  const line = sectionThreshold(headerHeight);
+  const root = document.documentElement;
+  const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 4;
+  if (atBottom) return SECTIONS[SECTIONS.length - 1].id;
+
+  let current: string = SECTIONS[0].id;
+  for (const item of SECTIONS) {
+    const node = document.getElementById(item.id);
+    if (!node) continue;
+    if (node.getBoundingClientRect().top <= line) current = item.id;
+  }
+  return current;
 }
 
 function downloadTokens() {
@@ -85,11 +100,25 @@ function downloadTokens() {
 
 export function StyleGuide() {
   const headerRef = useRef<HTMLElement>(null);
+  const asideRef = useRef<HTMLElement>(null);
+  const lockRef = useRef<string | null>(null);
+  const settleRef = useRef(0);
+  const { theme } = useTheme();
   const [headerH, setHeaderH] = useState(112);
   const [active, setActive] = useState<string>(SECTIONS[0].id);
   const liveCount = BUILD_WAVES.filter((wave) => wave.status === "live").length;
   const progress = (liveCount / BUILD_WAVES.length) * 100;
   const activeGroup = SECTIONS.find((item) => item.id === active)?.group ?? "hub";
+  const dark = theme === "dark";
+
+  const activate = (id: string) => {
+    window.clearTimeout(settleRef.current);
+    lockRef.current = id;
+    setActive(id);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    window.history.replaceState(null, "", `#${id}`);
+  };
 
   useEffect(() => {
     const el = headerRef.current;
@@ -102,20 +131,64 @@ export function StyleGuide() {
   }, []);
 
   useEffect(() => {
-    const nodes = SECTIONS.map((item) => document.getElementById(item.id)).filter((node): node is HTMLElement => Boolean(node));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        const top = visible[0]?.target.id;
-        if (top) setActive(top);
-      },
-      { rootMargin: "-15% 0px -60% 0px", threshold: [0.15, 0.4, 0.7] },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
+    let frame = 0;
+
+    const publish = () => {
+      frame = 0;
+      if (lockRef.current) return;
+      const next = sectionInView(headerH);
+      setActive((prev) => (prev === next ? prev : next));
+    };
+
+    const requestUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(publish);
+    };
+
+    const onScroll = () => {
+      const locked = lockRef.current;
+      if (locked) {
+        window.clearTimeout(settleRef.current);
+        settleRef.current = window.setTimeout(() => {
+          if (lockRef.current !== locked) return;
+          lockRef.current = null;
+          publish();
+        }, 140);
+        return;
+      }
+      requestUpdate();
+    };
+
+    const release = () => {
+      if (!lockRef.current) return;
+      lockRef.current = null;
+      requestUpdate();
+    };
+
+    publish();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("wheel", release, { passive: true });
+    window.addEventListener("touchstart", release, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", requestUpdate);
+      window.removeEventListener("wheel", release);
+      window.removeEventListener("touchstart", release);
+      window.clearTimeout(settleRef.current);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [headerH]);
+
+  useEffect(() => {
+    const aside = asideRef.current;
+    const link = aside?.querySelector<HTMLElement>(`a[href="#${active}"]`);
+    if (!aside || !link) return;
+    const linkRect = link.getBoundingClientRect();
+    const asideRect = aside.getBoundingClientRect();
+    if (linkRect.top < asideRect.top) aside.scrollTop -= asideRect.top - linkRect.top + 8;
+    else if (linkRect.bottom > asideRect.bottom) aside.scrollTop += linkRect.bottom - asideRect.bottom + 8;
+  }, [active]);
 
   return (
     <div className="min-h-screen bg-paper text-ink-950" style={{ ["--sg-header" as string]: `${headerH}px` }}>
@@ -150,7 +223,7 @@ export function StyleGuide() {
             id="section-jump"
             className="field toolbar-control"
             value={active}
-            onChange={(event) => scrollToId(event.target.value)}
+            onChange={(event) => activate(event.target.value)}
           >
             {SECTIONS.map((item) => (
               <option key={item.id} value={item.id}>
@@ -162,28 +235,47 @@ export function StyleGuide() {
       </header>
 
       <div className="mx-auto flex max-w-[90rem]">
-        <aside className="sticky top-[var(--sg-header)] hidden h-[calc(100dvh-var(--sg-header))] w-60 shrink-0 overflow-y-auto border-r border-line bg-white py-4 lg:block">
+        <aside ref={asideRef} className="sticky top-[var(--sg-header)] hidden h-[calc(100dvh-var(--sg-header))] w-60 shrink-0 overflow-y-auto border-r border-line bg-white py-4 lg:block">
           <p className="px-4 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">On this page</p>
           <nav aria-label="Design hub sections" className="mt-2">
             <ul>
-              {SECTIONS.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={active === item.id ? "location" : undefined}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      scrollToId(item.id);
-                    }}
-                    className={cx(
-                      "block border-l-2 px-4 py-1.5 text-sm leading-snug",
-                      active === item.id ? "border-pine font-semibold text-ink-950" : "border-transparent text-ink-700 hover:text-ink-950",
-                    )}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+              {SECTIONS.map((item) => {
+                const on = active === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      aria-current={on ? "location" : undefined}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        activate(item.id);
+                      }}
+                      className={cx(
+                        "relative block border-l-[3px] px-4 py-2 text-sm leading-snug",
+                        on ? "font-semibold" : "border-transparent font-medium text-ink-700 hover:bg-paper hover:text-ink-950",
+                      )}
+                      style={
+                        on
+                          ? {
+                              borderLeftColor: dark ? "#34D399" : "#15803D",
+                              background: dark ? "rgba(16, 185, 129, 0.16)" : "#E8F8EE",
+                              color: dark ? "#F4F8FC" : "#07111F",
+                            }
+                          : undefined
+                      }
+                    >
+                      {on ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-0 left-0 w-1"
+                          style={{ background: dark ? "#34D399" : "#15803D" }}
+                        />
+                      ) : null}
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         </aside>
@@ -231,7 +323,7 @@ export function StyleGuide() {
                       href={`#${card.id}`}
                       onClick={(event) => {
                         event.preventDefault();
-                        scrollToId(card.id);
+                        activate(card.id);
                       }}
                       aria-current={on ? "location" : undefined}
                       className={cx("rise-card rounded-2xl border bg-white p-5 shadow-card", on ? "border-pine" : "border-line")}
