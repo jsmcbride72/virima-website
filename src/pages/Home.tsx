@@ -7,7 +7,7 @@ import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { SiteLink } from "../components/SiteLink";
 import { ClosingCta, RichFaq, StackStrip, Testimonials } from "../components/siteBlocks";
-import { VividMap } from "../components/VividMap";
+import { HeroCarousel } from "../components/HeroCarousel";
 import { StaleVsRuntimeVisual, VISUALS } from "../components/visuals";
 import { cx } from "../lib/cx";
 
@@ -45,7 +45,7 @@ export function Home() {
               </SiteLink>
             </div>
           </div>
-          <VividMap />
+          <HeroCarousel />
         </div>
       </section>
 
@@ -129,7 +129,7 @@ export function Home() {
         </div>
       </Section>
 
-      <section className="dark-surface relative isolate overflow-hidden bg-[#08172B] text-white">
+      <section className="relative isolate overflow-hidden bg-[#F7FBFA]">
         <img
           src={VISUALS.runtime.src}
           alt=""
@@ -137,17 +137,19 @@ export function Home() {
           height={VISUALS.runtime.height}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-[#08172B]/88" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.94)_72%,rgba(255,255,255,0.4)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.92)_46%,rgba(255,255,255,0.16)_100%)]" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-16">
-          <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-mint">
+          <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-pine">
             — Virima · See what you're missing
           </p>
-          <h2 className="mt-2 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
+          <h2 className="mt-2 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-balance text-[#0B1220] sm:text-4xl">
             The agentic IT era runs on runtime truth.
           </h2>
-          <p className="mt-3 text-lg leading-relaxed text-[#E6E7E9]">Not ticket history, not manual CMDB maintenance.</p>
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-[#334155]">
+            Not ticket history, not manual CMDB maintenance.
+          </p>
           <SiteLink href={DEMO_URL} className="btn-primary mt-6">
             Schedule Demo
             <ArrowIcon />

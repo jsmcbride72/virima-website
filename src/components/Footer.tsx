@@ -74,10 +74,10 @@ const columns = [
 ] as const;
 
 const BADGES = [
-  { src: "/assets/logos/badges/footer-aws.webp", alt: "AWS" },
-  { src: "/assets/logos/badges/footer-aicpa.webp", alt: "AICPA SOC" },
-  { src: "/assets/logos/badges/footer-iso-27001.webp", alt: "ISO 27001" },
-  { src: "/assets/logos/badges/footer-iso-27017.webp", alt: "ISO 27017" },
+  { src: "/assets/logos/badges/footer-aws.png", alt: "AWS" },
+  { src: "/assets/logos/badges/footer-aicpa.png", alt: "AICPA SOC" },
+  { src: "/assets/logos/badges/footer-iso-27001.png", alt: "ISO 27001" },
+  { src: "/assets/logos/badges/footer-iso-27017.png", alt: "ISO 27017" },
 ] as const;
 
 export function Footer() {

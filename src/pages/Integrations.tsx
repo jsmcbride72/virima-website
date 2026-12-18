@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { CONTACT_URL, DEMO_URL } from "../data/live";
-import { INTEGRATION_CATEGORIES, INTEGRATIONS } from "../data/integrations";
+import { INTEGRATION_CATEGORIES, INTEGRATION_CUSTOMERS, INTEGRATION_LOGOS, INTEGRATIONS } from "../data/integrations";
 import { ChoiceChip } from "../components/affordance";
 import { SiteLink } from "../components/SiteLink";
 import { PageHero, Section, SectionHeading } from "../components/Section";
@@ -66,27 +66,32 @@ export function Integrations() {
       </PageHero>
 
       <Section id="directory" className="bg-white">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <SectionHeading kicker="Directory" title={`${visible.length} of 40 connectors`} />
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <label htmlFor="integration-search" className="block text-base font-medium">
-              Search
+          <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <div className="relative min-w-0 flex-1 sm:w-72 sm:flex-none">
+              <label htmlFor="integration-search" className="sr-only">
+                Search
+              </label>
+              <SearchIcon />
               <input
                 id="integration-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className="field mt-1.5 sm:w-64"
-                placeholder="ServiceNow, Okta, AWS…"
+                className="toolbar-control field pl-11"
+                placeholder="Search connectors"
                 type="search"
               />
-            </label>
-            <label htmlFor="integration-sort" className="block text-base font-medium">
-              Sort by
+            </div>
+            <div className="relative min-w-0 sm:w-52">
+              <label htmlFor="integration-sort" className="sr-only">
+                Sort by
+              </label>
               <select
                 id="integration-sort"
                 value={sort}
                 onChange={(event) => setSort(event.target.value as SortId)}
-                className="field mt-1.5 sm:w-48"
+                className="toolbar-control field appearance-none pr-10"
               >
                 {SORTS.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -94,7 +99,8 @@ export function Integrations() {
                   </option>
                 ))}
               </select>
-            </label>
+              <ChevronIcon />
+            </div>
           </div>
         </div>
 
@@ -104,7 +110,7 @@ export function Integrations() {
             Reset Filter
           </button>
         </div>
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Integration categories">
+        <div className="mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Integration categories">
           <ChoiceChip active={category === "All"} onClick={() => setCategory("All")} className="px-4">
             All
           </ChoiceChip>
@@ -118,7 +124,14 @@ export function Integrations() {
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           {visible.map((item) => (
             <li key={item.name} className="card flex h-full flex-col p-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.category}</p>
+              <div className="flex h-14 items-center">
+                <img
+                  src={INTEGRATION_LOGOS[item.name]}
+                  alt=""
+                  className="max-h-10 w-auto max-w-[11rem] object-contain object-left"
+                />
+              </div>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.category}</p>
               <h3 className="mt-1 text-lg font-semibold">{item.name}</h3>
               <p className="mt-2 text-base leading-relaxed text-ink-700">{item.summary}</p>
             </li>
@@ -132,10 +145,27 @@ export function Integrations() {
       </Section>
 
       <Section className="bg-paper">
-        <CustomerLogos heading="Trusted by leading organizations" />
+        <CustomerLogos heading="Trusted by leading organizations" logos={INTEGRATION_CUSTOMERS} plain />
       </Section>
       <Testimonials />
       <ClosingCta contactLabel="Contact us" />
     </>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" aria-hidden="true">
+      <circle cx="8.5" cy="8.5" r="5.25" fill="none" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M12.5 12.5 16.5 16.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ChevronIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" aria-hidden="true">
+      <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

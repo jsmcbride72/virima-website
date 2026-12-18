@@ -28,14 +28,14 @@ export const ANNOUNCEMENTS = [
 ] as const;
 
 export const STACK_LOGOS = [
-  { name: "ServiceNow", src: "/assets/logos/stack/servicenow.webp", height: 28 },
-  { name: "Atlassian", src: "/assets/logos/stack/atlassian.webp", height: 28 },
-  { name: "AWS", src: "/assets/logos/stack/aws.webp", height: 36 },
-  { name: "Okta", src: "/assets/logos/stack/okta.webp", height: 28 },
-  { name: "Microsoft Azure", src: "/assets/logos/stack/azure.webp", height: 32 },
-  { name: "TeamDynamix", src: "/assets/logos/stack/teamdynamix.webp", height: 22 },
+  { name: "ServiceNow", src: "/assets/logos/stack/servicenow.png", height: 28 },
+  { name: "Atlassian", src: "/assets/logos/stack/atlassian.png", height: 28 },
+  { name: "AWS", src: "/assets/logos/stack/aws.png", height: 36 },
+  { name: "Okta", src: "/assets/logos/stack/okta.png", height: 28 },
+  { name: "Microsoft Azure", src: "/assets/logos/stack/azure.png", height: 32 },
+  { name: "TeamDynamix", src: "/assets/logos/stack/teamdynamix.png", height: 22 },
   { name: "Hornbill", src: "/assets/logos/stack/hornbill.svg", height: 26 },
-  { name: "Ivanti", src: "/assets/logos/stack/ivanti.webp", height: 28 },
+  { name: "Ivanti", src: "/assets/logos/stack/ivanti.png", height: 28 },
   { name: "Xurrent", src: "/assets/logos/stack/xurrent.svg", height: 32 },
 ] as const;
 
@@ -141,19 +141,19 @@ export const PERSONAS = [
 export const CERTIFICATIONS = [
   {
     title: "SOC 2 Type 2",
-    badge: "/assets/logos/badges/soc2.webp",
+    badge: "/assets/logos/badges/soc2.png",
     badgeAlt: "AICPA SOC 2",
     body: "Independently audited security controls that meet enterprise governance and compliance standards.",
   },
   {
     title: "ISO/IEC 27001:2022",
-    badge: "/assets/logos/badges/iso-27001.webp",
+    badge: "/assets/logos/badges/iso-27001.png",
     badgeAlt: "ISO 27001",
     body: "Independently certified information security management — audited against the world's most recognized standard for data protection.",
   },
   {
     title: "ISO/IEC 27017:2015",
-    badge: "/assets/logos/badges/iso-27017.webp",
+    badge: "/assets/logos/badges/iso-27017.png",
     badgeAlt: "ISO/IEC 27017:2015",
     body: "Independently certified cloud security controls — extending ISO 27001 with additional safeguards built specifically for cloud service environments.",
   },

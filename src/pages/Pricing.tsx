@@ -147,7 +147,7 @@ export function Pricing() {
 
       <Section id="comparison" className="bg-white">
         <SectionHeading kicker="Comparison" title="Full Feature-by-Feature Comparison" />
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Comparison categories">
+        <div className="mt-6 flex w-full max-w-full gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Comparison categories">
           {COMPARISON_TABS.map((item) => (
             <ChoiceChip
               key={item}
@@ -164,7 +164,7 @@ export function Pricing() {
           ))}
         </div>
 
-        <div id="comparison-table" role="tabpanel" className="mt-6 hidden md:block">
+        <div id="comparison-table" role="tabpanel" className="mt-6 hidden max-w-full overflow-x-auto md:block">
           <table className="w-full border-collapse text-left text-sm">
             <caption className="sr-only">Business Pro and Enterprise feature comparison</caption>
             <thead className="sticky top-[var(--site-header,4rem)] z-20 bg-white">

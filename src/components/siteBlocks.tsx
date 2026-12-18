@@ -77,14 +77,14 @@ export function StackStrip() {
         <h2 className="text-center text-base font-semibold tracking-tight text-ink-950 sm:text-lg">
           Built to work with your stack
         </h2>
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:gap-x-10">
+        <ul className="mt-6 grid grid-cols-3 items-center gap-x-3 gap-y-6 sm:gap-x-8">
           {STACK_LOGOS.map((logo) => (
             <li key={logo.name} className="flex h-12 items-center justify-center">
               <img
                 src={logo.src}
                 alt={`${logo.name} logo`}
-                style={{ height: logo.height }}
-                className="w-auto max-w-[9.5rem] object-contain sm:max-w-[11rem]"
+                style={{ maxHeight: logo.height }}
+                className="h-auto w-auto max-w-full object-contain"
               />
             </li>
           ))}
@@ -94,14 +94,27 @@ export function StackStrip() {
   );
 }
 
-export function CustomerLogos({ heading = "Trusted by leading organizations" }: { heading?: string }) {
+export function CustomerLogos({
+  heading = "Trusted by leading organizations",
+  logos = LOGO_WALL,
+  plain = false,
+}: {
+  heading?: string;
+  logos?: readonly { name: string; src: string; height: number }[];
+  plain?: boolean;
+}) {
   return (
     <div>
       <h2 className="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">{heading}</h2>
-      <ul className="logo-wall" aria-label="Customer logos">
-        {LOGO_WALL.map((logo) => (
-          <li key={logo.name}>
-            <img src={logo.src} alt={`${logo.name} logo`} style={{ maxHeight: logo.height }} />
+      <ul className={plain ? "mt-6 grid grid-cols-3 items-center gap-x-4 gap-y-8 sm:gap-x-8" : "logo-wall"} aria-label="Customer logos">
+        {logos.map((logo) => (
+          <li key={logo.name} className={plain ? "flex h-16 items-center justify-center" : undefined}>
+            <img
+              src={logo.src}
+              alt={`${logo.name} logo`}
+              style={{ maxHeight: logo.height }}
+              className={plain ? "h-auto w-auto max-w-full object-contain" : undefined}
+            />
           </li>
         ))}
       </ul>
@@ -143,9 +156,9 @@ export function ClosingCta({ contactLabel = "Contact Us" }: { contactLabel?: str
         height={VISUALS.cta.height}
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 -z-10 h-full w-full object-cover object-right"
+        className="absolute inset-0 h-full w-full object-cover object-right"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#08172B] via-[#08172B]/92 to-[#08172B]/40 lg:bg-gradient-to-r lg:from-[#08172B] lg:via-[#08172B]/88 lg:to-[#08172B]/20" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,#08172B_0%,rgba(8,23,43,0.96)_38%,rgba(8,23,43,0.72)_62%,rgba(8,23,43,0.4)_100%)]" />
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-16">
         <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-mint">Get started</p>
         <h2 className="mt-2 max-w-xl text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
