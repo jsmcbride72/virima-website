@@ -19,6 +19,11 @@ import { Resources } from "./pages/Resources";
 import { TrustedTruth } from "./pages/TrustedTruth";
 import { UseCaseDetail, UseCases } from "./pages/UseCases";
 
+function RedirectWithQuery({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${to}${search}${hash}`} replace />;
+}
+
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 
@@ -51,12 +56,14 @@ export default function App() {
           <Route path="/use-cases/:slug" element={<UseCaseDetail />} />
           <Route path="/solutions" element={<Navigate to="/use-cases" replace />} />
           <Route path="/solutions/*" element={<Navigate to="/use-cases" replace />} />
-          <Route path="/integrations" element={<Integrations />} />
+          <Route path="/integrations/all-integrations" element={<Integrations />} />
+          <Route path="/integrations" element={<RedirectWithQuery to="/integrations/all-integrations" />} />
           <Route path="/compare" element={<CompareHub />} />
           <Route path="/compare/:slug" element={<CompareDetail />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/case-studies" element={<Navigate to="/customers" replace />} />
-          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/pricing-plans" element={<Pricing />} />
+          <Route path="/pricing" element={<RedirectWithQuery to="/pricing-plans" />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/company" element={<Company />} />
           <Route path="/why-virima" element={<Navigate to="/company#why" replace />} />

@@ -4,54 +4,46 @@ import { Logo } from "./Logo";
 
 const columns = [
   {
-    title: "Platform",
+    title: "Features",
     links: [
-      { to: "/platform", label: "Overview" },
-      { to: "/platform/discovery", label: "Discovery" },
-      { to: "/platform/cmdb", label: "CMDB" },
-      { to: "/platform/vivid", label: "ViVID service maps" },
-      { to: "/platform/itam", label: "ITAM" },
       { to: "/trusted-runtime-truth", label: "Trusted Runtime Truth" },
+      { to: "/platform/discovery", label: "IT Discovery" },
+      { to: "/platform/cmdb", label: "CMDB" },
+      { to: "/platform/vivid", label: "ViVID™ Service Mapping" },
+      { to: "/platform/itam", label: "IT Asset Management" },
+      { to: "/platform/itom", label: "IT Operations Management" },
     ],
   },
   {
-    title: "Use cases",
+    title: "Quick Links",
     links: [
-      { to: "/use-cases", label: "All use cases" },
-      { to: "/use-cases/incident-response", label: "Incident response" },
-      { to: "/use-cases/change-management", label: "Change" },
-      { to: "/use-cases/audit-readiness", label: "Audit readiness" },
-      { to: "/use-cases/mergers-acquisitions", label: "Mergers" },
+      { to: "/", label: "Home" },
+      { to: "/pricing-plans", label: "Pricing" },
+      { to: "/integrations/all-integrations", label: "Integrations" },
+      { to: "/use-cases", label: "Solutions" },
+      { to: "/company#why", label: "Why Virima" },
+      { to: "/resources#faqs", label: "FAQs" },
     ],
   },
   {
     title: "Compare",
     links: [
       { to: "/compare", label: "All comparisons" },
-      { to: "/compare/device42-servicenow", label: "Device42 + ServiceNow" },
-      { to: "/compare/device42-bmc", label: "Device42 + BMC" },
-      { to: "/compare/lansweeper", label: "Lansweeper" },
-      { to: "/compare/faddom", label: "Faddom" },
+      { to: "/compare/device42-servicenow", label: "Virima vs Device42 vs ServiceNow" },
+      { to: "/compare/device42-bmc", label: "Virima vs Device42 vs BMC" },
+      { to: "/compare/lansweeper", label: "Virima vs Lansweeper" },
+      { to: "/compare/faddom", label: "Virima vs Faddom" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { to: "/resources", label: "Library" },
+      { to: "/resources", label: "Resource library" },
       { to: "/resources#whitepapers", label: "Whitepapers" },
-      { to: "/resources#faqs", label: "FAQs" },
-      { to: "/maturity", label: "CMDB maturity" },
-      { to: "/pricing", label: "Pricing" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { to: "/company", label: "Why Virima" },
+      { to: "/company", label: "About us" },
       { to: "/customers", label: "Customers" },
       { to: "/partners", label: "Partners" },
-      { to: "/contact", label: "Contact" },
-      { to: "/free-trial", label: "See your first map" },
+      { to: "/contact", label: "Contact Us" },
     ],
   },
 ] as const;
@@ -59,7 +51,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="dark-surface bg-ink-950 text-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <Logo tone="light" />
           <p className="mt-4 text-base leading-relaxed text-[#E6E7E9]">
@@ -68,7 +60,7 @@ export function Footer() {
           <ul className="mt-4">
             <li>
               <a href={LOGIN_URL} className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
-                Log in
+                Customer Sign-In
               </a>
             </li>
             <li>
@@ -78,12 +70,12 @@ export function Footer() {
             </li>
             <li>
               <a href={PARTNER_PORTAL_URL} className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
-                Partner portal
+                Partner Portal
               </a>
             </li>
             <li>
               <a href="https://virima.com/privacy-policy" className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
-                Privacy policy
+                Privacy Policy
               </a>
             </li>
           </ul>
@@ -96,7 +88,7 @@ export function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm"
+                    className="inline-flex min-h-11 w-full items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm"
                   >
                     {link.label}
                   </Link>
@@ -108,8 +100,8 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-sm leading-relaxed text-[#D5DEE8] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Virima. SOC 2 Type 2 · ISO/IEC 27001:2022 · ISO/IEC 27017:2015.</p>
-          <p>ViVID and Trusted Runtime Truth are Virima product names. No per-module fees.</p>
+          <p>© {new Date().getFullYear()} Virima Inc. All rights Reserved</p>
+          <p>SOC 2 Type 2 · ISO/IEC 27001:2022 · ISO/IEC 27017:2015</p>
         </div>
       </div>
     </footer>

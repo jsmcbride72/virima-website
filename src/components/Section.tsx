@@ -11,7 +11,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cx("scroll-mt-20 py-14 sm:py-20", className)}>
+    <section id={id} className={cx("scroll-mt-44 py-14 sm:py-20", className)}>
       <div className="mx-auto max-w-7xl px-4">{children}</div>
     </section>
   );
