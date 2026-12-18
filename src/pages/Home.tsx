@@ -7,7 +7,7 @@ import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { ClosingCta, RichFaq, StackStrip, Testimonials } from "../components/siteBlocks";
 import { VividMap } from "../components/VividMap";
-import { StaleVsRuntimeVisual, StudioFrame, VISUALS } from "../components/visuals";
+import { StaleVsRuntimeVisual, VISUALS } from "../components/visuals";
 import { cx } from "../lib/cx";
 
 export function Home() {
@@ -201,20 +201,16 @@ export function Home() {
       </Section>
 
       <Section id="trust" className="bg-white">
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-          <div>
-            <SectionHeading kicker="— Trust & Security" title="Independently verified. Enterprise-ready." />
-            <div className="mt-8 grid gap-3">
-              {CERTIFICATIONS.map((item) => (
-                <article key={item.title} className="card p-5">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">Certified</p>
-                  <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-ink-700">{item.body}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-          <StudioFrame {...VISUALS.security} badge="SOC 2 · ISO 27001 · ISO 27017" />
+        <SectionHeading kicker="— Trust & Security" title="Independently verified. Enterprise-ready." />
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {CERTIFICATIONS.map((item) => (
+            <article key={item.title} className="card flex h-full flex-col items-start p-5">
+              <img src={item.badge} alt={item.badgeAlt} className="h-24 w-24 object-contain" />
+              <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">Certified</p>
+              <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-ink-700">{item.body}</p>
+            </article>
+          ))}
         </div>
       </Section>
 

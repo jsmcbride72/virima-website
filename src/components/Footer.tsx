@@ -48,6 +48,13 @@ const columns = [
   },
 ] as const;
 
+const BADGES = [
+  { src: "/assets/logos/badges/footer-aws.webp", alt: "AWS" },
+  { src: "/assets/logos/badges/footer-aicpa.webp", alt: "AICPA SOC" },
+  { src: "/assets/logos/badges/footer-iso-27001.webp", alt: "ISO 27001" },
+  { src: "/assets/logos/badges/footer-iso-27017.webp", alt: "ISO 27017" },
+] as const;
+
 export function Footer() {
   return (
     <footer className="dark-surface bg-ink-950 text-white">
@@ -99,9 +106,15 @@ export function Footer() {
         ))}
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-sm leading-relaxed text-[#D5DEE8] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 text-sm leading-relaxed text-[#D5DEE8] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Virima Inc. All rights Reserved</p>
-          <p>SOC 2 Type 2 · ISO/IEC 27001:2022 · ISO/IEC 27017:2015</p>
+          <ul className="flex items-center gap-2" aria-label="Security and cloud badges">
+            {BADGES.map((badge) => (
+              <li key={badge.src} className="flex h-14 w-14 items-center justify-center rounded-lg bg-white p-1">
+                <img src={badge.src} alt={badge.alt} className="max-h-12 max-w-12 object-contain" />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

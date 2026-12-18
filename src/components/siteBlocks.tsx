@@ -76,12 +76,15 @@ export function StackStrip() {
         <h2 className="text-center text-base font-semibold tracking-tight text-ink-950 sm:text-lg">
           Built to work with your stack
         </h2>
-        <ul className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          {STACK_LOGOS.map((name) => (
-            <li key={name}>
-              <span className="inline-flex h-12 min-w-[6.5rem] items-center justify-center rounded-xl border border-line bg-paper px-4 text-sm font-semibold tracking-tight text-ink-700">
-                {name}
-              </span>
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:gap-x-10">
+          {STACK_LOGOS.map((logo) => (
+            <li key={logo.name} className="flex h-12 items-center justify-center">
+              <img
+                src={logo.src}
+                alt={`${logo.name} logo`}
+                style={{ height: logo.height }}
+                className="w-auto max-w-[9.5rem] object-contain sm:max-w-[11rem]"
+              />
             </li>
           ))}
         </ul>
