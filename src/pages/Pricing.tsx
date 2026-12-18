@@ -67,9 +67,9 @@ export function Pricing() {
         lede="Virima Discovery, CMDB, ViVID™ Service Mapping, and ITAM are included in both tiers. No per-module fees, no cost spikes mid-contract."
       />
 
-      <Section className="bg-paper">
+      <Section reveal className="bg-paper">
         <div className="grid gap-4 lg:grid-cols-2">
-          <article className="flex flex-col rounded-3xl border-2 border-pine bg-white p-6 shadow-card">
+          <article className="rise-card flex flex-col rounded-3xl border-2 border-pine bg-white p-6 shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="kicker">Business Pro</p>
               <span className="rounded-full bg-pine-soft px-3 py-1 text-sm font-semibold text-pine">
@@ -107,7 +107,7 @@ export function Pricing() {
             <ul className="mt-2">
               {PRO_FEATURES.map((feature) => (
                 <li key={feature.text} className="flex items-center gap-1 text-base">
-                  <CheckIcon className="h-4 w-4 shrink-0 text-pine" />
+                  <CheckIcon className="rise-mark h-4 w-4 shrink-0 text-pine" />
                   <span>{feature.text}</span>
                   {feature.tip ? <InfoTip label={feature.text} text={feature.tip} /> : null}
                 </li>
@@ -115,7 +115,7 @@ export function Pricing() {
             </ul>
           </article>
 
-          <article className="card flex flex-col p-6">
+          <article className="card rise-card flex flex-col p-6">
             <p className="kicker">Enterprise</p>
             <p className="mt-3 text-base text-ink-700">Best for large teams needing unlimited scale.</p>
             <p className="mt-4 text-5xl font-semibold tracking-tight">Custom</p>
@@ -132,7 +132,7 @@ export function Pricing() {
             <ul className="mt-2">
               {ENTERPRISE_FEATURES.map((feature) => (
                 <li key={feature.text} className="flex items-center gap-1 text-base">
-                  <CheckIcon className="h-4 w-4 shrink-0 text-pine" />
+                  <CheckIcon className="rise-mark h-4 w-4 shrink-0 text-pine" />
                   <span>{feature.text}</span>
                   {feature.addon ? (
                     <span className="rounded-full bg-paper px-2 py-0.5 text-sm font-semibold text-ink-700">Add-on</span>
@@ -145,7 +145,7 @@ export function Pricing() {
         </div>
       </Section>
 
-      <Section id="comparison" className="bg-white">
+      <Section id="comparison" reveal className="bg-white">
         <SectionHeading kicker="Comparison" title="Full Feature-by-Feature Comparison" />
         <div className="mt-6 flex w-full max-w-full gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Comparison categories">
           {COMPARISON_TABS.map((item) => (
@@ -193,7 +193,7 @@ export function Pricing() {
                     </th>
                   </tr>
                   {group.rows.map((row) => (
-                    <tr key={row.feature} className="border-b border-line">
+                    <tr key={row.feature} className="compare-row border-b border-line">
                       <th scope="row" className="py-1 pr-4 text-left font-medium">
                         <FeatureLabel row={row} />
                       </th>
@@ -218,7 +218,7 @@ export function Pricing() {
 
         <div className="mt-6 space-y-4 md:hidden">
           {groups.map((group) => (
-            <article key={group.id} className="card p-4">
+            <article key={group.id} className="card rise-card p-4">
               <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">{group.label}</h3>
               <ul className="mt-2 divide-y divide-line">
                 {group.rows.map((row) => (
@@ -242,12 +242,12 @@ export function Pricing() {
         </div>
       </Section>
 
-      <Section className="bg-paper">
+      <Section reveal className="bg-paper">
         <CustomerLogos />
       </Section>
       <Testimonials bank="US-Based bank" />
 
-      <Section id="faq" className="bg-paper">
+      <Section id="faq" reveal className="bg-paper">
         <SectionHeading kicker="— Frequently asked questions" title="Straight Answers on Pricing" />
         <div className="mt-8">
           <RichFaq items={PRICING_FAQS} initialId="asset" />

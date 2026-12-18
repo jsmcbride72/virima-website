@@ -51,7 +51,7 @@ export function Home() {
 
       <StackStrip />
 
-      <Section id="why" className="bg-[#F6F8FB]">
+      <Section id="why" reveal className="bg-[#F6F8FB]">
         <SectionHeading
           kicker="— Why trusted runtime truth changes everything"
           title="AI agents fail when your IT infrastructure data is stale, fragmented, and disconnected from service impact."
@@ -62,12 +62,12 @@ export function Home() {
         </div>
       </Section>
 
-      <Section id="pillars" className="bg-white">
+      <Section id="pillars" reveal className="bg-white">
         <SectionHeading kicker="— The trusted runtime truth layer" title="Three pillars for every IT action" />
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {PILLARS.map((pillar) => (
-            <article key={pillar.number} className="card flex h-full flex-col p-5">
-              <p className="font-mono text-sm text-pine">{pillar.number}</p>
+            <article key={pillar.number} className="card rise-card flex h-full flex-col p-5">
+              <p className="rise-mark font-mono text-sm text-pine">{pillar.number}</p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight">{pillar.title}</h3>
               <p className="mt-3 flex-1 text-base leading-relaxed text-ink-700">{pillar.body}</p>
               <SiteLink href={pillar.href} className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
@@ -79,7 +79,7 @@ export function Home() {
         </div>
       </Section>
 
-      <section className="bg-ink-950 text-white">
+      <section data-reveal className="bg-ink-950 text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
           <dl className="grid gap-8 sm:grid-cols-3">
             {[
@@ -100,7 +100,7 @@ export function Home() {
         </div>
       </section>
 
-      <Section id="capabilities" className="bg-white">
+      <Section id="capabilities" reveal className="bg-white">
         <SectionHeading
           kicker="— Product capabilities"
           title="Everything needed for trusted runtime truth — built to fit your stack"
@@ -109,7 +109,7 @@ export function Home() {
           {CAPABILITIES.map((item) => (
             <article
               key={item.title}
-              className={cx("card flex h-full flex-col p-5", item.flagship && "border-pine ring-1 ring-pine/30")}
+              className={cx("card rise-card flex h-full flex-col p-5", item.flagship && "border-pine ring-1 ring-pine/30")}
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
@@ -129,7 +129,7 @@ export function Home() {
         </div>
       </Section>
 
-      <section className="relative isolate overflow-hidden bg-[#F7FBFA]">
+      <section data-reveal className="relative isolate overflow-hidden bg-[#F7FBFA]">
         <img
           src={VISUALS.runtime.src}
           alt=""
@@ -157,7 +157,7 @@ export function Home() {
         </div>
       </section>
 
-      <Section id="personas" className="bg-[#F6F8FB]">
+      <Section id="personas" reveal className="bg-[#F6F8FB]">
         <SectionHeading
           kicker="— Built for the modern IT organization"
           title="Runtime truth for every IT team, every platform, every decision."
@@ -175,7 +175,7 @@ export function Home() {
                 id={`persona-tab-${item.id}`}
                 onClick={() => setPersonaId(item.id)}
                 className={cx(
-                  "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold",
+                  "soft-pill inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold",
                   on ? "border-pine bg-pine-soft text-ink-950" : "border-line bg-white text-ink-700",
                 )}
               >
@@ -193,7 +193,7 @@ export function Home() {
           id="persona-panel"
           role="tabpanel"
           aria-labelledby={`persona-tab-${persona.id}`}
-          className="card mt-4 p-5 sm:p-6"
+          className="card rise-card mt-4 p-5 sm:p-6"
         >
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-2xl font-semibold tracking-tight">{persona.title}</h3>
@@ -203,12 +203,12 @@ export function Home() {
         </article>
       </Section>
 
-      <Section id="trust" className="bg-white">
+      <Section id="trust" reveal className="bg-white">
         <SectionHeading kicker="— Trust & Security" title="Independently verified. Enterprise-ready." />
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {CERTIFICATIONS.map((item) => (
-            <article key={item.title} className="card flex h-full flex-col items-start p-5">
-              <img src={item.badge} alt={item.badgeAlt} className="h-24 w-24 object-contain" />
+            <article key={item.title} className="card rise-card flex h-full flex-col items-start p-5">
+              <img src={item.badge} alt={item.badgeAlt} className="rise-mark h-24 w-24 object-contain" />
               <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">Certified</p>
               <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-ink-700">{item.body}</p>
@@ -219,7 +219,7 @@ export function Home() {
 
       <Testimonials />
 
-      <Section id="faq" className="bg-paper">
+      <Section id="faq" reveal className="bg-paper">
         <SectionHeading kicker="— Frequently asked questions" title="Trusted Runtime Truth for Agentic IT" />
         <div className="mt-8">
           <RichFaq items={HOME_FAQS} initialId="trt" />

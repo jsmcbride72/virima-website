@@ -91,22 +91,22 @@ export function Footer() {
           </p>
           <ul className="mt-4">
             <li>
-              <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
+              <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className="nav-link nav-link-light inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Customer Sign-In
               </a>
             </li>
             <li>
-              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="nav-link nav-link-light inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Support
               </a>
             </li>
             <li>
-              <a href={PARTNER_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
+              <a href={PARTNER_PORTAL_URL} target="_blank" rel="noopener noreferrer" className="nav-link nav-link-light inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Partner Portal
               </a>
             </li>
             <li>
-              <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
+              <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="nav-link nav-link-light inline-flex min-h-11 items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm">
                 Privacy Policy
               </a>
             </li>
@@ -121,7 +121,7 @@ export function Footer() {
                   <SiteLink
                     to={"to" in link ? link.to : undefined}
                     href={"href" in link ? link.href : undefined}
-                    className="inline-flex min-h-11 w-full items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm"
+                    className="nav-link nav-link-light inline-flex min-h-11 w-full items-center text-base text-[#E6E7E9] hover:text-white md:min-h-0 md:text-sm"
                   >
                     {link.label}
                   </SiteLink>

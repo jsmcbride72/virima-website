@@ -30,7 +30,7 @@ export function HeroCarousel() {
     if (paused || reduceMotion) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % SLIDES.length);
-    }, 6000);
+    }, 5000);
     return () => window.clearInterval(timer);
   }, [paused, reduceMotion]);
 
@@ -141,12 +141,17 @@ function HolidayCard() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_0_0_1px_rgba(255,255,255,0.72)]"
       />
-      <GiftBow className="pointer-events-none absolute right-0 top-0 block aspect-[422/490] h-auto w-[9.5rem] sm:w-[15.5rem] lg:w-[18.5rem]" />
+      <div className="pointer-events-none absolute right-0 top-0 w-[10.35rem] sm:w-[18.25rem] lg:w-[22.25rem]" aria-hidden="true">
+        <div className="bow-frame relative">
+          <GiftBow className="block aspect-[900/1060] h-auto w-full" />
+          <span className="bow-sheen" />
+        </div>
+      </div>
       <div className="relative z-10 flex min-h-full flex-1 flex-col">
         <div>
           <div
             aria-hidden="true"
-            className="float-right mb-2 ml-4 h-[9.3rem] w-[7.25rem] sm:mb-3 sm:h-[15.5rem] sm:w-[12.75rem] lg:h-[19rem] lg:w-[15.75rem]"
+            className="float-right mb-2 ml-3 h-[13.4rem] w-[8.85rem] sm:mb-3 sm:ml-4 sm:h-[15.25rem] sm:w-[13.15rem] lg:h-[17.4rem] lg:w-[16.15rem]"
           />
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex h-7 items-center rounded-full bg-[linear-gradient(180deg,#22C55E_0%,#15803D_100%)] px-2.5 text-xs font-bold tracking-[0.14em] text-white shadow-[0_6px_14px_rgba(21,128,61,0.28)]">
@@ -181,13 +186,11 @@ function HolidayCard() {
           </p>
           <SiteLink
             href={BUSINESS_PRO_URL}
-            className="group mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(102deg,#064E3B_0%,#116B34_46%,#15803D_82%,#22C55E_100%)] px-5 py-3 text-base font-semibold text-white shadow-[0_14px_28px_rgba(21,128,61,0.32)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(21,128,61,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:mt-auto"
+            className="group relative isolate mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(102deg,#064E3B_0%,#116B34_46%,#15803D_82%,#22C55E_100%)] px-5 py-3 text-base font-semibold text-white shadow-[0_14px_28px_rgba(21,128,61,0.32)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(21,128,61,0.4)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 lg:mt-auto"
           >
-            Explore Business Pro
-            <span
-              aria-hidden="true"
-              className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-            >
+            <span className="promo-sheen" aria-hidden="true" />
+            <span className="relative z-[1]">Explore Business Pro</span>
+            <span aria-hidden="true" className="nudge-x relative z-[1] inline-block">
               →
             </span>
           </SiteLink>
@@ -206,23 +209,59 @@ function CalendarIcon() {
   );
 }
 
-const LOOP_BODY = "M12 -8 C2 -46 -78 -86 -156 -52 C-214 -26 -218 22 -164 46 C-96 76 -8 44 12 12 C22 4 20 -2 12 -8 Z";
-const LOOP_SHADE = "M8 2 C0 30 -70 62 -140 40 C-186 26 -176 8 -132 -2 C-74 18 -6 16 8 2 Z";
-const LOOP_SHEEN = "M0 -12 C-52 -50 -112 -58 -172 -28";
+const LOOP_BODY = "M24 -6 C10 -84 -100 -168 -230 -146 C-370 -124 -458 -36 -436 52 C-414 140 -260 176 -124 128 C-24 92 8 40 22 10 C32 0 32 -2 24 -6 Z";
+const LOOP_SHADE = "M14 12 C4 64 -96 136 -236 108 C-340 86 -386 34 -332 -8 C-220 52 -24 44 14 12 Z";
+const LOOP_SHEEN = "M8 -18 C-86 -104 -230 -142 -390 -64";
 
 const BOW_LOOPS = [
-  { rot: 176, scale: 0.62, fill: "url(#bp-bow-deep)" },
-  { rot: -62, scale: 0.82, fill: "url(#bp-bow-lit)" },
-  { rot: 132, scale: 0.74, fill: "url(#bp-bow-deep)" },
-  { rot: -24, scale: 1, fill: "url(#bp-bow-mid)" },
-  { rot: 92, scale: 0.9, fill: "url(#bp-bow-lit)" },
-  { rot: 14, scale: 1.08, fill: "url(#bp-bow-lit)" },
-  { rot: 52, scale: 0.96, fill: "url(#bp-bow-mid)" },
+  { rot: 50, scale: 0.62, fill: "url(#bp-bow-deep)" },
+  { rot: -58, scale: 0.66, fill: "url(#bp-bow-deep)" },
+  { rot: 32, scale: 0.84, fill: "url(#bp-bow-mid)" },
+  { rot: -36, scale: 0.86, fill: "url(#bp-bow-mid)" },
+  { rot: 12, scale: 1.08, fill: "url(#bp-bow-lit)" },
+  { rot: -16, scale: 1, fill: "url(#bp-bow-lit)" },
 ] as const;
+
+const SPARKLES = [
+  { x: 48, y: 18, delay: "0s", star: true, fill: "#F7FEE7", scale: 1 },
+  { x: 168, y: 8, delay: "0.55s", star: false, fill: "#86EFAC", scale: 1 },
+  { x: 300, y: 62, delay: "1.15s", star: true, fill: "#FFFFFF", scale: 0.85 },
+  { x: 150, y: 210, delay: "0.35s", star: true, fill: "#BBF7D0", scale: 1.05 },
+  { x: 230, y: 330, delay: "1.7s", star: false, fill: "#F7FEE7", scale: 0.9 },
+  { x: 120, y: 390, delay: "1.05s", star: true, fill: "#FFFFFF", scale: 0.75 },
+  { x: 760, y: 360, delay: "0.2s", star: true, fill: "#F7FEE7", scale: 0.9 },
+  { x: 790, y: 560, delay: "1.45s", star: false, fill: "#86EFAC", scale: 1 },
+  { x: 740, y: 760, delay: "2.05s", star: true, fill: "#FFFFFF", scale: 0.8 },
+  { x: 540, y: 130, delay: "0.8s", star: false, fill: "#BBF7D0", scale: 0.85 },
+] as const;
+
+function BowSparkle({
+  x,
+  y,
+  delay,
+  star,
+  fill,
+  scale,
+}: {
+  x: number;
+  y: number;
+  delay: string;
+  star: boolean;
+  fill: string;
+  scale: number;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <g className="bow-sparkle" style={{ animationDelay: delay }}>
+        {star ? <path d="M0-11L1.8-1.8 11 0 1.8 1.8 0 11-1.8 1.8-11 0-1.8-1.8Z" fill={fill} /> : <circle r="3.5" fill={fill} />}
+      </g>
+    </g>
+  );
+}
 
 function GiftBow({ className }: { className?: string }) {
   return (
-    <svg viewBox="228 -40 422 490" preserveAspectRatio="xMaxYMin meet" className={className} aria-hidden="true">
+    <svg viewBox="-50 -70 900 1060" preserveAspectRatio="xMaxYMin meet" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="bp-bow-lit" x1="100%" y1="80%" x2="0%" y2="8%">
           <stop offset="0%" stopColor="#064E3B" />
@@ -269,32 +308,32 @@ function GiftBow({ className }: { className?: string }) {
 
       <g filter="url(#bp-bow-tail-shadow)">
         <path
-          d="M498 150 C455 92 400 48 330 28 C300 20 268 22 246 18 L236 8 L274 30 L248 50 C300 48 360 64 420 96 C460 122 486 146 512 172 Z"
+          d="M630 200 C460 60 280 -16 130 -24 C50 -30 8 -16 -14 0 L-40 -48 L52 -12 L-20 104 C74 154 194 148 334 186 C484 228 570 240 670 258 Z"
           fill="url(#bp-bow-tail-top)"
           stroke="#064E3B"
           strokeOpacity="0.25"
-          strokeWidth="1"
+          strokeWidth="1.2"
         />
-        <path d="M400 46 C350 32 290 26 258 22" fill="none" stroke="#F7FEE7" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
+        <path d="M560 118 C400 52 220 18 40 4" fill="none" stroke="#F7FEE7" strokeWidth="3.4" strokeLinecap="round" opacity="0.82" />
         <path
-          d="M530 186 C584 196 612 250 618 330 C622 378 608 408 588 418 L622 402 L596 436 C572 412 552 372 540 320 C524 250 500 200 470 176 Z"
+          d="M675 248 C770 278 808 372 814 522 C820 662 792 772 748 838 L824 794 L730 872 L812 952 C700 882 678 732 666 562 C652 392 628 302 598 250 Z"
           fill="url(#bp-bow-tail-side)"
           stroke="#064E3B"
           strokeOpacity="0.25"
-          strokeWidth="1"
+          strokeWidth="1.2"
         />
-        <path d="M566 214 C592 270 600 330 586 400" fill="none" stroke="#ECFDF5" strokeWidth="2.4" strokeLinecap="round" opacity="0.72" />
+        <path d="M730 340 C770 500 774 680 742 900" fill="none" stroke="#ECFDF5" strokeWidth="3.4" strokeLinecap="round" opacity="0.75" />
       </g>
 
       {BOW_LOOPS.map((loop) => (
-        <g key={`${loop.rot}-${loop.scale}`} transform={`translate(508 164) rotate(${loop.rot}) scale(${loop.scale})`} filter="url(#bp-bow-shadow)">
+        <g key={`${loop.rot}-${loop.scale}`} transform={`translate(640 230) rotate(${loop.rot}) scale(${loop.scale})`} filter="url(#bp-bow-shadow)">
           <path d={LOOP_BODY} fill={loop.fill} stroke="#064E3B" strokeOpacity="0.22" strokeWidth="1.15" />
           <path d={LOOP_SHADE} fill="#022C22" opacity="0.2" />
-          <path d={LOOP_SHEEN} fill="none" stroke="#F7FEE7" strokeWidth="2.8" strokeLinecap="round" opacity="0.82" />
+          <path d={LOOP_SHEEN} fill="none" stroke="#F7FEE7" strokeWidth="3.1" strokeLinecap="round" opacity="0.82" />
         </g>
       ))}
 
-      <g transform="translate(508 164)" filter="url(#bp-bow-shadow)">
+      <g transform="translate(640 230)" filter="url(#bp-bow-shadow)">
         <ellipse cx="1" cy="7" rx="30" ry="16" fill="#064E3B" opacity="0.22" />
         <ellipse cx="0" cy="1" rx="38" ry="14" fill="url(#bp-bow-mid)" transform="rotate(-26)" />
         <ellipse cx="0" cy="0" rx="13" ry="32" fill="url(#bp-bow-lit)" transform="rotate(64)" />
@@ -310,14 +349,9 @@ function GiftBow({ className }: { className?: string }) {
         <path d="M-8-3C-2-10 7-8 10-1" fill="none" stroke="#F7FEE7" strokeWidth="1.7" strokeLinecap="round" />
       </g>
 
-      <g fill="#F7FEE7">
-        <path d="M250 78c3.2 3.2 3.2 3.2 7.2 0c-4 .2-4 .2 0 7.2c.2-4 .2-4-7.2 0c4-.2 4-.2 0-7.2z" />
-        <path d="M360 250c2.4 2.4 2.4 2.4 5.4 0c-3 .1-3 .1 0 5.4c.1-3 .1-3-5.4 0c3-.1 3-.1 0-5.4z" opacity="0.9" />
-        <path d="M470 46c2 2 2 2 4.6 0c-2.6 .1-2.6 .1 0 4.6c.1-2.6 .1-2.6-4.6 0c2.6-.1 2.6-.1 0-4.6z" />
-        <circle cx="292" cy="140" r="2.2" />
-        <circle cx="560" cy="250" r="1.8" opacity="0.9" />
-        <circle cx="420" cy="300" r="1.6" opacity="0.75" />
-      </g>
+      {SPARKLES.map((sparkle) => (
+        <BowSparkle key={`${sparkle.x}-${sparkle.y}`} {...sparkle} />
+      ))}
     </svg>
   );
 }

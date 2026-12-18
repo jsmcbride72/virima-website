@@ -72,14 +72,14 @@ export function AnnouncementBar() {
 
 export function StackStrip() {
   return (
-    <section aria-label="Built to work with your stack" className="border-y border-line bg-white">
+    <section data-reveal aria-label="Built to work with your stack" className="border-y border-line bg-white">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
         <h2 className="text-center text-base font-semibold tracking-tight text-ink-950 sm:text-lg">
           Built to work with your stack
         </h2>
         <ul className="mt-6 grid grid-cols-3 items-center gap-x-3 gap-y-6 sm:gap-x-8">
           {STACK_LOGOS.map((logo) => (
-            <li key={logo.name} className="flex h-12 items-center justify-center">
+            <li key={logo.name} className="logo-tile flex h-12 items-center justify-center">
               <img
                 src={logo.src}
                 alt={`${logo.name} logo`}
@@ -108,7 +108,7 @@ export function CustomerLogos({
       <h2 className="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">{heading}</h2>
       <ul className={plain ? "mt-6 grid grid-cols-3 items-center gap-x-4 gap-y-8 sm:gap-x-8" : "logo-wall"} aria-label="Customer logos">
         {logos.map((logo) => (
-          <li key={logo.name} className={plain ? "flex h-16 items-center justify-center" : undefined}>
+          <li key={logo.name} className={plain ? "logo-tile flex h-16 items-center justify-center" : "logo-tile"}>
             <img
               src={logo.src}
               alt={`${logo.name} logo`}
@@ -128,11 +128,11 @@ export function Testimonials({ bank = "a US-based Bank" }: { bank?: string }) {
   );
 
   return (
-    <Section id="testimonials" className="bg-white">
+    <Section id="testimonials" reveal className="bg-white">
       <SectionHeading kicker="Testimonials" title="What our customers are saying" />
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {quotes.map((item) => (
-          <figure key={item.title} className="card flex h-full flex-col p-5">
+          <figure key={item.title} className="card rise-card flex h-full flex-col p-5">
             <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
             <blockquote className="mt-3 flex-1 text-base leading-relaxed text-ink-700">“{item.quote}”</blockquote>
             <figcaption className="mt-4 text-base">
@@ -148,7 +148,7 @@ export function Testimonials({ bank = "a US-based Bank" }: { bank?: string }) {
 
 export function ClosingCta({ contactLabel = "Contact Us" }: { contactLabel?: string }) {
   return (
-    <section className="dark-surface relative isolate overflow-hidden bg-[#08172B] text-white">
+    <section data-reveal className="dark-surface relative isolate overflow-hidden bg-[#08172B] text-white">
       <img
         src={VISUALS.cta.src}
         alt=""
@@ -200,7 +200,7 @@ export function RichFaq({
             <h3>
               <button
                 type="button"
-                className="flex min-h-11 w-full items-center justify-between gap-4 px-4 py-4 text-left text-base font-semibold"
+                className="faq-trigger flex min-h-11 w-full items-center justify-between gap-4 px-4 py-4 text-left text-base font-semibold"
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onClick={() =>
