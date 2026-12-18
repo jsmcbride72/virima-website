@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { CONTACT_URL, DEMO_URL } from "../data/live";
 import { CAPABILITIES, CERTIFICATIONS, HOME_FAQS, PERSONAS, PILLARS } from "../data/wave1";
 import { SelectMark } from "../components/affordance";
 import { ArrowIcon } from "../components/Icons";
 import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
+import { SiteLink } from "../components/SiteLink";
 import { ClosingCta, RichFaq, StackStrip, Testimonials } from "../components/siteBlocks";
 import { VividMap } from "../components/VividMap";
 import { StaleVsRuntimeVisual, VISUALS } from "../components/visuals";
@@ -35,13 +36,13 @@ export function Home() {
               team can get ahead of problems.
             </p>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              <Link to="/demo" className="btn-primary">
+              <SiteLink href={DEMO_URL} className="btn-primary">
                 Schedule Demo
                 <ArrowIcon />
-              </Link>
-              <Link to="/contact" className="btn-line">
+              </SiteLink>
+              <SiteLink href={CONTACT_URL} className="btn-line">
                 Contact Us
-              </Link>
+              </SiteLink>
             </div>
           </div>
           <VividMap />
@@ -69,10 +70,10 @@ export function Home() {
               <p className="font-mono text-sm text-pine">{pillar.number}</p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight">{pillar.title}</h3>
               <p className="mt-3 flex-1 text-base leading-relaxed text-ink-700">{pillar.body}</p>
-              <Link to={pillar.to} className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
+              <SiteLink href={pillar.href} className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
                 Learn More
                 <ArrowIcon />
-              </Link>
+              </SiteLink>
             </article>
           ))}
         </div>
@@ -119,10 +120,10 @@ export function Home() {
                 ) : null}
               </div>
               <p className="mt-3 flex-1 text-base leading-relaxed text-ink-700">{item.body}</p>
-              <Link to={item.to} className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
+              <SiteLink to={"to" in item ? item.to : undefined} href={"href" in item ? item.href : undefined} className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
                 {item.cta}
                 <ArrowIcon />
-              </Link>
+              </SiteLink>
             </article>
           ))}
         </div>
@@ -147,10 +148,10 @@ export function Home() {
             The agentic IT era runs on runtime truth.
           </h2>
           <p className="mt-3 text-lg leading-relaxed text-[#E6E7E9]">Not ticket history, not manual CMDB maintenance.</p>
-          <Link to="/demo" className="btn-primary mt-6">
+          <SiteLink href={DEMO_URL} className="btn-primary mt-6">
             Schedule Demo
             <ArrowIcon />
-          </Link>
+          </SiteLink>
         </div>
       </section>
 

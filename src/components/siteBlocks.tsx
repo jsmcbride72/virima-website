@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { CONTACT_URL, DEMO_URL } from "../data/live";
 import { LOGO_WALL } from "../data/company";
 import { ANNOUNCEMENTS, STACK_LOGOS, TESTIMONIALS } from "../data/wave1";
 import { ArrowIcon } from "./Icons";
 import { DisclosureMark } from "./affordance";
 import { Section, SectionHeading } from "./Section";
+import { SiteLink } from "./SiteLink";
 import { VISUALS } from "./visuals";
 
 export function AnnouncementBar() {
@@ -42,9 +43,9 @@ export function AnnouncementBar() {
       <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-2 sm:flex-row sm:items-center sm:gap-3">
         <p className="min-w-0 flex-1 text-sm leading-snug text-white">
           {item.text}{" "}
-          <Link to={item.to} className="font-semibold text-mint underline decoration-mint/50 underline-offset-2">
+          <SiteLink href={item.href} className="font-semibold text-mint underline decoration-mint/50 underline-offset-2">
             {item.link}
-          </Link>
+          </SiteLink>
         </p>
         <div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
           <button
@@ -154,13 +155,13 @@ export function ClosingCta({ contactLabel = "Contact Us" }: { contactLabel?: str
           Get live, explainable runtime truth across your entire estate — without platform lock-in.
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-          <Link to="/demo" className="btn-primary">
+          <SiteLink href={DEMO_URL} className="btn-primary">
             Schedule Demo
             <ArrowIcon />
-          </Link>
-          <Link to="/contact" className="btn-dark">
+          </SiteLink>
+          <SiteLink href={CONTACT_URL} className="btn-dark">
             {contactLabel}
-          </Link>
+          </SiteLink>
         </div>
       </div>
     </section>

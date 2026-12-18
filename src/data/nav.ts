@@ -1,81 +1,135 @@
-export type NavLink = { label: string; to: string; note?: string };
+import {
+  ABOUT_URL,
+  AUDIT_URL,
+  AVAILABILITY_URL,
+  BLOGS_URL,
+  CAREERS_URL,
+  CHANGE_URL,
+  CLOUD_URL,
+  CMDB_URL,
+  COMPARE_BMC_URL,
+  COMPARE_FADDOM_URL,
+  COMPARE_LANSWEAPER_URL,
+  COMPARE_SNOW_URL,
+  COMPARE_URL,
+  CONFIG_URL,
+  CONTACT_URL,
+  DISCOVERY_URL,
+  EVENTS_URL,
+  FAQS_URL,
+  INCIDENTS_URL,
+  ITAM_URL,
+  ITOM_URL,
+  LEARNING_URL,
+  LEADERSHIP_URL,
+  LOGIN_URL,
+  MATURITY_URL,
+  MIGRATE_URL,
+  NEWS_URL,
+  PARTNERS_URL,
+  PARTNER_PORTAL_URL,
+  PERSPECTIVES_URL,
+  RELEASE_NOTES_URL,
+  RESOURCES_URL,
+  REVIEWS_URL,
+  SUPPORT_DOCS_URL,
+  SUPPORT_URL,
+  TRT_URL,
+  USE_CASES_URL,
+  VIDEOS_URL,
+  VIVID_URL,
+  WEBINARS_URL,
+  WHITEPAPERS_URL,
+  WHY_URL,
+} from "./live";
+
+export type NavLink = {
+  label: string;
+  note?: string;
+  to?: string;
+  href?: string;
+};
 
 export type NavItem = {
   label: string;
-  to: string;
+  to?: string;
+  href?: string;
   children?: NavLink[];
 };
 
 export const NAV: NavItem[] = [
   {
     label: "Platform",
-    to: "/platform",
+    href: TRT_URL,
     children: [
-      { label: "Trusted Runtime Truth", to: "/trusted-runtime-truth", note: "Realtime context for agentic IT" },
-      { label: "Platform overview", to: "/platform" },
-      { label: "IT Discovery", to: "/platform/discovery", note: "Agent, agentless, API" },
-      { label: "CMDB", to: "/platform/cmdb", note: "Health, lifecycle, federation" },
-      { label: "ViVID™ Service Mapping", to: "/platform/vivid", note: "Six views and overlays" },
-      { label: "ITAM", to: "/platform/itam" },
-      { label: "ITOM", to: "/platform/itom" },
-      { label: "Cybersecurity assets", to: "/platform/security", note: "NIST NVD overlays" },
-      { label: "MSP / multi-tenant", to: "/platform/msp" },
+      { label: "Trusted Runtime Truth", href: TRT_URL, note: "Realtime context for agentic IT" },
+      { label: "IT Discovery", href: DISCOVERY_URL, note: "Agent, agentless, API" },
+      { label: "CMDB", href: CMDB_URL, note: "Health, lifecycle, federation" },
+      { label: "ViVID™ Service Mapping", href: VIVID_URL, note: "Six views and overlays" },
+      { label: "ITAM", href: ITAM_URL },
+      { label: "ITOM", href: ITOM_URL },
     ],
   },
   {
     label: "Solutions",
-    to: "/use-cases",
+    href: USE_CASES_URL,
     children: [
-      { label: "All solutions", to: "/use-cases" },
-      { label: "Resolve Incidents Faster", to: "/use-cases/incident-response" },
-      { label: "Ensure Service Availability", to: "/use-cases/service-availability" },
-      { label: "Manage Change Confidently", to: "/use-cases/change-management" },
-      { label: "Migrate Apps & Data Centers", to: "/use-cases/migrations" },
-      { label: "Manage Cloud Environments", to: "/use-cases/cloud" },
-      { label: "Stay Audit-Ready", to: "/use-cases/audit-readiness" },
-      { label: "Manage Configurations", to: "/use-cases/configuration-management" },
-      { label: "Build a CMDB", to: "/use-cases/build-a-cmdb" },
-      { label: "Mergers & acquisitions", to: "/use-cases/mergers-acquisitions" },
-      { label: "IT asset discovery", to: "/use-cases/it-asset-discovery" },
+      { label: "All solutions", href: USE_CASES_URL },
+      { label: "Resolve Incidents Faster", href: INCIDENTS_URL },
+      { label: "Ensure Service Availability", href: AVAILABILITY_URL },
+      { label: "Manage Change Confidently", href: CHANGE_URL },
+      { label: "Migrate Apps & Data Centers", href: MIGRATE_URL },
+      { label: "Manage Cloud Environments", href: CLOUD_URL },
+      { label: "Stay Audit-Ready", href: AUDIT_URL },
+      { label: "Manage Configurations", href: CONFIG_URL },
     ],
   },
   { label: "Integrations", to: "/integrations/all-integrations" },
   {
     label: "Compare",
-    to: "/compare",
+    href: COMPARE_URL,
     children: [
-      { label: "All comparisons", to: "/compare" },
-      { label: "Virima vs Device42 vs ServiceNow", to: "/compare/device42-servicenow" },
-      { label: "Virima vs Device42 vs BMC", to: "/compare/device42-bmc" },
-      { label: "Virima vs Lansweeper", to: "/compare/lansweeper" },
-      { label: "Virima vs Faddom", to: "/compare/faddom" },
+      { label: "All comparisons", href: COMPARE_URL },
+      { label: "Virima vs Device42 vs ServiceNow", href: COMPARE_SNOW_URL },
+      { label: "Virima vs Device42 vs BMC", href: COMPARE_BMC_URL },
+      { label: "Virima vs Lansweeper", href: COMPARE_LANSWEAPER_URL },
+      { label: "Virima vs Faddom", href: COMPARE_FADDOM_URL },
     ],
   },
   { label: "Pricing", to: "/pricing-plans" },
   {
     label: "Resources",
-    to: "/resources",
+    href: RESOURCES_URL,
     children: [
-      { label: "Resource library", to: "/resources" },
-      { label: "Whitepapers", to: "/resources#whitepapers" },
-      { label: "Learning center", to: "/resources#learning" },
-      { label: "FAQs", to: "/resources#faqs" },
-      { label: "CMDB maturity", to: "/maturity", note: "6 pillars" },
+      { label: "Resource library", href: RESOURCES_URL },
+      { label: "Learning center", href: LEARNING_URL },
+      { label: "Thought leadership", href: PERSPECTIVES_URL },
+      { label: "Blogs", href: BLOGS_URL },
+      { label: "Whitepapers & data sheets", href: WHITEPAPERS_URL },
+      { label: "Reviews", href: REVIEWS_URL },
+      { label: "Events", href: EVENTS_URL },
+      { label: "Webinars", href: WEBINARS_URL },
+      { label: "Videos", href: VIDEOS_URL },
+      { label: "FAQs", href: FAQS_URL },
+      { label: "Release notes", href: RELEASE_NOTES_URL },
+      { label: "CMDB maturity", href: MATURITY_URL, note: "6 pillars" },
+      { label: "Support docs", href: SUPPORT_DOCS_URL },
     ],
   },
   {
     label: "Company",
-    to: "/company",
+    href: ABOUT_URL,
     children: [
-      { label: "Why Virima", to: "/company#why" },
-      { label: "About", to: "/company#about" },
-      { label: "Customers", to: "/customers" },
-      { label: "Partners", to: "/partners" },
-      { label: "Contact", to: "/contact" },
+      { label: "Why Virima", href: WHY_URL },
+      { label: "About us", href: ABOUT_URL },
+      { label: "Leadership", href: LEADERSHIP_URL },
+      { label: "Customers", href: REVIEWS_URL },
+      { label: "Careers", href: CAREERS_URL },
+      { label: "News", href: NEWS_URL },
+      { label: "Partners", href: PARTNERS_URL },
+      { label: "Contact", href: CONTACT_URL },
     ],
   },
 ];
 
-export const LOGIN_URL = "https://login.virima.com/www_em/pages/signin/";
-export const SUPPORT_URL = "https://support.virima.com/v6/Default.htm";
-export const PARTNER_PORTAL_URL = "https://partnerportal.virima.com/";
+export { LOGIN_URL, SUPPORT_URL, PARTNER_PORTAL_URL };

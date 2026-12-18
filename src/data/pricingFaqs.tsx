@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { SiteLink } from "../components/SiteLink";
+import { CONTACT_URL, DEMO_URL, PARTNERS_URL, TRIAL_URL } from "./live";
 
 export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[] = [
   {
@@ -50,9 +51,9 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
     question: "How many assets will I need?",
     answer: (
       <p>
-        <Link to="/contact" className="font-semibold text-pine">
+        <SiteLink href={CONTACT_URL} className="font-semibold text-pine">
           Talk to us.
-        </Link>{" "}
+        </SiteLink>{" "}
         We'll estimate your count from your environment and recommend the right plan.
       </p>
     ),
@@ -74,9 +75,9 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
           Success Manager.
         </p>
         <p className="mt-3">
-          <Link to="/contact" className="font-semibold text-pine">
+          <SiteLink href={CONTACT_URL} className="font-semibold text-pine">
             Talk to us.
-          </Link>{" "}
+          </SiteLink>{" "}
           We'll review your environment and recommend the right plan.
         </p>
       </>
@@ -93,9 +94,9 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
         have. We know those can be hard to account for when you have hundreds or thousands of them, and they constantly
         change, so we made it a lot simpler to size the right plan. Just like with the Business Pro plan, we think this
         is simple enough but if you still have questions or want a quote,{" "}
-        <Link to="/contact" className="font-semibold text-pine">
+        <SiteLink href={CONTACT_URL} className="font-semibold text-pine">
           talk to us
-        </Link>
+        </SiteLink>
         .
       </p>
     ),
@@ -161,16 +162,16 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
         <p>Yes. ViVID™ Service Mapping is included in both Business Pro and Enterprise, not an add-on.</p>
         <p className="mt-3">
           Incident and Change overlays on your service maps require a supported ITSM integration.{" "}
-          <Link to="/integrations/all-integrations" className="font-semibold text-pine">
+          <SiteLink to="/integrations/all-integrations" className="font-semibold text-pine">
             See ITSM integrations
-          </Link>{" "}
+          </SiteLink>{" "}
           for supported platforms and what each one enables.
         </p>
         <p className="mt-3">
           Using a different ITSM platform?{" "}
-          <Link to="/contact" className="font-semibold text-pine">
+          <SiteLink href={CONTACT_URL} className="font-semibold text-pine">
             Tell us which one.
-          </Link>{" "}
+          </SiteLink>{" "}
           We review new integrations based on customer demand.
         </p>
       </>
@@ -198,13 +199,13 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
     answer: (
       <p>
         Yes. Our free trial is a guided Proof of Value in your own environment.{" "}
-        <Link to="/free-trial" className="font-semibold text-pine">
+        <SiteLink href={TRIAL_URL} className="font-semibold text-pine">
           Request Free Trial.
-        </Link>{" "}
+        </SiteLink>{" "}
         Want to see Virima first?{" "}
-        <Link to="/demo" className="font-semibold text-pine">
+        <SiteLink href={DEMO_URL} className="font-semibold text-pine">
           Schedule Demo
-        </Link>{" "}
+        </SiteLink>{" "}
         with a product expert.
       </p>
     ),
@@ -250,9 +251,9 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
           and midsize environments. Enterprise includes unlimited installations for large or highly segmented networks.
         </p>
         <p className="mt-3">
-          <Link to="/contact" className="font-semibold text-pine">
+          <SiteLink href={CONTACT_URL} className="font-semibold text-pine">
             Talk to us
-          </Link>{" "}
+          </SiteLink>{" "}
           about your network layout and scan frequency. We'll recommend how many Discovery Apps you need.
         </p>
       </>
@@ -273,9 +274,9 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
         </p>
         <p className="mt-3">
           Using a different ITSM platform?{" "}
-          <Link to="/contact" className="font-semibold text-pine">
+          <SiteLink href={CONTACT_URL} className="font-semibold text-pine">
             Tell us which one.
-          </Link>{" "}
+          </SiteLink>{" "}
           We review new integrations based on customer demand. You can also build your own integration with our REST
           API.
         </p>
@@ -290,16 +291,16 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
         <p>
           Yes. Virima works with solution partners, distributors and resellers across North America, Europe, Australia
           and New Zealand, and Africa and the Middle East.{" "}
-          <Link to="/partners" className="font-semibold text-pine">
+          <SiteLink href={PARTNERS_URL} className="font-semibold text-pine">
             See our partners
-          </Link>{" "}
+          </SiteLink>{" "}
           to find one near you.
         </p>
         <p className="mt-3">
           Interested in becoming a Virima partner?{" "}
-          <Link to="/partners" className="font-semibold text-pine">
+          <SiteLink href={PARTNERS_URL} className="font-semibold text-pine">
             Join Partners Program
-          </Link>
+          </SiteLink>
         </p>
       </>
     ),
@@ -312,9 +313,9 @@ export const PRICING_FAQS: { id: string; question: string; answer: ReactNode }[]
         Most customers see meaningful discovery results and relationship maps within their initial 60-minute onboarding
         session. Full production deployment depends on environment size and complexity. The good news is we have the
         team to help you realize value quickly.{" "}
-        <Link to="/demo" className="font-semibold text-pine">
+        <SiteLink href={DEMO_URL} className="font-semibold text-pine">
           Schedule Demo
-        </Link>{" "}
+        </SiteLink>{" "}
         to scope an implementation plan for your environment.
       </p>
     ),

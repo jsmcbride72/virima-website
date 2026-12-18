@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { CONTACT_URL, DEMO_URL } from "../data/live";
 import { INTEGRATION_CATEGORIES, INTEGRATIONS } from "../data/integrations";
 import { ChoiceChip } from "../components/affordance";
+import { SiteLink } from "../components/SiteLink";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { ClosingCta, CustomerLogos, Testimonials } from "../components/siteBlocks";
@@ -55,12 +56,12 @@ export function Integrations() {
         visual={<StudioFrame {...VISUALS.integrations} priority badge="40 connectors" />}
       >
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Link to="/demo" className="btn-primary">
+          <SiteLink href={DEMO_URL} className="btn-primary">
             Schedule Demo
-          </Link>
-          <Link to="/contact" className="btn-line">
+          </SiteLink>
+          <SiteLink href={CONTACT_URL} className="btn-line">
             Contact us
-          </Link>
+          </SiteLink>
         </div>
       </PageHero>
 

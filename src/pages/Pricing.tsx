@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { CONTACT_URL, DEMO_URL, TRIAL_URL } from "../data/live";
+import { SiteLink } from "../components/SiteLink";
 import { COMPARISON, COMPARISON_TABS, type ComparisonRow } from "../data/pricingComparison";
 import { PRICING_FAQS } from "../data/pricingFaqs";
 import { CURRENCIES, ENTERPRISE_FEATURES, PRO_FEATURES } from "../data/wave1";
@@ -95,12 +96,12 @@ export function Pricing() {
               {selected.note ? <p className="mt-3 text-sm leading-relaxed text-ink-700">{selected.note}</p> : null}
             </div>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-              <Link to="/contact" className="btn-primary">
+              <SiteLink href={CONTACT_URL} className="btn-primary">
                 Get started
-              </Link>
-              <Link to="/free-trial" className="btn-line">
+              </SiteLink>
+              <SiteLink href={TRIAL_URL} className="btn-line">
                 Request Free Trial
-              </Link>
+              </SiteLink>
             </div>
             <h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-ink-500">Key features</h3>
             <ul className="mt-2">
@@ -120,12 +121,12 @@ export function Pricing() {
             <p className="mt-4 text-5xl font-semibold tracking-tight">Custom</p>
             <p className="mt-1 text-base font-medium text-ink-700">Scoped to your asset count and needs</p>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-              <Link to="/demo?focus=pricing" className="btn-primary">
+              <SiteLink href={DEMO_URL} className="btn-primary">
                 Request a Quote
-              </Link>
-              <Link to="/free-trial" className="btn-line">
+              </SiteLink>
+              <SiteLink href={TRIAL_URL} className="btn-line">
                 Request Free Trial
-              </Link>
+              </SiteLink>
             </div>
             <h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-ink-500">Key features</h3>
             <ul className="mt-2">
@@ -331,9 +332,9 @@ function ExitOffer() {
         </div>
         <p className="mt-3 text-base leading-relaxed text-ink-700">Got questions? Our team can help you find the right fit.</p>
         <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-          <Link to="/contact" className="btn-primary" onClick={dismiss}>
+          <SiteLink href={CONTACT_URL} className="btn-primary" onClick={dismiss}>
             Contact Us
-          </Link>
+          </SiteLink>
           <button type="button" className="btn-line" onClick={dismiss}>
             No thanks, I'll keep going
           </button>

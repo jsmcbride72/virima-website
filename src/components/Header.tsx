@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation } from "react-router-dom";
-import { LOGIN_URL, NAV, PARTNER_PORTAL_URL, SUPPORT_URL, type NavItem } from "../data/nav";
+import { useLocation } from "react-router-dom";
+import { DEMO_URL } from "../data/live";
+import { LOGIN_URL, NAV, PARTNER_PORTAL_URL, SUPPORT_URL, type NavItem, type NavLink } from "../data/nav";
 import { cx } from "../lib/cx";
 import { ChevronRight } from "./affordance";
 import { ArrowIcon, CloseIcon, MenuIcon } from "./Icons";
 import { Logo } from "./Logo";
+import { SiteLink } from "./SiteLink";
 import { AnnouncementBar } from "./siteBlocks";
 
 function Chevron({ className = "h-3 w-3" }: { className?: string }) {
@@ -16,13 +18,18 @@ function Chevron({ className = "h-3 w-3" }: { className?: string }) {
   );
 }
 
-function pathActive(to: string, pathname: string) {
+function pathActive(to: string | undefined, pathname: string) {
+  if (!to) return false;
   const path = to.split("#")[0];
-  return pathname === path || pathname.startsWith(`${path}/`);
+  return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
 }
 
 function itemActive(item: NavItem, pathname: string) {
   return pathActive(item.to, pathname) || (item.children?.some((child) => pathActive(child.to, pathname)) ?? false);
+}
+
+function navKey(item: NavLink) {
+  return item.to ?? item.href ?? item.label;
 }
 
 const UTILITY = [
@@ -147,31 +154,34 @@ export function Header() {
                       onNavigate={closeMenu}
                     />
                   ) : (
-                    <Link
-                      key={item.to}
+                    <SiteLink
+                      key={item.label}
                       to={item.to}
+                      href={item.href}
                       onClick={closeMenu}
-                      aria-current={pathActive(item.to, pathname) ? "page" : undefined}
+                      ariaCurrent={pathActive(item.to, pathname) ? "page" : undefined}
                       className="flex min-h-11 items-center border-b border-line py-3 text-base font-semibold text-ink-950"
                     >
                       {item.label}
-                    </Link>
+                    </SiteLink>
                   ),
                 )}
                 {UTILITY.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={closeMenu}
                     className="flex min-h-11 items-center border-b border-line py-3 text-base font-semibold text-ink-950"
                   >
                     {item.label}
                   </a>
                 ))}
-                <Link to="/demo" onClick={closeMenu} className="btn-primary mt-3 mb-2 w-full">
+                <SiteLink href={DEMO_URL} onClick={closeMenu} className="btn-primary mt-3 mb-2 w-full">
                   Schedule Demo
                   <ArrowIcon />
-                </Link>
+                </SiteLink>
                 <button type="button" className="btn-line mb-2 w-full" onClick={closeMenu}>
                   Close menu
                 </button>
@@ -191,7 +201,7 @@ export function Header() {
       <div className="hidden border-b border-line xl:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-end gap-4 px-4">
           {UTILITY.map((item) => (
-            <a key={item.href} href={item.href} className="text-sm font-semibold text-ink-700 hover:text-ink-950">
+            <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-ink-700 hover:text-ink-950">
               {item.label}
             </a>
           ))}
@@ -214,10 +224,10 @@ export function Header() {
           ))}
         </nav>
         <div className="ml-auto hidden items-center gap-1 xl:flex">
-          <Link to="/demo" className="btn-primary whitespace-nowrap">
+          <SiteLink href={DEMO_URL} className="btn-primary whitespace-nowrap">
             Schedule Demo
             <ArrowIcon />
-          </Link>
+          </SiteLink>
         </div>
         <button
           ref={buttonRef}
@@ -253,14 +263,15 @@ function MobileGroup({
   return (
     <div className="border-b border-line">
       <div className="flex items-stretch">
-        <Link
+        <SiteLink
           to={item.to}
+          href={item.href}
           onClick={onNavigate}
-          aria-current={pathActive(item.to, pathname) ? "page" : undefined}
+          ariaCurrent={pathActive(item.to, pathname) ? "page" : undefined}
           className="flex min-h-11 flex-1 items-center py-3 text-base font-semibold text-ink-950"
         >
           {item.label}
-        </Link>
+        </SiteLink>
         <button
           type="button"
           className="inline-flex min-h-11 w-11 items-center justify-center text-ink-700"
@@ -275,15 +286,16 @@ function MobileGroup({
       {expanded ? (
         <ul id={panelId} className="mb-2 space-y-0.5">
           {item.children?.map((child) => (
-            <li key={child.to}>
-              <Link
+            <li key={navKey(child)}>
+              <SiteLink
                 to={child.to}
+                href={child.href}
                 onClick={onNavigate}
                 className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-base font-medium text-ink-700 hover:bg-paper"
               >
                 {child.label}
                 <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
-              </Link>
+              </SiteLink>
             </li>
           ))}
         </ul>
@@ -312,16 +324,17 @@ function DesktopItem({
   const active = itemActive(item, pathname);
   if (!item.children) {
     return (
-      <Link
+      <SiteLink
         to={item.to}
+        href={item.href}
         className={cx(
           "rounded-full px-2.5 py-1.5 text-[13px] font-semibold",
           active ? "bg-paper text-ink-950" : "text-ink-700 hover:text-ink-950",
         )}
-        aria-current={pathActive(item.to, pathname) ? "page" : undefined}
+        ariaCurrent={pathActive(item.to, pathname) ? "page" : undefined}
       >
         {item.label}
-      </Link>
+      </SiteLink>
     );
   }
 
@@ -344,9 +357,10 @@ function DesktopItem({
         <div className={cx("absolute top-full z-50 pt-2", align === "right" ? "right-0" : "left-0")}>
           <div className="w-80 rounded-2xl border border-line bg-white p-1.5 shadow-card">
             {item.children.map((child) => (
-              <Link
-                key={child.to}
+              <SiteLink
+                key={navKey(child)}
                 to={child.to}
+                href={child.href}
                 className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-paper"
                 onClick={onClose}
               >
@@ -355,7 +369,7 @@ function DesktopItem({
                   {child.note ? <span className="block text-xs leading-snug text-ink-500">{child.note}</span> : null}
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
-              </Link>
+              </SiteLink>
             ))}
           </div>
         </div>

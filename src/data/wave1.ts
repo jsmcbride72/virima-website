@@ -1,27 +1,29 @@
+import { DEMO_URL, DISCOVER_AUTHORITY_URL, DISCOVERY_URL, CMDB_URL, EMA_REPORT_URL, GOVERN_ACTION_URL, ITAM_URL, ITOM_URL, MATURITY_URL, TRIAL_URL, UNDERSTAND_CONTEXT_URL, VIVID_URL } from "./live";
+
 export const ANNOUNCEMENTS = [
   {
     id: "maturity",
     text: "Can AI agents trust your CMDB data? Assess your CMDB maturity across 6 areas.",
     link: "Take the assessment",
-    to: "/maturity",
+    href: MATURITY_URL,
   },
   {
     id: "ema",
     text: "EMA reveals why real-time discovery and CMDB maturity are key to ServiceOps success.",
     link: "Download the EMA Report!",
-    to: "/resources#whitepapers",
+    href: EMA_REPORT_URL,
   },
   {
     id: "trial",
     text: "First dependency map in under 60 minutes — powered by discovery that keeps your CMDB accurate.",
     link: "Request Free Trial.",
-    to: "/free-trial",
+    href: TRIAL_URL,
   },
   {
     id: "demo",
     text: "The agentic IT era runs on runtime truth. Not ticket history, not manual CMDB maintenance.",
     link: "See Virima in action →",
-    to: "/demo",
+    href: DEMO_URL,
   },
 ] as const;
 
@@ -42,19 +44,19 @@ export const PILLARS = [
     number: "01",
     title: "Discover with Authority",
     body: "Track where every attribute originated, catch stale records before they compound, and let Virima resolve source conflicts automatically — so the data your AI agents rely on is trustworthy, not just available.",
-    to: "/platform/discovery",
+    href: DISCOVER_AUTHORITY_URL,
   },
   {
     number: "02",
     title: "Understand in Context",
     body: "Virima connects assets to services, dependencies, ownership, change history, vulnerabilities, and blast radius. This moves the conversation from visibility to live, discovery-sourced intelligence — the kind that drives real decisions.",
-    to: "/platform/vivid",
+    href: UNDERSTAND_CONTEXT_URL,
   },
   {
     number: "03",
     title: "Govern Every Action",
     body: "Virima makes trust visible. Explainability, change approval workflows, role-based access controls, secure discovery, and auditability — so every human and AI action is backed by verifiable, explainable discovery data.",
-    to: "/trusted-runtime-truth",
+    href: GOVERN_ACTION_URL,
   },
 ] as const;
 
@@ -64,35 +66,35 @@ export const CAPABILITIES = [
     flagship: true,
     body: "Dependency maps that stay current as infrastructure changes. Impact path tracing, blast-radius visibility, and change risk context — so you know what could break before it does.",
     cta: "Explore ViVID™",
-    to: "/platform/vivid",
+    href: VIVID_URL,
   },
   {
     title: "IT Discovery",
     flagship: false,
     body: "Agent and agentless multi-protocol discovery across on-prem, cloud, and hybrid estates. Attribute-level authority with full source traceability and conflict resolution.",
     cta: "Explore IT Discovery",
-    to: "/platform/discovery",
+    href: DISCOVERY_URL,
   },
   {
     title: "Automated CMDB",
     flagship: false,
     body: "Live, reconciled configuration records populated from authoritative multi-source discovery. CMDB health scoring and CI lifecycle tracking from deploy through decommission.",
     cta: "Explore CMDB",
-    to: "/platform/cmdb",
+    href: CMDB_URL,
   },
   {
     title: "ITAM",
     flagship: false,
     body: "Hardware and software lifecycle tracking with license compliance, end-of-service alerts, and asset financial visibility. The authoritative asset record AI agents need to govern licenses safely.",
     cta: "Explore ITAM",
-    to: "/platform/itam",
+    href: ITAM_URL,
   },
   {
     title: "ITOM",
     flagship: false,
     body: "Streamline service delivery, change management, and problem management with contextualized visibility across your IT environment.",
     cta: "Explore ITOM",
-    to: "/platform/itom",
+    href: ITOM_URL,
   },
   {
     title: "Integrations & Connectors",
