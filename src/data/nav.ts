@@ -126,8 +126,15 @@ export const NAV: NavItem[] = [
       { label: "Customers", href: REVIEWS_URL },
       { label: "Careers", href: CAREERS_URL },
       { label: "News", href: NEWS_URL },
-      { label: "Partners", href: PARTNERS_URL },
       { label: "Contact", href: CONTACT_URL },
+    ],
+  },
+  {
+    label: "Partners",
+    href: PARTNERS_URL,
+    children: [
+      { label: "Our Partners", href: PARTNERS_URL },
+      { label: "Partner Portal", href: PARTNER_PORTAL_URL },
     ],
   },
 ];

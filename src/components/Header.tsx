@@ -216,7 +216,7 @@ export function Header() {
               item={item}
               pathname={pathname}
               open={menu === item.label}
-              align={item.label === "Resources" || item.label === "Company" ? "right" : "left"}
+              align={item.label === "Resources" || item.label === "Company" || item.label === "Partners" ? "right" : "left"}
               onOpen={() => setMenu(item.label)}
               onClose={() => setMenu(null)}
               onToggle={() => setMenu((current) => (current === item.label ? null : item.label))}
