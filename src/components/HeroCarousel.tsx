@@ -142,17 +142,29 @@ function HolidayCard() {
         className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_0_0_1px_rgba(255,255,255,0.72)]"
       />
       <WrapRibbons />
-      <div className="pointer-events-none absolute right-0 top-0 z-[2] w-[13.5rem] sm:w-[18rem] lg:w-[20.75rem]" aria-hidden="true">
-        <div className="bow-frame relative">
-          <GiftBow className="block h-auto w-full" />
-          <span className="bow-sheen" />
+      <div
+        className="pointer-events-none absolute right-3 top-2 z-[2] w-[12rem] sm:right-3 sm:top-1.5 sm:w-[15rem] lg:right-5 lg:top-6 lg:w-[16.25rem]"
+        aria-hidden="true"
+      >
+        <div className="bow-frame relative origin-[62%_26%] rotate-[8deg]">
+          <img
+            src="/assets/virima-holiday-bow.png"
+            alt=""
+            aria-hidden="true"
+            width={720}
+            height={657}
+            draggable={false}
+            className="block h-auto w-full select-none"
+            style={{ filter: "drop-shadow(0 10px 18px rgba(4, 78, 42, 0.24))" }}
+          />
+          <BowSparkles />
         </div>
       </div>
       <div className="relative z-10 flex min-h-full flex-1 flex-col">
         <div>
           <div
             aria-hidden="true"
-            className="float-right mb-2 ml-3 h-[8.4rem] w-[8.6rem] sm:mb-3 sm:ml-4 sm:h-[10.4rem] sm:w-[12rem] lg:h-[11.6rem] lg:w-[14rem]"
+            className="float-right mb-2 ml-3 h-[9.5rem] w-[7.6rem] sm:mb-3 sm:ml-4 sm:h-[11.25rem] sm:w-[10rem] lg:h-[12.5rem] lg:w-[11.25rem]"
           />
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex h-7 items-center rounded-full bg-[linear-gradient(180deg,#22C55E_0%,#15803D_100%)] px-2.5 text-xs font-bold tracking-[0.14em] text-white shadow-[0_6px_14px_rgba(21,128,61,0.28)]">
@@ -204,37 +216,37 @@ function HolidayCard() {
 }
 
 const RIBBON_GLINTS = [
-  { className: "left-[22%] top-0", delay: "0.15s" },
-  { className: "left-[48%] top-0.5", delay: "1.05s" },
-  { className: "right-0 top-[22%]", delay: "0.45s" },
-  { className: "right-0 top-[46%]", delay: "1.55s" },
+  { className: "left-[18%] top-1", delay: "0.15s" },
+  { className: "left-[42%] top-0.5", delay: "1.05s" },
+  { className: "right-1 top-[22%]", delay: "0.45s" },
+  { className: "right-0.5 top-[36%]", delay: "1.55s" },
 ] as const;
 
 function WrapRibbons() {
   const sideRibbon =
-    "linear-gradient(90deg, #F7FEE7 0%, #86EFAC 9%, #4ADE80 24%, #22C55E 48%, #15803D 76%, #064E3B 100%)";
+    "linear-gradient(90deg, #02361C 0%, #05642A 7%, #045B26 14%, #0EA444 36%, #1ED760 54%, #0EA444 72%, #05642A 88%, #D8FFE6 95%, #D8FFE6 100%)";
   const topRibbon =
-    "linear-gradient(180deg, #15803D 0%, #4ADE80 16%, #F7FEE7 34%, #86EFAC 46%, #22C55E 64%, #15803D 84%, #064E3B 100%)";
+    "linear-gradient(180deg, #D8FFE6 0%, #D8FFE6 5%, #045B26 8%, #0EA444 34%, #1ED760 48%, #05642A 86%, #02361C 94%, #02361C 100%)";
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
       <div
-        className="absolute right-0 top-0 h-[22rem] w-[22px] max-h-[82%] sm:h-[26rem] sm:w-[26px] lg:h-[30rem] lg:w-[30px]"
+        className="absolute right-0 top-0 h-[20rem] max-h-[78%] w-[17px] sm:h-[24rem] sm:w-[20px] lg:h-[28rem] lg:w-[23px]"
         style={{
           background: sideRibbon,
           boxShadow:
-            "-8px 2px 10px -4px rgba(6,78,59,0.38), inset 1.5px 0 0 rgba(255,255,255,0.72), inset -2px 0 0 rgba(2,44,34,0.35)",
-          WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 78%, transparent 100%)",
-          maskImage: "linear-gradient(180deg, #000 0%, #000 78%, transparent 100%)",
+            "-9px 2px 14px -6px rgba(4,78,42,0.32), inset 1px 0 0 rgba(216,255,230,0.85), inset -1px 0 0 rgba(2,54,28,0.8)",
+          WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 74%, transparent 100%)",
+          maskImage: "linear-gradient(180deg, #000 0%, #000 74%, transparent 100%)",
         }}
       />
       <div
-        className="absolute inset-x-0 top-0 h-[22px] sm:h-[26px] lg:h-[30px]"
+        className="absolute right-0 top-0 h-[17px] w-[72%] sm:h-[20px] sm:w-[76%] lg:h-[23px] lg:w-[78%]"
         style={{
           background: topRibbon,
           boxShadow:
-            "0 8px 10px -4px rgba(6,78,59,0.4), inset 0 1px 0 rgba(255,255,255,0.78), inset 0 -2px 0 rgba(2,44,34,0.28)",
-          WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 100%)",
-          maskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 100%)",
+            "0 9px 14px -6px rgba(4,78,42,0.32), inset 0 1px 0 rgba(216,255,230,0.95), inset 0 -1px 0 rgba(2,54,28,0.78)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 14%, #000 100%)",
+          maskImage: "linear-gradient(90deg, transparent 0%, #000 14%, #000 100%)",
         }}
       />
       {RIBBON_GLINTS.map((glint) => (
@@ -257,150 +269,36 @@ function CalendarIcon() {
   );
 }
 
-const LOOP_OUTER = "M12-16C-10-52-108-70-186-34C-236-10-230 40-176 52C-108 68-22 36 8 12C16 2 18-6 12-16Z";
-const LOOP_FOLD = "M6 6C-24 32-124 46-184 18C-214 4-198-18-154-2C-96 16-24 10 6 6Z";
-const LOOP_CREASE = "M4-2C-58-18-136-6-196 10";
-const LOOP_SHEEN = "M2-12C-46-44-124-52-198-18";
-
-function RibbonLoop({ face, fold }: { face: string; fold: string }) {
-  return (
-    <g>
-      <path d={LOOP_OUTER} fill={face} stroke="#064E3B" strokeOpacity="0.4" strokeWidth="1.35" />
-      <path d={LOOP_FOLD} fill={fold} />
-      <path d={LOOP_CREASE} fill="none" stroke="#022C22" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
-      <path d={LOOP_SHEEN} fill="none" stroke="#F7FEE7" strokeWidth="2.8" strokeLinecap="round" opacity="0.9" />
-    </g>
-  );
-}
-
 const BOW_SPARKLES = [
-  { x: 36, y: 86, delay: "0s", star: true, fill: "#FFFFFF" },
-  { x: 96, y: 34, delay: "0.7s", star: false, fill: "#86EFAC" },
-  { x: 168, y: 22, delay: "1.3s", star: true, fill: "#F7FEE7" },
-  { x: 360, y: 26, delay: "0.4s", star: true, fill: "#FFFFFF" },
-  { x: 470, y: 78, delay: "1.6s", star: false, fill: "#BBF7D0" },
-  { x: 78, y: 250, delay: "1.05s", star: true, fill: "#F7FEE7" },
-  { x: 448, y: 268, delay: "0.25s", star: true, fill: "#FFFFFF" },
-  { x: 250, y: 18, delay: "1.9s", star: false, fill: "#86EFAC" },
+  { className: "left-[8%] top-[16%]", delay: "0s", star: true, fill: "#FFFFFF" },
+  { className: "left-[20%] top-[3%]", delay: "0.7s", star: false, fill: "#86EFAC" },
+  { className: "left-[46%] top-[1%]", delay: "1.9s", star: false, fill: "#BBF7D0" },
+  { className: "right-[7%] top-[12%]", delay: "0.4s", star: true, fill: "#FFFFFF" },
+  { className: "right-[16%] top-[4%]", delay: "1.3s", star: true, fill: "#F7FEE7" },
+  { className: "left-[14%] top-[48%]", delay: "1.05s", star: true, fill: "#F7FEE7" },
+  { className: "right-[12%] top-[46%]", delay: "0.25s", star: true, fill: "#FFFFFF" },
+  { className: "right-[4%] top-[30%]", delay: "1.6s", star: false, fill: "#86EFAC" },
 ] as const;
 
-function BowSparkle({ x, y, delay, star, fill }: { x: number; y: number; delay: string; star: boolean; fill: string }) {
+function BowSparkles() {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <g className="bow-sparkle" style={{ animationDelay: delay }}>
-        {star ? <path d="M0-10L1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6Z" fill={fill} /> : <circle r="3.2" fill={fill} />}
-      </g>
-    </g>
-  );
-}
-
-function GiftBow({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 520 390" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="bp-loop-face" x1="100%" y1="70%" x2="0%" y2="10%">
-          <stop offset="0%" stopColor="#064E3B" />
-          <stop offset="28%" stopColor="#15803D" />
-          <stop offset="58%" stopColor="#22C55E" />
-          <stop offset="82%" stopColor="#4ADE80" />
-          <stop offset="100%" stopColor="#86EFAC" />
-        </linearGradient>
-        <linearGradient id="bp-loop-back" x1="100%" y1="80%" x2="0%" y2="0%">
-          <stop offset="0%" stopColor="#022C22" />
-          <stop offset="42%" stopColor="#064E3B" />
-          <stop offset="78%" stopColor="#15803D" />
-          <stop offset="100%" stopColor="#22C55E" />
-        </linearGradient>
-        <linearGradient id="bp-fold" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#022C22" />
-          <stop offset="70%" stopColor="#064E3B" />
-          <stop offset="100%" stopColor="#15803D" />
-        </linearGradient>
-        <linearGradient id="bp-fold-back" x1="0%" y1="0%" x2="40%" y2="100%">
-          <stop offset="0%" stopColor="#022C22" />
-          <stop offset="100%" stopColor="#064E3B" />
-        </linearGradient>
-        <linearGradient id="bp-tail-left" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#064E3B" />
-          <stop offset="30%" stopColor="#15803D" />
-          <stop offset="62%" stopColor="#22C55E" />
-          <stop offset="100%" stopColor="#4ADE80" />
-        </linearGradient>
-        <linearGradient id="bp-tail-right" x1="0%" y1="0%" x2="80%" y2="100%">
-          <stop offset="0%" stopColor="#86EFAC" />
-          <stop offset="24%" stopColor="#4ADE80" />
-          <stop offset="55%" stopColor="#22C55E" />
-          <stop offset="82%" stopColor="#15803D" />
-          <stop offset="100%" stopColor="#064E3B" />
-        </linearGradient>
-        <linearGradient id="bp-knot" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F7FEE7" />
-          <stop offset="16%" stopColor="#86EFAC" />
-          <stop offset="42%" stopColor="#22C55E" />
-          <stop offset="74%" stopColor="#15803D" />
-          <stop offset="100%" stopColor="#064E3B" />
-        </linearGradient>
-        <filter id="bp-lift" x="-30%" y="-30%" width="170%" height="180%" colorInterpolationFilters="sRGB">
-          <feDropShadow dx="-1" dy="5" stdDeviation="3.2" floodColor="#022C22" floodOpacity="0.3" />
-        </filter>
-        <filter id="bp-tail-lift" x="-25%" y="-20%" width="160%" height="160%" colorInterpolationFilters="sRGB">
-          <feDropShadow dx="0" dy="4" stdDeviation="2.4" floodColor="#022C22" floodOpacity="0.26" />
-        </filter>
-      </defs>
-
-      <g filter="url(#bp-tail-lift)">
-        <path
-          d="M248 128C196 162 132 198 72 268L108 286L62 338C138 262 204 206 276 146Z"
-          fill="url(#bp-tail-left)"
-          stroke="#064E3B"
-          strokeOpacity="0.4"
-          strokeWidth="1.2"
-          strokeLinejoin="miter"
-        />
-        <path d="M232 148C176 184 118 224 82 276" fill="none" stroke="#F7FEE7" strokeWidth="2.8" strokeLinecap="round" opacity="0.82" />
-        <path
-          d="M292 128C348 164 412 204 470 274L432 292L478 344C402 266 336 208 264 148Z"
-          fill="url(#bp-tail-right)"
-          stroke="#064E3B"
-          strokeOpacity="0.4"
-          strokeWidth="1.2"
-          strokeLinejoin="miter"
-        />
-        <path d="M308 150C368 186 420 226 462 278" fill="none" stroke="#F7FEE7" strokeWidth="2.8" strokeLinecap="round" opacity="0.78" />
-      </g>
-
-      <g filter="url(#bp-lift)">
-        <g transform="translate(268 96) rotate(20) scale(0.74)">
-          <RibbonLoop face="url(#bp-loop-back)" fold="url(#bp-fold-back)" />
-        </g>
-        <g transform="translate(268 96) rotate(-20) scale(-0.74 0.74)">
-          <RibbonLoop face="url(#bp-loop-back)" fold="url(#bp-fold-back)" />
-        </g>
-        <g transform="translate(268 104) rotate(6) scale(1.08)">
-          <RibbonLoop face="url(#bp-loop-face)" fold="url(#bp-fold)" />
-        </g>
-        <g transform="translate(268 104) rotate(-6) scale(-1.08 1.08)">
-          <RibbonLoop face="url(#bp-loop-face)" fold="url(#bp-fold)" />
-        </g>
-      </g>
-
-      <g transform="translate(268 108)" filter="url(#bp-lift)">
-        <path
-          d="M-30-24H30V-8C16-2 16 2 30 8V24H-30V8C-16 2-16-2-30-8Z"
-          fill="url(#bp-knot)"
-          stroke="#064E3B"
-          strokeLinejoin="miter"
-          strokeOpacity="0.55"
-          strokeWidth="1.4"
-        />
-        <path d="M-14-16H-7V16H-14Z" fill="#F7FEE7" opacity="0.7" />
-        <path d="M-22 0H22" stroke="#022C22" strokeWidth="2.6" opacity="0.38" />
-      </g>
-
+    <div className="pointer-events-none absolute inset-0">
       {BOW_SPARKLES.map((sparkle) => (
-        <BowSparkle key={`${sparkle.x}-${sparkle.y}`} {...sparkle} />
+        <span
+          key={`${sparkle.className}-${sparkle.delay}`}
+          className={`bow-sparkle absolute h-3.5 w-3.5 ${sparkle.className}`}
+          style={{ animationDelay: sparkle.delay }}
+        >
+          <svg viewBox="-12 -12 24 24" className="h-full w-full" aria-hidden="true">
+            {sparkle.star ? (
+              <path d="M0-10L1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6Z" fill={sparkle.fill} />
+            ) : (
+              <circle r="3.2" fill={sparkle.fill} />
+            )}
+          </svg>
+        </span>
       ))}
-    </svg>
+    </div>
   );
 }
 
