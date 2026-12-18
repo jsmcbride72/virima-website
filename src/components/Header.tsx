@@ -201,7 +201,7 @@ export function Header() {
       <div className="hidden border-b border-line xl:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-end gap-4 px-4">
           {UTILITY.map((item) => (
-            <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-ink-700 hover:text-ink-950">
+            <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className="nav-link text-sm font-semibold text-ink-700 hover:text-ink-950">
               {item.label}
             </a>
           ))}
@@ -284,14 +284,14 @@ function MobileGroup({
         </button>
       </div>
       {expanded ? (
-        <ul id={panelId} className="mb-2 space-y-0.5">
+        <ul id={panelId} className="nav-panel mb-2 space-y-0.5">
           {item.children?.map((child) => (
             <li key={navKey(child)}>
               <SiteLink
                 to={child.to}
                 href={child.href}
                 onClick={onNavigate}
-                className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-base font-medium text-ink-700 hover:bg-paper"
+                className="nav-drop flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-base font-medium text-ink-700 hover:bg-paper"
               >
                 {child.label}
                 <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
@@ -328,7 +328,7 @@ function DesktopItem({
         to={item.to}
         href={item.href}
         className={cx(
-          "rounded-full px-2.5 py-1.5 text-[13px] font-semibold",
+          "nav-link rounded-full px-2.5 py-1.5 text-[13px] font-semibold",
           active ? "bg-paper text-ink-950" : "text-ink-700 hover:text-ink-950",
         )}
         ariaCurrent={pathActive(item.to, pathname) ? "page" : undefined}
@@ -343,7 +343,7 @@ function DesktopItem({
       <button
         type="button"
         className={cx(
-          "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[13px] font-semibold",
+          "nav-link inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[13px] font-semibold",
           active || open ? "bg-paper text-ink-950" : "text-ink-700 hover:text-ink-950",
         )}
         aria-expanded={open}
@@ -355,13 +355,13 @@ function DesktopItem({
       </button>
       {open ? (
         <div className={cx("absolute top-full z-50 pt-2", align === "right" ? "right-0" : "left-0")}>
-          <div className="w-80 rounded-2xl border border-line bg-white p-1.5 shadow-card">
+          <div className="nav-panel w-80 rounded-2xl border border-line bg-white p-1.5 shadow-card">
             {item.children.map((child) => (
               <SiteLink
                 key={navKey(child)}
                 to={child.to}
                 href={child.href}
-                className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-paper"
+                className="nav-drop flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-paper"
                 onClick={onClose}
               >
                 <span className="min-w-0">

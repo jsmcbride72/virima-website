@@ -65,7 +65,7 @@ export function Integrations() {
         </div>
       </PageHero>
 
-      <Section id="directory" className="bg-white">
+      <Section id="directory" reveal className="bg-white">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <SectionHeading kicker="Directory" title={`${visible.length} of 40 connectors`} />
           <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
@@ -123,12 +123,12 @@ export function Integrations() {
 
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           {visible.map((item) => (
-            <li key={item.name} className="card flex h-full flex-col p-4">
+            <li key={item.name} className="card rise-card flex h-full flex-col p-4">
               <div className="flex h-14 items-center">
                 <img
                   src={INTEGRATION_LOGOS[item.name]}
                   alt=""
-                  className="max-h-10 w-auto max-w-[11rem] object-contain object-left"
+                  className="rise-mark max-h-10 w-auto max-w-[11rem] object-contain object-left"
                 />
               </div>
               <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.category}</p>
@@ -144,7 +144,7 @@ export function Integrations() {
         ) : null}
       </Section>
 
-      <Section className="bg-paper">
+      <Section reveal className="bg-paper">
         <CustomerLogos heading="Trusted by leading organizations" logos={INTEGRATION_CUSTOMERS} plain />
       </Section>
       <Testimonials />

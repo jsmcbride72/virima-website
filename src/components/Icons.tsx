@@ -2,7 +2,7 @@ type IconProps = { className?: string };
 
 export function ArrowIcon({ className = "h-4 w-4" }: IconProps) {
   return (
-    <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
+    <svg viewBox="0 0 16 16" className={`${className} nudge-x`} aria-hidden="true">
       <path
         d="M3 8h10M9 4l4 4-4 4"
         fill="none"

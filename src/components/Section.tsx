@@ -5,13 +5,15 @@ export function Section({
   id,
   className,
   children,
+  reveal = false,
 }: {
   id?: string;
   className?: string;
   children: ReactNode;
+  reveal?: boolean;
 }) {
   return (
-    <section id={id} className={cx("scroll-mt-44 py-14 sm:py-20", className)}>
+    <section id={id} {...(reveal ? { "data-reveal": "" } : {})} className={cx("scroll-mt-44 py-14 sm:py-20", className)}>
       <div className="mx-auto max-w-7xl px-4">{children}</div>
     </section>
   );

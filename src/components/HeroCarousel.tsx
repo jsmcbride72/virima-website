@@ -30,7 +30,7 @@ export function HeroCarousel() {
     if (paused || reduceMotion) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % SLIDES.length);
-    }, 6000);
+    }, 5000);
     return () => window.clearInterval(timer);
   }, [paused, reduceMotion]);
 
@@ -142,12 +142,17 @@ function HolidayCard() {
         className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_0_0_1px_rgba(255,255,255,0.72)]"
       />
       <WrapRibbons />
-      <GiftBow className="pointer-events-none absolute right-0 top-0 z-[2] block h-auto w-[12.25rem] sm:w-[16.5rem] lg:w-[19rem]" />
+      <div className="pointer-events-none absolute right-0 top-0 z-[2] w-[13.5rem] sm:w-[18rem] lg:w-[20.75rem]" aria-hidden="true">
+        <div className="bow-frame relative">
+          <GiftBow className="block h-auto w-full" />
+          <span className="bow-sheen" />
+        </div>
+      </div>
       <div className="relative z-10 flex min-h-full flex-1 flex-col">
         <div>
           <div
             aria-hidden="true"
-            className="float-right mb-2 ml-3 h-[6.75rem] w-[7.5rem] sm:mb-3 sm:ml-4 sm:h-[8.25rem] sm:w-[10.5rem] lg:h-[9.25rem] lg:w-[12.25rem]"
+            className="float-right mb-2 ml-3 h-[8.4rem] w-[8.6rem] sm:mb-3 sm:ml-4 sm:h-[10.4rem] sm:w-[12rem] lg:h-[11.6rem] lg:w-[14rem]"
           />
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex h-7 items-center rounded-full bg-[linear-gradient(180deg,#22C55E_0%,#15803D_100%)] px-2.5 text-xs font-bold tracking-[0.14em] text-white shadow-[0_6px_14px_rgba(21,128,61,0.28)]">
@@ -183,13 +188,11 @@ function HolidayCard() {
             </p>
             <SiteLink
               href={BUSINESS_PRO_URL}
-              className="group mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(102deg,#064E3B_0%,#116B34_46%,#15803D_82%,#22C55E_100%)] px-5 py-3 text-base font-semibold text-white shadow-[0_14px_28px_rgba(21,128,61,0.32)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(21,128,61,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group relative isolate mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(102deg,#064E3B_0%,#116B34_46%,#15803D_82%,#22C55E_100%)] px-5 py-3 text-base font-semibold text-white shadow-[0_14px_28px_rgba(21,128,61,0.32)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_18px_34px_rgba(21,128,61,0.4)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             >
-              Explore Business Pro
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-              >
+              <span className="promo-sheen" aria-hidden="true" />
+              <span className="relative z-[1]">Explore Business Pro</span>
+              <span aria-hidden="true" className="nudge-x relative z-[1] inline-block">
                 →
               </span>
             </SiteLink>
@@ -200,6 +203,13 @@ function HolidayCard() {
   );
 }
 
+const RIBBON_GLINTS = [
+  { className: "left-[22%] top-0", delay: "0.15s" },
+  { className: "left-[48%] top-0.5", delay: "1.05s" },
+  { className: "right-0 top-[22%]", delay: "0.45s" },
+  { className: "right-0 top-[46%]", delay: "1.55s" },
+] as const;
+
 function WrapRibbons() {
   const sideRibbon =
     "linear-gradient(90deg, #F7FEE7 0%, #86EFAC 9%, #4ADE80 24%, #22C55E 48%, #15803D 76%, #064E3B 100%)";
@@ -208,25 +218,32 @@ function WrapRibbons() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
       <div
-        className="absolute right-0 top-0 h-[17.5rem] w-[18px] max-h-[70%] sm:h-[20rem] sm:w-[22px] lg:h-[23rem] lg:w-[26px]"
+        className="absolute right-0 top-0 h-[22rem] w-[22px] max-h-[82%] sm:h-[26rem] sm:w-[26px] lg:h-[30rem] lg:w-[30px]"
         style={{
           background: sideRibbon,
           boxShadow:
             "-8px 2px 10px -4px rgba(6,78,59,0.38), inset 1.5px 0 0 rgba(255,255,255,0.72), inset -2px 0 0 rgba(2,44,34,0.35)",
-          WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 62%, transparent 100%)",
-          maskImage: "linear-gradient(180deg, #000 0%, #000 62%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 78%, transparent 100%)",
+          maskImage: "linear-gradient(180deg, #000 0%, #000 78%, transparent 100%)",
         }}
       />
       <div
-        className="absolute inset-x-0 top-0 h-[18px] sm:h-[22px] lg:h-[26px]"
+        className="absolute inset-x-0 top-0 h-[22px] sm:h-[26px] lg:h-[30px]"
         style={{
           background: topRibbon,
           boxShadow:
             "0 8px 10px -4px rgba(6,78,59,0.4), inset 0 1px 0 rgba(255,255,255,0.78), inset 0 -2px 0 rgba(2,44,34,0.28)",
-          WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 18%, #000 100%)",
-          maskImage: "linear-gradient(90deg, transparent 0%, #000 18%, #000 100%)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 100%)",
+          maskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 100%)",
         }}
       />
+      {RIBBON_GLINTS.map((glint) => (
+        <span key={glint.className} className={`bow-glint absolute h-3.5 w-3.5 ${glint.className}`} style={{ animationDelay: glint.delay }}>
+          <svg viewBox="-12 -12 24 24" className="h-full w-full" aria-hidden="true">
+            <path d="M0-11L1.8-1.8 11 0 1.8 1.8 0 11-1.8 1.8-11 0-1.8-1.8Z" fill="#F7FEE7" />
+          </svg>
+        </span>
+      ))}
     </div>
   );
 }
@@ -240,10 +257,10 @@ function CalendarIcon() {
   );
 }
 
-const LOOP_OUTER = "M7-9C-6-24-62-32-108-16C-136-6-134 16-106 20C-68 26-16 16 5 6C9 2 10-4 7-9Z";
-const LOOP_FOLD = "M3 2C-14 14-72 20-108 8C-124 2-116-8-92-2C-58 6-18 4 3 2Z";
-const LOOP_CREASE = "M2-1C-34-10-78-6-112 2";
-const LOOP_SHEEN = "M1-7C-26-22-70-24-112-10";
+const LOOP_OUTER = "M12-16C-10-52-108-70-186-34C-236-10-230 40-176 52C-108 68-22 36 8 12C16 2 18-6 12-16Z";
+const LOOP_FOLD = "M6 6C-24 32-124 46-184 18C-214 4-198-18-154-2C-96 16-24 10 6 6Z";
+const LOOP_CREASE = "M4-2C-58-18-136-6-196 10";
+const LOOP_SHEEN = "M2-12C-46-44-124-52-198-18";
 
 function RibbonLoop({ face, fold }: { face: string; fold: string }) {
   return (
@@ -251,14 +268,35 @@ function RibbonLoop({ face, fold }: { face: string; fold: string }) {
       <path d={LOOP_OUTER} fill={face} stroke="#064E3B" strokeOpacity="0.4" strokeWidth="1.35" />
       <path d={LOOP_FOLD} fill={fold} />
       <path d={LOOP_CREASE} fill="none" stroke="#022C22" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
-      <path d={LOOP_SHEEN} fill="none" stroke="#F7FEE7" strokeWidth="2.6" strokeLinecap="round" opacity="0.9" />
+      <path d={LOOP_SHEEN} fill="none" stroke="#F7FEE7" strokeWidth="2.8" strokeLinecap="round" opacity="0.9" />
+    </g>
+  );
+}
+
+const BOW_SPARKLES = [
+  { x: 36, y: 86, delay: "0s", star: true, fill: "#FFFFFF" },
+  { x: 96, y: 34, delay: "0.7s", star: false, fill: "#86EFAC" },
+  { x: 168, y: 22, delay: "1.3s", star: true, fill: "#F7FEE7" },
+  { x: 360, y: 26, delay: "0.4s", star: true, fill: "#FFFFFF" },
+  { x: 470, y: 78, delay: "1.6s", star: false, fill: "#BBF7D0" },
+  { x: 78, y: 250, delay: "1.05s", star: true, fill: "#F7FEE7" },
+  { x: 448, y: 268, delay: "0.25s", star: true, fill: "#FFFFFF" },
+  { x: 250, y: 18, delay: "1.9s", star: false, fill: "#86EFAC" },
+] as const;
+
+function BowSparkle({ x, y, delay, star, fill }: { x: number; y: number; delay: string; star: boolean; fill: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g className="bow-sparkle" style={{ animationDelay: delay }}>
+        {star ? <path d="M0-10L1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6Z" fill={fill} /> : <circle r="3.2" fill={fill} />}
+      </g>
     </g>
   );
 }
 
 function GiftBow({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 360 250" className={className} aria-hidden="true">
+    <svg viewBox="0 0 520 390" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="bp-loop-face" x1="100%" y1="70%" x2="0%" y2="10%">
           <stop offset="0%" stopColor="#064E3B" />
@@ -310,54 +348,59 @@ function GiftBow({ className }: { className?: string }) {
         </filter>
       </defs>
 
-      <g filter="url(#bp-lift)">
-        <g transform="translate(198 40) rotate(16) scale(0.64)">
-          <RibbonLoop face="url(#bp-loop-back)" fold="url(#bp-fold-back)" />
-        </g>
-        <g transform="translate(198 40) rotate(-16) scale(-0.64 0.64)">
-          <RibbonLoop face="url(#bp-loop-back)" fold="url(#bp-fold-back)" />
-        </g>
-        <g transform="translate(198 46) rotate(3)">
-          <RibbonLoop face="url(#bp-loop-face)" fold="url(#bp-fold)" />
-        </g>
-        <g transform="translate(198 46) rotate(-3) scale(-1 1)">
-          <RibbonLoop face="url(#bp-loop-face)" fold="url(#bp-fold)" />
-        </g>
-      </g>
-
       <g filter="url(#bp-tail-lift)">
         <path
-          d="M190 58C156 78 114 96 68 140L94 158L72 184C120 146 164 110 214 72Z"
+          d="M248 128C196 162 132 198 72 268L108 286L62 338C138 262 204 206 276 146Z"
           fill="url(#bp-tail-left)"
           stroke="#064E3B"
           strokeOpacity="0.4"
           strokeWidth="1.2"
           strokeLinejoin="miter"
         />
-        <path d="M182 72C146 92 108 112 80 146" fill="none" stroke="#F7FEE7" strokeWidth="2.5" strokeLinecap="round" opacity="0.82" />
+        <path d="M232 148C176 184 118 224 82 276" fill="none" stroke="#F7FEE7" strokeWidth="2.8" strokeLinecap="round" opacity="0.82" />
         <path
-          d="M206 58C234 78 268 96 306 140L282 158L300 184C262 146 226 110 186 72Z"
+          d="M292 128C348 164 412 204 470 274L432 292L478 344C402 266 336 208 264 148Z"
           fill="url(#bp-tail-right)"
           stroke="#064E3B"
           strokeOpacity="0.4"
           strokeWidth="1.2"
           strokeLinejoin="miter"
         />
-        <path d="M214 72C246 90 274 110 296 138" fill="none" stroke="#F7FEE7" strokeWidth="2.5" strokeLinecap="round" opacity="0.78" />
+        <path d="M308 150C368 186 420 226 462 278" fill="none" stroke="#F7FEE7" strokeWidth="2.8" strokeLinecap="round" opacity="0.78" />
       </g>
 
-      <g transform="translate(198 48)" filter="url(#bp-lift)">
+      <g filter="url(#bp-lift)">
+        <g transform="translate(268 96) rotate(20) scale(0.74)">
+          <RibbonLoop face="url(#bp-loop-back)" fold="url(#bp-fold-back)" />
+        </g>
+        <g transform="translate(268 96) rotate(-20) scale(-0.74 0.74)">
+          <RibbonLoop face="url(#bp-loop-back)" fold="url(#bp-fold-back)" />
+        </g>
+        <g transform="translate(268 104) rotate(6) scale(1.08)">
+          <RibbonLoop face="url(#bp-loop-face)" fold="url(#bp-fold)" />
+        </g>
+        <g transform="translate(268 104) rotate(-6) scale(-1.08 1.08)">
+          <RibbonLoop face="url(#bp-loop-face)" fold="url(#bp-fold)" />
+        </g>
+      </g>
+
+      <g transform="translate(268 108)" filter="url(#bp-lift)">
         <path
-          d="M-26-22H26V-7C14-2 14 2 26 7V22H-26V7C-14 2-14-2-26-7Z"
+          d="M-30-24H30V-8C16-2 16 2 30 8V24H-30V8C-16 2-16-2-30-8Z"
           fill="url(#bp-knot)"
           stroke="#064E3B"
           strokeLinejoin="miter"
           strokeOpacity="0.55"
           strokeWidth="1.4"
         />
-        <path d="M-12-15H-6V15H-12Z" fill="#F7FEE7" opacity="0.7" />
-        <path d="M-20 0H20" stroke="#022C22" strokeWidth="2.4" opacity="0.38" />
+        <path d="M-14-16H-7V16H-14Z" fill="#F7FEE7" opacity="0.7" />
+        <path d="M-22 0H22" stroke="#022C22" strokeWidth="2.6" opacity="0.38" />
       </g>
+
+      {BOW_SPARKLES.map((sparkle) => (
+        <BowSparkle key={`${sparkle.x}-${sparkle.y}`} {...sparkle} />
+      ))}
     </svg>
   );
 }
+
