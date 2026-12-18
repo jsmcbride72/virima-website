@@ -136,7 +136,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Virima Inc. All rights Reserved</p>
           <ul className="flex items-center gap-2" aria-label="Security and cloud badges">
             {BADGES.map((badge) => (
-              <li key={badge.src} className="flex h-14 w-14 items-center justify-center rounded-lg bg-white p-1">
+              <li key={badge.src} className="logo-keep flex h-14 w-14 items-center justify-center rounded-lg bg-white p-1">
                 <img src={badge.src} alt={badge.alt} className="max-h-12 max-w-12 object-contain" />
               </li>
             ))}

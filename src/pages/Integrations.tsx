@@ -124,7 +124,7 @@ export function Integrations() {
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
           {visible.map((item) => (
             <li key={item.name} className="card rise-card flex h-full flex-col p-4">
-              <div className="flex h-14 items-center">
+              <div className="logo-plate flex h-14 w-fit max-w-full items-center">
                 <img
                   src={INTEGRATION_LOGOS[item.name]}
                   alt=""

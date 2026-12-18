@@ -6,9 +6,10 @@ import { LOGIN_URL, NAV, PARTNER_PORTAL_URL, SUPPORT_URL, type NavItem, type Nav
 import { cx } from "../lib/cx";
 import { ChevronRight } from "./affordance";
 import { ArrowIcon, CloseIcon, MenuIcon } from "./Icons";
+import { BusinessProBanner } from "./BusinessProBanner";
 import { Logo } from "./Logo";
 import { SiteLink } from "./SiteLink";
-import { AnnouncementBar } from "./siteBlocks";
+import { ThemeToggle } from "./theme";
 
 function Chevron({ className = "h-3 w-3" }: { className?: string }) {
   return (
@@ -143,6 +144,9 @@ export function Header() {
               className="mobile-drawer fixed inset-x-0 bottom-0 z-[105] overflow-y-auto overscroll-contain border-t border-line bg-white px-4 pt-2 shadow-card xl:hidden"
             >
               <nav aria-label="Mobile" className="flex flex-col">
+                <div className="border-b border-line py-3">
+                  <ThemeToggle full />
+                </div>
                 {NAV.map((item) =>
                   item.children ? (
                     <MobileGroup
@@ -197,7 +201,7 @@ export function Header() {
       ref={headerRef}
       className={cx("sticky top-0 border-b border-line bg-white/95 backdrop-blur", open ? "z-[110]" : "z-50")}
     >
-      <AnnouncementBar />
+      <BusinessProBanner />
       <div className="hidden border-b border-line xl:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-end gap-4 px-4">
           {UTILITY.map((item) => (
@@ -205,6 +209,7 @@ export function Header() {
               {item.label}
             </a>
           ))}
+          <ThemeToggle />
         </div>
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4">

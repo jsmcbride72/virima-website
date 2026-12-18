@@ -139,15 +139,15 @@ export function Home() {
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.94)_72%,rgba(255,255,255,0.4)_100%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.92)_46%,rgba(255,255,255,0.16)_100%)]" />
+        <div className="runtime-wash absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-16">
           <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-pine">
             — Virima · See what you're missing
           </p>
-          <h2 className="mt-2 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-balance text-[#0B1220] sm:text-4xl">
+          <h2 className="mt-2 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-balance text-[#0B1220] dark:text-[#F4F8FC] sm:text-4xl">
             The agentic IT era runs on runtime truth.
           </h2>
-          <p className="mt-3 max-w-xl text-lg leading-relaxed text-[#334155]">
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-[#334155] dark:text-[#B5C6D8]">
             Not ticket history, not manual CMDB maintenance.
           </p>
           <SiteLink href={DEMO_URL} className="btn-primary mt-6">
@@ -208,7 +208,7 @@ export function Home() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {CERTIFICATIONS.map((item) => (
             <article key={item.title} className="card rise-card flex h-full flex-col items-start p-5">
-              <img src={item.badge} alt={item.badgeAlt} className="rise-mark h-24 w-24 object-contain" />
+              <img src={item.badge} alt={item.badgeAlt} className="cert-badge rise-mark h-24 w-24 object-contain" />
               <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">Certified</p>
               <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-ink-700">{item.body}</p>

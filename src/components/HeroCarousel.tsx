@@ -123,7 +123,7 @@ export function HeroCarousel() {
                 aria-hidden="true"
                 className={cx(
                   "h-2.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
-                  selected ? "w-6 bg-pine" : "w-2.5 border border-ink-500/30 bg-white",
+                  selected ? "w-6 bg-pine dark:bg-[#34D399]" : "hero-pip w-2.5 border border-ink-500/30 bg-white",
                 )}
               />
             </button>
@@ -136,11 +136,8 @@ export function HeroCarousel() {
 
 function HolidayCard() {
   return (
-    <article className="relative flex h-full min-h-full flex-1 flex-col overflow-hidden rounded-2xl border border-[#A7F3D0] bg-[radial-gradient(88%_62%_at_100%_0%,rgba(134,239,172,0.55)_0%,rgba(34,197,94,0.16)_34%,transparent_64%),linear-gradient(168deg,#fbfffc_0%,#e6f8ee_40%,#f7fdf9_72%,#eef8f2_100%)] pb-5 pl-5 pr-10 pt-9 shadow-[0_22px_48px_rgba(6,78,59,0.12),0_2px_8px_rgba(7,17,31,0.05)] sm:pb-7 sm:pl-7 sm:pr-11 sm:pt-11">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_0_0_1px_rgba(255,255,255,0.72)]"
-      />
+    <article className="promo-card relative flex h-full min-h-full flex-1 flex-col overflow-hidden rounded-2xl border border-[#A7F3D0] bg-[radial-gradient(88%_62%_at_100%_0%,rgba(134,239,172,0.55)_0%,rgba(34,197,94,0.16)_34%,transparent_64%),linear-gradient(168deg,#fbfffc_0%,#e6f8ee_40%,#f7fdf9_72%,#eef8f2_100%)] pb-5 pl-5 pr-10 pt-9 shadow-[0_22px_48px_rgba(6,78,59,0.12),0_2px_8px_rgba(7,17,31,0.05)] sm:pb-7 sm:pl-7 sm:pr-11 sm:pt-11">
+      <div aria-hidden="true" className="promo-inset pointer-events-none absolute inset-0 rounded-[inherit]" />
       <WrapRibbons />
       <div
         className="pointer-events-none absolute right-3 top-2 z-[2] w-[12rem] sm:right-3 sm:top-1.5 sm:w-[15rem] lg:right-5 lg:top-6 lg:w-[16.25rem]"
@@ -183,9 +180,7 @@ function HolidayCard() {
         <div className="mt-6 flex flex-1 flex-col sm:mt-7">
           <div className="mt-auto flex flex-col">
             <p className="flex flex-wrap items-end gap-x-2.5 gap-y-2">
-              <span className="text-[3.15rem] font-bold leading-none tracking-tight text-[#15803D] drop-shadow-[0_10px_18px_rgba(21,128,61,0.16)] sm:text-7xl">
-                $395
-              </span>
+              <span className="promo-price text-[3.15rem] font-bold leading-none tracking-tight sm:text-7xl">$395</span>
               <s className="mb-1 text-xl font-semibold text-ink-500 decoration-ink-500/80">
                 <span className="sr-only">Previous price </span>$458
               </s>
@@ -194,7 +189,7 @@ function HolidayCard() {
                 Save $63
               </span>
             </p>
-            <p className="mt-3.5 inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-[#86EFAC] bg-white/90 px-3 py-1.5 text-sm font-semibold text-ink-950 shadow-[0_6px_16px_rgba(6,78,59,0.08)]">
+            <p className="promo-note mt-3.5 inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-[#86EFAC] bg-white/90 px-3 py-1.5 text-sm font-semibold text-ink-950 shadow-[0_6px_16px_rgba(6,78,59,0.08)]">
               <CalendarIcon />
               Intro price ends 31 December
             </p>
