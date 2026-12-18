@@ -182,10 +182,10 @@ const MOBILE: Record<NodeId, { x: number; y: number }> = {
 const NODE_MAP = Object.fromEntries(NODES.map((node) => [node.id, node])) as Record<NodeId, MapNode>;
 
 const TONE: Record<Tone, { box: string; icon: string }> = {
-  green: { box: "border-emerald-500 bg-emerald-50", icon: "text-emerald-600" },
-  blue: { box: "border-sky-500 bg-sky-50", icon: "text-sky-600" },
-  amber: { box: "border-amber-500 bg-amber-50", icon: "text-amber-600" },
-  red: { box: "border-red-500 bg-red-50", icon: "text-red-600" },
+  green: { box: "border-emerald-500 bg-emerald-50 dark:border-emerald-300 dark:bg-emerald-400/15", icon: "text-emerald-700 dark:text-emerald-300" },
+  blue: { box: "border-sky-500 bg-sky-50 dark:border-sky-300 dark:bg-sky-400/15", icon: "text-sky-700 dark:text-sky-300" },
+  amber: { box: "border-amber-500 bg-amber-50 dark:border-amber-300 dark:bg-amber-300/15", icon: "text-amber-700 dark:text-amber-200" },
+  red: { box: "border-red-500 bg-red-50 dark:border-red-300 dark:bg-red-400/15", icon: "text-red-700 dark:text-red-300" },
 };
 
 function curve(from: { x: number; y: number }, to: { x: number; y: number }) {
@@ -218,7 +218,7 @@ function NodeGlyph({ name }: { name: IconName }) {
 
 function BlastCard({ node, className }: { node: MapNode; className?: string }) {
   return (
-    <aside className={cx("rounded-2xl bg-ink-950 p-4 text-white shadow-[0_18px_40px_rgba(7,17,31,0.28)]", className)}>
+    <aside className={cx("blast-card rounded-2xl border border-white/10 bg-ink-950 p-4 text-white shadow-[0_18px_40px_rgba(7,17,31,0.28)]", className)}>
       <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-[#D5DEE8]">Blast radius</p>
       <p className="mt-1 text-lg font-semibold tracking-tight">{node.label}</p>
       <ul className="mt-3 space-y-2 text-base font-semibold leading-snug">
@@ -309,11 +309,11 @@ export function VividMap({
                       key={`${from}-${to}`}
                       d={curve(positions[from], positions[to])}
                       fill="none"
-                      stroke={hot ? "#D97706" : touch ? "#16A34A" : "#C9D4E0"}
+                      className={hot ? "vivid-edge vivid-edge-hot motion-safe:animate-dash" : touch ? "vivid-edge vivid-edge-touch" : "vivid-edge"}
+                      stroke="currentColor"
                       strokeWidth={hot ? 1.7 : 1.15}
                       vectorEffect="non-scaling-stroke"
                       strokeDasharray={hot ? "5 4" : undefined}
-                      className={hot ? "motion-safe:animate-dash" : undefined}
                     />
                   );
                 })
@@ -334,10 +334,10 @@ export function VividMap({
               >
                 <span
                   className={cx(
-                    "relative grid h-11 w-11 place-items-center rounded-xl border-2 bg-white shadow-[0_2px_6px_rgba(15,23,42,0.12)] transition duration-150 group-hover:-translate-y-0.5 group-hover:shadow-md group-active:scale-95 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-active:scale-100",
+                    "relative grid h-11 w-11 place-items-center rounded-xl border-2 shadow-[0_2px_6px_rgba(15,23,42,0.12)] transition duration-150 group-hover:-translate-y-0.5 group-hover:shadow-md group-active:scale-95 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-active:scale-100 dark:shadow-[0_2px_10px_rgba(0,0,0,0.35)]",
                     TONE[node.tone].box,
-                    active && "ring-2 ring-ink-950 ring-offset-2",
-                    inRadius && !active && "ring-2 ring-amber-400/80 ring-offset-1",
+                    active && "ring-2 ring-ink-950 ring-offset-2 dark:ring-emerald-300 dark:ring-offset-[#0A1928]",
+                    inRadius && !active && "ring-2 ring-amber-400/80 ring-offset-1 dark:ring-offset-[#0A1928]",
                   )}
                 >
                   <span className={TONE[node.tone].icon}>

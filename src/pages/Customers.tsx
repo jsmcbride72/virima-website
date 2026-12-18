@@ -45,7 +45,7 @@ export function Customers() {
           <p className="kicker">Logo wall</p>
           <ul className="logo-wall" aria-label="Customer and partner logos">
             {LOGO_WALL.map((logo) => (
-              <li key={logo.name}>
+              <li key={logo.name} className="logo-tile">
                 <img src={logo.src} alt={`${logo.name} logo`} style={{ maxHeight: logo.height }} />
               </li>
             ))}

@@ -78,7 +78,7 @@ export function Pricing() {
             </div>
             <p className="mt-3 text-base text-ink-700">Best for small to medium-sized businesses.</p>
             <p className="mt-4 flex flex-wrap items-end gap-x-3 gap-y-1">
-              <span className="text-5xl font-semibold tracking-tight">$395</span>
+              <span className="plan-price text-5xl font-semibold tracking-tight">$395</span>
               <span className="mb-1 text-lg font-medium text-ink-500">/mo</span>
               <s className="mb-1 text-lg text-ink-500">
                 <span className="sr-only">Previous price </span>$458
