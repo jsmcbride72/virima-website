@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { VIVID_URL } from "../data/live";
+import { SiteLink } from "./SiteLink";
 import { ArrowUpRight, choiceChipClass, TapHint } from "./affordance";
 import { CheckIcon } from "./Icons";
 import { cx } from "../lib/cx";
@@ -234,14 +235,14 @@ function BlastCard({ node, className }: { node: MapNode; className?: string }) {
           {node.blast.changes} pending {node.blast.changes === 1 ? "change" : "changes"}
         </li>
       </ul>
-      <Link
-        to="/platform/vivid"
+      <SiteLink
+        href={VIVID_URL}
         onClick={(event) => event.stopPropagation()}
         className="mt-2 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-mint hover:text-white"
       >
         View full impact
         <ArrowUpRight className="h-3.5 w-3.5" />
-      </Link>
+      </SiteLink>
     </aside>
   );
 }

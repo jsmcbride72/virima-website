@@ -29,7 +29,7 @@ export function Platform() {
             See Your First Map in 60 Min
             <ArrowIcon />
           </Link>
-          <Link to="/pricing" className="btn-line">
+          <Link to="/pricing-plans" className="btn-line">
             See pricing
           </Link>
         </div>

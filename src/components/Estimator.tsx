@@ -69,7 +69,7 @@ export function Estimator({ compact = false }: { compact?: boolean }) {
           {estimate.mode === "included" ? "Start the 60-minute map" : "Talk through this estate"}
         </Link>
         {compact ? (
-          <Link to="/pricing#comparison" className="btn-line">
+          <Link to="/pricing-plans#comparison" className="btn-line">
             Full comparison
           </Link>
         ) : null}

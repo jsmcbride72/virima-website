@@ -74,6 +74,14 @@ body {
     outline-offset: 1px;
   }
 
+  .toolbar-control {
+    height: 44px;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 44px;
+  }
+
   .map-grid {
     background-color: #f7f9fb;
     background-image: radial-gradient(#d5dee8 1px, transparent 1px);
