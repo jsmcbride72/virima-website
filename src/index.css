@@ -193,6 +193,13 @@ body {
     filter: none;
     opacity: 1;
   }
+
+  .hero-track {
+    display: flex;
+    align-items: stretch;
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -218,6 +225,11 @@ body {
   .tap-card:active,
   .tap-chip:active {
     transform: none;
+  }
+
+  .hero-track {
+    transition: none;
+    will-change: auto;
   }
 }
 
