@@ -409,7 +409,8 @@ body {
   background-color: #f3fbf6;
 }
 
-.bow-sparkle {
+.bow-sparkle,
+.bow-glint {
   transform-box: fill-box;
   transform-origin: center;
   animation: bow-twinkle 3.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -574,6 +575,7 @@ body {
   }
 
   .bow-sparkle,
+  .bow-glint,
   .bow-sheen::before,
   .promo-sheen::before,
   .btn-primary::after,
@@ -582,7 +584,8 @@ body {
     animation: none;
   }
 
-  .bow-sparkle {
+  .bow-sparkle,
+  .bow-glint {
     opacity: 0.8;
     transform: none;
   }
