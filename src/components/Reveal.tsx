@@ -12,6 +12,10 @@ export function RevealOnScroll() {
       return;
     }
 
+    // Tall mobile sections (the integrations directory, the pricing matrix) are
+    // larger than the viewport, so a 16% threshold never intersects. Phones
+    // reveal as soon as the section enters. Desktop keeps the original threshold.
+    const narrow = window.matchMedia("(max-width: 1023px)").matches;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -21,12 +25,14 @@ export function RevealOnScroll() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.16, rootMargin: "0px 0px -6% 0px" },
+      narrow ? { threshold: 0, rootMargin: "0px" } : { threshold: 0.16, rootMargin: "0px 0px -6% 0px" },
     );
 
     for (const node of nodes) {
       const rect = node.getBoundingClientRect();
-      const alreadyVisible = rect.top < window.innerHeight * 0.94 && rect.bottom > 0;
+      const alreadyVisible = narrow
+        ? rect.top < window.innerHeight && rect.bottom > 0
+        : rect.top < window.innerHeight * 0.94 && rect.bottom > 0;
       if (alreadyVisible) node.classList.add("reveal-in");
       else {
         node.classList.add("reveal-wait");
