@@ -3,7 +3,7 @@ import { CONTACT_URL, DEMO_URL } from "../data/live";
 import { INTEGRATION_CATEGORIES, INTEGRATION_CUSTOMERS, INTEGRATION_LOGOS, INTEGRATIONS } from "../data/integrations";
 import { ChoiceChip } from "../components/affordance";
 import { SiteLink } from "../components/SiteLink";
-import { PageHero, Section, SectionHeading } from "../components/Section";
+import { PageHero, Section } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { ClosingCta, CustomerLogos, Testimonials } from "../components/siteBlocks";
 import { StudioFrame, VISUALS } from "../components/visuals";
@@ -67,11 +67,16 @@ export function Integrations() {
 
       <Section id="directory" reveal className="bg-white">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <SectionHeading kicker="Directory" title={`${visible.length} of 40 connectors`} />
+          <div className="max-w-3xl">
+            <p className="kicker">Directory</p>
+            <h2 className="mt-2 text-[1.875rem] font-semibold leading-tight tracking-tight text-balance text-ink-950 sm:text-4xl" aria-live="polite">
+              {visible.length} of 40 connectors
+            </h2>
+          </div>
           <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <div className="relative min-w-0 flex-1 sm:w-72 sm:flex-none">
               <label htmlFor="integration-search" className="sr-only">
-                Search
+                Search connectors
               </label>
               <SearchIcon />
               <input
@@ -110,7 +115,7 @@ export function Integrations() {
             Reset Filter
           </button>
         </div>
-        <div className="mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Integration categories">
+        <div className="mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1 max-lg:flex-wrap max-lg:overflow-x-visible" role="group" aria-label="Integration categories">
           <ChoiceChip active={category === "All"} onClick={() => setCategory("All")} className="px-4">
             All
           </ChoiceChip>
@@ -121,19 +126,19 @@ export function Integrations() {
           ))}
         </div>
 
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
-            <li key={item.name} className="card rise-card flex h-full flex-col p-4">
-              <div className="logo-plate flex h-14 w-fit max-w-full items-center">
+            <li key={item.name} className="integration-card card rise-card flex h-full flex-col p-4">
+              <div className="integration-logo logo-plate flex h-14 w-fit max-w-full items-center">
                 <img
                   src={INTEGRATION_LOGOS[item.name]}
                   alt=""
                   className="rise-mark max-h-10 w-auto max-w-[11rem] object-contain object-left"
                 />
               </div>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.category}</p>
-              <h3 className="mt-1 text-lg font-semibold">{item.name}</h3>
-              <p className="mt-2 text-base leading-relaxed text-ink-700">{item.summary}</p>
+              <p className="integration-kicker mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.category}</p>
+              <h3 className="integration-name mt-1 text-lg font-semibold">{item.name}</h3>
+              <p className="integration-summary mt-2 text-base leading-relaxed text-ink-700">{item.summary}</p>
             </li>
           ))}
         </ul>
