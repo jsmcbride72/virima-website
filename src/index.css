@@ -332,6 +332,21 @@ body {
   transform: scale(0.98);
 }
 
+.persona-swap {
+  animation: persona-swap 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes persona-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .logo-tile {
   transition:
     transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -539,6 +554,10 @@ body {
   .hero-track {
     transition: none;
     will-change: auto;
+  }
+
+  .persona-swap {
+    animation: none;
   }
 
   .btn,
@@ -1609,6 +1628,30 @@ body {
 
 .vivid-edge-hot {
   color: #d97706;
+}
+
+.vivid-badge-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vivid-badge-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes vivid-badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivid-badge-pulse {
+    animation: none;
+  }
 }
 
 @media (min-width: 1024px) {
