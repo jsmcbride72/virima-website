@@ -6,14 +6,20 @@ export function Section({
   className,
   children,
   reveal = false,
+  compact = false,
 }: {
   id?: string;
   className?: string;
   children: ReactNode;
   reveal?: boolean;
+  compact?: boolean;
 }) {
   return (
-    <section id={id} {...(reveal ? { "data-reveal": "" } : {})} className={cx("scroll-mt-44 py-14 sm:py-20", className)}>
+    <section
+      id={id}
+      {...(reveal ? { "data-reveal": "" } : {})}
+      className={cx("scroll-mt-44", compact ? "py-8 sm:py-10" : "py-14 sm:py-20", className)}
+    >
       <div className="mx-auto max-w-7xl px-4">{children}</div>
     </section>
   );

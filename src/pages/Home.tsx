@@ -25,7 +25,7 @@ export function Home() {
       />
 
       <section id="home-hero" className="bg-[#F6F8FB]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10 lg:py-14">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:py-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-8 lg:py-10">
           <div className="min-w-0">
             <p className="kicker">— Discovery · CMDB · Service mapping · ITAM</p>
             <h1 className="mt-3 text-4xl font-semibold leading-[1.12] tracking-tight text-ink-950 text-balance sm:text-5xl lg:text-[3.25rem]">
@@ -37,7 +37,7 @@ export function Home() {
               Service Maps show what exists, how it's connected, what changed, what could break and who owns it, so your
               team can get ahead of problems.
             </p>
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               <SiteLink href={DEMO_URL} className="btn-primary">
                 Schedule Demo
                 <ArrowIcon />
@@ -53,26 +53,26 @@ export function Home() {
 
       <StackStrip />
 
-      <Section id="why" reveal className="bg-[#F6F8FB]">
+      <Section id="why" reveal compact className="bg-[#F6F8FB]">
         <SectionHeading
           kicker="— Why trusted runtime truth changes everything"
           title="AI agents fail when your IT infrastructure data is stale, fragmented, and disconnected from service impact."
           lede="Every AI agent and automation workflow depends on real-time, accurate data about your IT infrastructure. Without it, agents act on incomplete inventories, undocumented configurations, stale relationships and dependencies, and outdated ownership records."
         />
-        <div className="mt-8">
+        <div className="mt-5">
           <MttrHeroVideo />
         </div>
       </Section>
 
-      <Section id="pillars" reveal className="bg-white">
+      <Section id="pillars" reveal compact className="bg-white">
         <SectionHeading kicker="— The trusted runtime truth layer" title="Three pillars for every IT action" />
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 lg:grid-cols-3">
           {PILLARS.map((pillar) => (
-            <article key={pillar.number} className="card rise-card flex h-full flex-col p-5">
+            <article key={pillar.number} className="card rise-card flex h-full flex-col p-4">
               <p className="rise-mark font-mono text-sm text-pine">{pillar.number}</p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight">{pillar.title}</h3>
-              <p className="mt-3 flex-1 text-base leading-relaxed text-ink-700">{pillar.body}</p>
-              <SiteLink href={pillar.href} className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
+              <p className="mt-2 flex-1 text-base leading-relaxed text-ink-700">{pillar.body}</p>
+              <SiteLink href={pillar.href} className="mt-4 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
                 Learn More
                 <ArrowIcon />
               </SiteLink>
@@ -82,8 +82,8 @@ export function Home() {
       </Section>
 
       <section data-reveal className="bg-ink-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16">
-          <dl className="grid gap-8 sm:grid-cols-3">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+          <dl className="grid gap-6 sm:grid-cols-3">
             {[
               ["60min", "Time to First Map"],
               ["100%", "Attribute authority"],
@@ -91,30 +91,30 @@ export function Home() {
             ].map(([value, label]) => (
               <div key={label}>
                 <dt className="font-mono text-sm uppercase tracking-[0.14em] text-mint">{label}</dt>
-                <dd className="mt-2 text-5xl font-semibold tracking-tight">{value}</dd>
+                <dd className="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-8 max-w-3xl text-lg leading-relaxed text-[#E6E7E9]">
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#E6E7E9]">
             One scan discovers your assets, populates your CMDB with high-authority data, and maps every dependency and
             relationship — streamlined from start to finish.
           </p>
         </div>
       </section>
 
-      <Section id="capabilities" reveal className="bg-white">
-        <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
+      <Section id="capabilities" reveal compact className="bg-white">
+        <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-8">
           <SectionHeading
             kicker="— Product capabilities"
             title="Everything needed for trusted runtime truth — built to fit your stack"
           />
           <EditorialLoop visual={HOME_LOOPS.stack} />
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((item) => (
             <article
               key={item.title}
-              className={cx("card rise-card flex h-full flex-col p-5", item.flagship && "border-pine ring-1 ring-pine/30")}
+              className={cx("card rise-card flex h-full flex-col p-4", item.flagship && "border-pine ring-1 ring-pine/30")}
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
@@ -124,8 +124,8 @@ export function Home() {
                   </span>
                 ) : null}
               </div>
-              <p className="mt-3 flex-1 text-base leading-relaxed text-ink-700">{item.body}</p>
-              <SiteLink to={"to" in item ? item.to : undefined} href={"href" in item ? item.href : undefined} className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
+              <p className="mt-2 flex-1 text-base leading-relaxed text-ink-700">{item.body}</p>
+              <SiteLink to={"to" in item ? item.to : undefined} href={"href" in item ? item.href : undefined} className="mt-4 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
                 {item.cta}
                 <ArrowIcon />
               </SiteLink>
@@ -133,6 +133,8 @@ export function Home() {
           ))}
         </div>
       </Section>
+
+      <Testimonials compact />
 
       <section data-reveal className="relative isolate overflow-hidden bg-[#F7FBFA]">
         <LoopingVisual
@@ -144,7 +146,7 @@ export function Home() {
           decorative
         />
         <div className="runtime-wash absolute inset-0" />
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-16">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:py-12">
           <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-pine">
             — Virima · See what you're missing
           </p>
@@ -154,19 +156,19 @@ export function Home() {
           <p className="mt-3 max-w-xl text-lg leading-relaxed text-[#334155] dark:text-[#B5C6D8]">
             Not ticket history, not manual CMDB maintenance.
           </p>
-          <SiteLink href={DEMO_URL} className="btn-primary mt-6">
+          <SiteLink href={DEMO_URL} className="btn-primary mt-5">
             Schedule Demo
             <ArrowIcon />
           </SiteLink>
         </div>
       </section>
 
-      <Section id="personas" reveal className="bg-[#F6F8FB]">
+      <Section id="personas" reveal compact className="bg-[#F6F8FB]">
         <SectionHeading
           kicker="— Built for the modern IT organization"
           title="Runtime truth for every IT team, every platform, every decision."
         />
-        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
+        <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-6">
           <div className="order-2 min-w-0 lg:order-1">
             <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible" role="tablist" aria-label="IT personas">
               {PERSONAS.map((item) => {
@@ -199,26 +201,26 @@ export function Home() {
               id="persona-panel"
               role="tabpanel"
               aria-labelledby={`persona-tab-${persona.id}`}
-              className="card rise-card mt-4 p-5 sm:p-6"
+              className="card rise-card mt-3 p-4 sm:p-5"
             >
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-2xl font-semibold tracking-tight">{persona.title}</h3>
                 {persona.badge ? <SelectMark active className="static" /> : null}
               </div>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-700">{persona.body}</p>
+              <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-700">{persona.body}</p>
             </article>
           </div>
           <EditorialLoop visual={HOME_LOOPS.teams} className="order-1 lg:sticky lg:top-28 lg:order-2" />
         </div>
       </Section>
 
-      <Section id="trust" reveal className="bg-white">
+      <Section id="trust" reveal compact className="bg-white">
         <SectionHeading kicker="— Trust & Security" title="Independently verified. Enterprise-ready." />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
           {CERTIFICATIONS.map((item) => (
-            <article key={item.title} className="card rise-card flex h-full flex-col items-start p-5">
-              <img src={item.badge} alt={item.badgeAlt} className="cert-badge rise-mark h-24 w-24 object-contain" />
-              <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">Certified</p>
+            <article key={item.title} className="card rise-card flex h-full flex-col items-start p-4">
+              <img src={item.badge} alt={item.badgeAlt} className="cert-badge rise-mark h-16 w-16 object-contain" />
+              <p className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">Certified</p>
               <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
               <p className="mt-2 text-base leading-relaxed text-ink-700">{item.body}</p>
             </article>
@@ -226,11 +228,9 @@ export function Home() {
         </div>
       </Section>
 
-      <Testimonials />
-
-      <Section id="faq" reveal className="bg-paper">
+      <Section id="faq" reveal compact className="bg-paper">
         <SectionHeading kicker="— Frequently asked questions" title="Trusted Runtime Truth for Agentic IT" />
-        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8">
+        <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-6">
           <div className="order-2 min-w-0 lg:order-1">
             <RichFaq items={HOME_FAQS} initialId="trt" />
           </div>

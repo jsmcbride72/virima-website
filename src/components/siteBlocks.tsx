@@ -8,6 +8,7 @@ import { Section, SectionHeading } from "./Section";
 import { SiteLink } from "./SiteLink";
 import { LoopingVisual } from "./visuals/LoopingVisual";
 import { VISUALS } from "./visuals";
+import { cx } from "../lib/cx";
 
 export function StackStrip() {
   return (
@@ -61,20 +62,20 @@ export function CustomerLogos({
   );
 }
 
-export function Testimonials({ bank = "a US-based Bank" }: { bank?: string }) {
+export function Testimonials({ bank = "a US-based Bank", compact = false }: { bank?: string; compact?: boolean }) {
   const quotes = TESTIMONIALS.map((item) =>
     item.name === "Robert Hanson" ? { ...item, role: `${item.role} · ${bank}` } : item,
   );
 
   return (
-    <Section id="testimonials" reveal className="bg-white">
+    <Section id="testimonials" reveal compact={compact} className="bg-white">
       <SectionHeading kicker="Testimonials" title="What our customers are saying" />
-      <div className="mt-8 grid gap-4 lg:grid-cols-3">
+      <div className={cx("grid gap-4 lg:grid-cols-3", compact ? "mt-5" : "mt-8")}>
         {quotes.map((item) => (
-          <figure key={item.title} className="card rise-card flex h-full flex-col p-5">
+          <figure key={item.title} className={cx("card rise-card flex h-full flex-col", compact ? "p-4" : "p-5")}>
             <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
             <blockquote className="mt-3 flex-1 text-base leading-relaxed text-ink-700">“{item.quote}”</blockquote>
-            <figcaption className="mt-4 text-base">
+            <figcaption className={cx("text-base", compact ? "mt-3" : "mt-4")}>
               <span className="font-semibold text-ink-950">{item.name}</span>
               <span className="text-ink-500"> · {item.role}</span>
             </figcaption>
