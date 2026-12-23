@@ -8,7 +8,9 @@ import { Seo } from "../components/Seo";
 import { SiteLink } from "../components/SiteLink";
 import { ClosingCta, RichFaq, StackStrip, Testimonials } from "../components/siteBlocks";
 import { HeroCarousel } from "../components/HeroCarousel";
-import { StaleVsRuntimeVisual, VISUALS } from "../components/visuals";
+import { LoopingVisual } from "../components/visuals/LoopingVisual";
+import { MttrHeroVideo } from "../components/visuals/MttrHeroVideo";
+import { VISUALS } from "../components/visuals";
 import { cx } from "../lib/cx";
 
 export function Home() {
@@ -22,7 +24,7 @@ export function Home() {
         description="Virima's Trusted Runtime Truth gives IT teams live context across assets, dependencies, and blast radius — so agentic AI acts safely. Schedule a demo."
       />
 
-      <section className="bg-[#F6F8FB]">
+      <section id="home-hero" className="bg-[#F6F8FB]">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10 lg:py-14">
           <div className="min-w-0">
             <p className="kicker">— Discovery · CMDB · Service mapping · ITAM</p>
@@ -58,7 +60,7 @@ export function Home() {
           lede="Every AI agent and automation workflow depends on real-time, accurate data about your IT infrastructure. Without it, agents act on incomplete inventories, undocumented configurations, stale relationships and dependencies, and outdated ownership records."
         />
         <div className="mt-8">
-          <StaleVsRuntimeVisual />
+          <MttrHeroVideo />
         </div>
       </Section>
 
@@ -130,14 +132,13 @@ export function Home() {
       </Section>
 
       <section data-reveal className="relative isolate overflow-hidden bg-[#F7FBFA]">
-        <img
+        <LoopingVisual
           src={VISUALS.runtime.src}
+          video={VISUALS.runtime.video}
           alt=""
           width={VISUALS.runtime.width}
           height={VISUALS.runtime.height}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          decorative
         />
         <div className="runtime-wash absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-16">

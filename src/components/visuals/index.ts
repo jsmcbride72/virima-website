@@ -1,6 +1,7 @@
-export { VISUALS } from "./assets";
+export { VISUALS, MTTR_HERO } from "./assets";
 export { StudioFrame } from "./StudioFrame";
-export { StaleVsRuntimeVisual } from "./StaleVsRuntimeVisual";
+export { LoopingVisual } from "./LoopingVisual";
+export { MttrHeroVideo } from "./MttrHeroVideo";
 export { DiscoveryPipelineVisual } from "./DiscoveryPipelineVisual";
 export { CmdbHealthVisual } from "./CmdbHealthVisual";
 export { VividSixViewsVisual } from "./VividSixViewsVisual";

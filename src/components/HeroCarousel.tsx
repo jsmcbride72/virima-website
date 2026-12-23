@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { BUSINESS_PRO_URL } from "../data/live";
 import { cx } from "../lib/cx";
 import { SiteLink } from "./SiteLink";
-import { VividMap } from "./VividMap";
+import { ConsumerLendingMap } from "./ConsumerLendingMap";
 
 const SLIDES = [
   { id: "hero-slide-map", label: "Show the ViVID service map" },
@@ -14,6 +14,15 @@ const SWIPE_DISTANCE = 48;
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [mapExpanded, setMapExpanded] = useState(false);
+
+  function handleMapExpanded(next: boolean) {
+    setMapExpanded(next);
+    if (next) {
+      setIndex(0);
+      setPaused(true);
+    }
+  }
   const [reduceMotion, setReduceMotion] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -27,18 +36,19 @@ export function HeroCarousel() {
   }, []);
 
   useEffect(() => {
-    if (paused || reduceMotion) return;
+    if (paused || reduceMotion || mapExpanded) return;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % SLIDES.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [paused, reduceMotion]);
+  }, [paused, reduceMotion, mapExpanded]);
 
   function step(direction: -1 | 1) {
     setIndex((current) => (current + direction + SLIDES.length) % SLIDES.length);
   }
 
   function onTouchStart(event: TouchEvent<HTMLDivElement>) {
+    if (mapExpanded) return;
     const touch = event.changedTouches[0];
     if (!touch) return;
     swipe.current = { x: touch.clientX, y: touch.clientY };
@@ -46,6 +56,10 @@ export function HeroCarousel() {
   }
 
   function onTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    if (mapExpanded) {
+      swipe.current = null;
+      return;
+    }
     const origin = swipe.current;
     swipe.current = null;
     const touch = event.changedTouches[0];
@@ -66,7 +80,9 @@ export function HeroCarousel() {
       ref={regionRef}
       className="min-w-0"
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseLeave={() => {
+        if (!mapExpanded) setPaused(false);
+      }}
       onFocus={() => setPaused(true)}
       onBlur={(event) => {
         if (!regionRef.current?.contains(event.relatedTarget as Node | null)) setPaused(false);
@@ -93,7 +109,7 @@ export function HeroCarousel() {
             aria-hidden={index === 0 ? undefined : true}
             {...(index === 0 ? {} : { inert: "" })}
           >
-            <VividMap className="h-full min-h-full flex-1" />
+            <ConsumerLendingMap className="h-full min-h-full flex-1" onExpandedChange={handleMapExpanded} />
           </div>
           <div
             id={SLIDES[1].id}

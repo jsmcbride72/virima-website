@@ -6,6 +6,7 @@ import { ArrowIcon } from "./Icons";
 import { DisclosureMark } from "./affordance";
 import { Section, SectionHeading } from "./Section";
 import { SiteLink } from "./SiteLink";
+import { LoopingVisual } from "./visuals/LoopingVisual";
 import { VISUALS } from "./visuals";
 
 export function StackStrip() {
@@ -87,14 +88,14 @@ export function Testimonials({ bank = "a US-based Bank" }: { bank?: string }) {
 export function ClosingCta({ contactLabel = "Contact Us" }: { contactLabel?: string }) {
   return (
     <section data-reveal className="dark-surface relative isolate overflow-hidden bg-[#08172B] text-white">
-      <img
+      <LoopingVisual
         src={VISUALS.cta.src}
+        video={VISUALS.cta.video}
         alt=""
         width={VISUALS.cta.width}
         height={VISUALS.cta.height}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-right"
+        decorative
+        className="object-right"
       />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,#08172B_0%,rgba(8,23,43,0.96)_38%,rgba(8,23,43,0.72)_62%,rgba(8,23,43,0.4)_100%)]" />
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:py-16">

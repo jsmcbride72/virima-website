@@ -1456,6 +1456,30 @@ body {
   color: #d97706;
 }
 
+.vivid-badge-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vivid-badge-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes vivid-badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivid-badge-pulse {
+    animation: none;
+  }
+}
+
 @media (min-width: 1024px) {
   .runtime-wash {
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.92) 46%, rgba(255, 255, 255, 0.16) 100%);

@@ -1,7 +1,9 @@
 import { cx } from "../../lib/cx";
+import { LoopingVisual } from "./LoopingVisual";
 
 export function StudioFrame({
   src,
+  video,
   alt,
   width,
   height,
@@ -13,6 +15,7 @@ export function StudioFrame({
   className,
 }: {
   src: string;
+  video?: string;
   alt: string;
   width: number;
   height: number;
@@ -36,15 +39,14 @@ export function StudioFrame({
       )}
       style={fill ? undefined : { aspectRatio: ratio }}
     >
-      <img
+      <LoopingVisual
         src={src}
+        video={video}
         alt={alt}
         width={width}
         height={height}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        fetchPriority={priority ? "high" : "auto"}
-        className="absolute inset-0 h-full w-full object-cover"
+        priority={priority}
+        decorative={!alt}
       />
       {badge ? (
         <span
