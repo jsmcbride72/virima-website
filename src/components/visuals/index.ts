@@ -1,4 +1,4 @@
-export { VISUALS, MTTR_HERO } from "./assets";
+export { VISUALS, MTTR_HERO, HOME_LOOPS } from "./assets";
 export { StudioFrame } from "./StudioFrame";
 export { LoopingVisual } from "./LoopingVisual";
 export { MttrHeroVideo } from "./MttrHeroVideo";

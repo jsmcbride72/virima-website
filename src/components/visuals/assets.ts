@@ -43,6 +43,30 @@ export const VISUALS = {
   },
 } as const;
 
+export const HOME_LOOPS = {
+  stack: {
+    src: "/images/visuals/stack-datacenter-poster.jpg",
+    video: "/videos/visuals/stack-datacenter.mp4",
+    width: 1280,
+    height: 720,
+    alt: "A blue-lit data center aisle of server racks, showing the infrastructure Virima maps into trusted runtime truth.",
+  },
+  teams: {
+    src: "/images/visuals/teams-operators-poster.jpg",
+    video: "/videos/visuals/teams-operators.mp4",
+    width: 1280,
+    height: 720,
+    alt: "IT operators watching live infrastructure dashboards in a dim operations room.",
+  },
+  agentic: {
+    src: "/images/visuals/agentic-web-poster.jpg",
+    video: "/videos/visuals/agentic-web.mp4",
+    width: 1280,
+    height: 720,
+    alt: "A glowing cyan network forming a connected intelligence field for agentic IT.",
+  },
+} as const;
+
 export const MTTR_HERO = {
   src: "/images/visuals/virima-mttr-hero-poster.jpg",
   video: "/videos/visuals/virima-mttr-hero.mp4",

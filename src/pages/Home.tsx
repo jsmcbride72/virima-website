@@ -10,7 +10,7 @@ import { ClosingCta, RichFaq, StackStrip, Testimonials } from "../components/sit
 import { HeroCarousel } from "../components/HeroCarousel";
 import { LoopingVisual } from "../components/visuals/LoopingVisual";
 import { MttrHeroVideo } from "../components/visuals/MttrHeroVideo";
-import { VISUALS } from "../components/visuals";
+import { HOME_LOOPS, VISUALS } from "../components/visuals";
 import { cx } from "../lib/cx";
 
 export function Home() {
@@ -103,10 +103,13 @@ export function Home() {
       </section>
 
       <Section id="capabilities" reveal className="bg-white">
-        <SectionHeading
-          kicker="— Product capabilities"
-          title="Everything needed for trusted runtime truth — built to fit your stack"
-        />
+        <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
+          <SectionHeading
+            kicker="— Product capabilities"
+            title="Everything needed for trusted runtime truth — built to fit your stack"
+          />
+          <EditorialLoop visual={HOME_LOOPS.stack} />
+        </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map((item) => (
             <article
@@ -163,45 +166,50 @@ export function Home() {
           kicker="— Built for the modern IT organization"
           title="Runtime truth for every IT team, every platform, every decision."
         />
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="IT personas">
-          {PERSONAS.map((item) => {
-            const on = persona.id === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                aria-controls="persona-panel"
-                id={`persona-tab-${item.id}`}
-                onClick={() => setPersonaId(item.id)}
-                className={cx(
-                  "soft-pill inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold",
-                  on ? "border-pine bg-pine-soft text-ink-950" : "border-line bg-white text-ink-700",
-                )}
-              >
-                {item.title}
-                {item.badge ? (
-                  <span className="rounded-full bg-pine px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
-                    {item.badge}
-                  </span>
-                ) : null}
-              </button>
-            );
-          })}
-        </div>
-        <article
-          id="persona-panel"
-          role="tabpanel"
-          aria-labelledby={`persona-tab-${persona.id}`}
-          className="card rise-card mt-4 p-5 sm:p-6"
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-2xl font-semibold tracking-tight">{persona.title}</h3>
-            {persona.badge ? <SelectMark active className="static" /> : null}
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
+          <div className="order-2 min-w-0 lg:order-1">
+            <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible" role="tablist" aria-label="IT personas">
+              {PERSONAS.map((item) => {
+                const on = persona.id === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    aria-controls="persona-panel"
+                    id={`persona-tab-${item.id}`}
+                    onClick={() => setPersonaId(item.id)}
+                    className={cx(
+                      "soft-pill inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold",
+                      on ? "border-pine bg-pine-soft text-ink-950" : "border-line bg-white text-ink-700",
+                    )}
+                  >
+                    {item.title}
+                    {item.badge ? (
+                      <span className="rounded-full bg-pine px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white">
+                        {item.badge}
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+            <article
+              id="persona-panel"
+              role="tabpanel"
+              aria-labelledby={`persona-tab-${persona.id}`}
+              className="card rise-card mt-4 p-5 sm:p-6"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-2xl font-semibold tracking-tight">{persona.title}</h3>
+                {persona.badge ? <SelectMark active className="static" /> : null}
+              </div>
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-700">{persona.body}</p>
+            </article>
           </div>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-700">{persona.body}</p>
-        </article>
+          <EditorialLoop visual={HOME_LOOPS.teams} className="order-1 lg:sticky lg:top-28 lg:order-2" />
+        </div>
       </Section>
 
       <Section id="trust" reveal className="bg-white">
@@ -222,12 +230,42 @@ export function Home() {
 
       <Section id="faq" reveal className="bg-paper">
         <SectionHeading kicker="— Frequently asked questions" title="Trusted Runtime Truth for Agentic IT" />
-        <div className="mt-8">
-          <RichFaq items={HOME_FAQS} initialId="trt" />
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8">
+          <div className="order-2 min-w-0 lg:order-1">
+            <RichFaq items={HOME_FAQS} initialId="trt" />
+          </div>
+          <EditorialLoop visual={HOME_LOOPS.agentic} className="order-1 lg:sticky lg:top-28 lg:order-2" />
         </div>
       </Section>
 
       <ClosingCta />
     </>
+  );
+}
+
+function EditorialLoop({
+  visual,
+  className,
+}: {
+  visual: (typeof HOME_LOOPS)[keyof typeof HOME_LOOPS];
+  className?: string;
+}) {
+  return (
+    <figure
+      className={cx(
+        "relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#07111F] shadow-card",
+        className,
+      )}
+    >
+      <div className="relative aspect-video w-full">
+        <LoopingVisual
+          src={visual.src}
+          video={visual.video}
+          alt={visual.alt}
+          width={visual.width}
+          height={visual.height}
+        />
+      </div>
+    </figure>
   );
 }
