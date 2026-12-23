@@ -53,7 +53,7 @@ export function Integrations() {
         kicker="Feature Integrations"
         title="One Platform. Every IT Integration."
         lede="Connect all your IT tools into one unified platform. Virima integrations eliminate silos, automate data flow, and keep your CMDB accurate and reliable."
-        visual={<StudioFrame {...VISUALS.integrations} priority badge="40 connectors" />}
+        visual={<StudioFrame {...VISUALS.integrations} priority badge="Your stack" />}
       >
         <div className="flex flex-col gap-2 sm:flex-row">
           <SiteLink href={DEMO_URL} className="btn-primary">
@@ -67,7 +67,7 @@ export function Integrations() {
 
       <Section id="directory" reveal className="bg-white">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <SectionHeading kicker="Directory" title={`${visible.length} of 40 connectors`} />
+          <SectionHeading kicker="Directory" title="Built to connect across your stack" />
           <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <div className="relative min-w-0 flex-1 sm:w-72 sm:flex-none">
               <label htmlFor="integration-search" className="sr-only">
@@ -139,7 +139,7 @@ export function Integrations() {
         </ul>
         {visible.length === 0 ? (
           <p className="mt-4 text-base leading-relaxed text-ink-700">
-            No connectors match that filter. Reset the filter to see all 40.
+            No connectors match that filter. Reset the filter to see the full directory.
           </p>
         ) : null}
       </Section>
