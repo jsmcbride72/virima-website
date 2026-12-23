@@ -21,7 +21,7 @@ export function LoopingVisual({
   className?: string;
 }) {
   const reduceMotion = useMedia("(prefers-reduced-motion: reduce)");
-  const mediaClass = cx("absolute inset-0 h-full w-full object-cover", className);
+  const mediaClass = cx("absolute inset-0 h-full w-full object-cover object-center", className);
 
   if (reduceMotion || !video) {
     return (

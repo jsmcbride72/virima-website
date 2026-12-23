@@ -50,7 +50,7 @@ export function MttrHeroVideo() {
   }
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#07111F] shadow-card">
+    <figure className="overflow-hidden rounded-2xl bg-[#07111F] shadow-[0_12px_32px_rgba(7,17,31,0.08)] ring-1 ring-slate-900/10">
       <div className="relative aspect-video w-full">
         {allowVideo ? (
           <video
@@ -64,7 +64,7 @@ export function MttrHeroVideo() {
             width={MTTR_HERO.width}
             height={MTTR_HERO.height}
             aria-label={MTTR_HERO.alt}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-center"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
           >
@@ -76,7 +76,7 @@ export function MttrHeroVideo() {
             alt={MTTR_HERO.alt}
             width={MTTR_HERO.width}
             height={MTTR_HERO.height}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
         )}
         <button

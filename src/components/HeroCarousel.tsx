@@ -78,7 +78,7 @@ export function HeroCarousel() {
   return (
     <div
       ref={regionRef}
-      className="min-w-0"
+      className="flex h-full min-w-0 flex-col"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => {
         if (!mapExpanded) setPaused(false);
@@ -89,7 +89,7 @@ export function HeroCarousel() {
       }}
     >
       <div
-        className="overflow-hidden rounded-2xl shadow-[0_18px_44px_rgba(7,17,31,0.1)]"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl shadow-[0_18px_44px_rgba(7,17,31,0.1)]"
         role="region"
         aria-roledescription="carousel"
         aria-label="Virima highlights"
@@ -102,7 +102,7 @@ export function HeroCarousel() {
           if (!root || !active || !root.contains(active)) setPaused(false);
         }}
       >
-        <div className="hero-track" style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}>
+        <div className="hero-track h-full" style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}>
           <div
             id={SLIDES[0].id}
             className="flex min-w-0 flex-[0_0_100%] flex-col"
