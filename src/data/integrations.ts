@@ -1,3 +1,5 @@
+import type { IconName } from "../components/icons";
+
 export type IntegrationItem = {
   name: string;
   category: string;
@@ -76,6 +78,25 @@ export const INTEGRATION_CATEGORIES = [
   "Vulnerabilities",
   "Warranty",
 ] as const;
+
+export const INTEGRATION_CATEGORY_ICONS: Record<(typeof INTEGRATION_CATEGORIES)[number] | "All", IconName> = {
+  All: "layout",
+  Cloud: "cloud",
+  "Cloud Storage": "hard-drive",
+  Containers: "package",
+  Endpoint: "laptop",
+  "Event Management": "bell",
+  Hypervisors: "layers",
+  IAM: "users",
+  IPAM: "network",
+  ITSM: "ticket",
+  "Network Infrastructure": "router",
+  Orchestration: "workflow",
+  PAM: "key",
+  "SSO/SAML": "fingerprint",
+  Vulnerabilities: "shield-alert",
+  Warranty: "badge-check",
+};
 
 export const INTEGRATIONS: IntegrationItem[] = [
   { name: "Aruba", category: "Network Infrastructure", summary: "Connect Aruba network infrastructure to gain visibility into devices, configurations, and network relationships." },

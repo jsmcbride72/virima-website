@@ -1,3 +1,4 @@
+import type { IconName } from "../components/icons";
 import { DEMO_URL, DISCOVER_AUTHORITY_URL, DISCOVERY_URL, CMDB_URL, EMA_REPORT_URL, GOVERN_ACTION_URL, ITAM_URL, ITOM_URL, MATURITY_URL, TRIAL_URL, UNDERSTAND_CONTEXT_URL, VIVID_URL } from "./live";
 
 export const ANNOUNCEMENTS = [
@@ -39,31 +40,49 @@ export const STACK_LOGOS = [
   { name: "Xurrent", src: "/assets/logos/stack/xurrent.svg", height: 32 },
 ] as const;
 
-export const PILLARS = [
+export const PILLARS: {
+  number: string;
+  title: string;
+  body: string;
+  href: string;
+  icon: IconName;
+}[] = [
   {
     number: "01",
     title: "Discover with Authority",
+    icon: "discovery",
     body: "Track where every attribute originated, catch stale records before they compound, and let Virima resolve source conflicts automatically — so the data your AI agents rely on is trustworthy, not just available.",
     href: DISCOVER_AUTHORITY_URL,
   },
   {
     number: "02",
     title: "Understand in Context",
+    icon: "vivid",
     body: "Virima connects assets to services, dependencies, ownership, change history, vulnerabilities, and blast radius. This moves the conversation from visibility to live, discovery-sourced intelligence — the kind that drives real decisions.",
     href: UNDERSTAND_CONTEXT_URL,
   },
   {
     number: "03",
     title: "Govern Every Action",
+    icon: "shield-check",
     body: "Virima makes trust visible. Explainability, change approval workflows, role-based access controls, secure discovery, and auditability — so every human and AI action is backed by verifiable, explainable discovery data.",
     href: GOVERN_ACTION_URL,
   },
 ] as const;
 
-export const CAPABILITIES = [
+export const CAPABILITIES: {
+  title: string;
+  flagship: boolean;
+  body: string;
+  cta: string;
+  href?: string;
+  to?: string;
+  icon: IconName;
+}[] = [
   {
     title: "Dynamic service mapping",
     flagship: true,
+    icon: "vivid",
     body: "Dependency maps that stay current as infrastructure changes. Impact path tracing, blast-radius visibility, and change risk context — so you know what could break before it does.",
     cta: "Explore ViVID™",
     href: VIVID_URL,
@@ -71,6 +90,7 @@ export const CAPABILITIES = [
   {
     title: "IT Discovery",
     flagship: false,
+    icon: "radar",
     body: "Agent and agentless multi-protocol discovery across on-prem, cloud, and hybrid estates. Attribute-level authority with full source traceability and conflict resolution.",
     cta: "Explore IT Discovery",
     href: DISCOVERY_URL,
@@ -78,6 +98,7 @@ export const CAPABILITIES = [
   {
     title: "Automated CMDB",
     flagship: false,
+    icon: "database",
     body: "Live, reconciled configuration records populated from authoritative multi-source discovery. CMDB health scoring and CI lifecycle tracking from deploy through decommission.",
     cta: "Explore CMDB",
     href: CMDB_URL,
@@ -85,6 +106,7 @@ export const CAPABILITIES = [
   {
     title: "ITAM",
     flagship: false,
+    icon: "boxes",
     body: "Hardware and software lifecycle tracking with license compliance, end-of-service alerts, and asset financial visibility. The authoritative asset record AI agents need to govern licenses safely.",
     cta: "Explore ITAM",
     href: ITAM_URL,
@@ -92,6 +114,7 @@ export const CAPABILITIES = [
   {
     title: "ITOM",
     flagship: false,
+    icon: "activity",
     body: "Streamline service delivery, change management, and problem management with contextualized visibility across your IT environment.",
     cta: "Explore ITOM",
     href: ITOM_URL,
@@ -99,16 +122,27 @@ export const CAPABILITIES = [
   {
     title: "Integrations & Connectors",
     flagship: false,
+    icon: "cable",
     body: "Works with ServiceNow, Jira, Ivanti, Halo, Hornbill, Okta, LogicMonitor, SolarWinds, and more — feeding your full stack with live, governed operational context without locking you in.",
     cta: "Explore Integrations",
     to: "/integrations/all-integrations",
   },
 ] as const;
 
-export const PERSONAS = [
+export const PERSONAS: {
+  id: string;
+  title: string;
+  badge: string;
+  body: string;
+  focus: string;
+  lens: string;
+  highlights: readonly string[];
+  icon: IconName;
+}[] = [
   {
     id: "cio",
     title: "CIO / CTO",
+    icon: "landmark",
     badge: "Start here",
     body: "Give AI agents and every IT platform the live, governed runtime truth they need to act safely without being tied to one platform or creating another data silo. High-frequency discovery cycles keep your CMDB up-to-date. ViVID™ service maps show blast radius before changes go live. And every CI traces back to its discovery source, so when your teams act, they act on evidence, not assumptions.",
     focus: "Discovery provenance",
@@ -122,6 +156,7 @@ export const PERSONAS = [
   {
     id: "ciso",
     title: "CISO",
+    icon: "shield",
     badge: "",
     body: "Secure every action with trusted runtime truth. Virima provides discovery, vulnerability, surface area, and policy monitoring — with SOC 2 Type 2 and ISO/IEC 27001:2022 certifications.",
     focus: "Vulnerability and policy view",
@@ -135,6 +170,7 @@ export const PERSONAS = [
   {
     id: "ops",
     title: "IT Operations",
+    icon: "activity",
     badge: "",
     body: "Recover faster with context, not guesswork. Virima connects service impact, blast radius, and ownership so triage is based on live, authoritative data — not stale records.",
     focus: "Blast-radius view",
@@ -148,6 +184,7 @@ export const PERSONAS = [
   {
     id: "itam",
     title: "IT Asset Manager",
+    icon: "package",
     badge: "",
     body: "AI-native ITAM starts with authoritative assets. Virima reconciles every source into the trusted record AI agents need — accurate inventory, financial visibility, license compliance, and end-of-life tracking across every asset class.",
     focus: "Asset lifecycle",
@@ -161,6 +198,7 @@ export const PERSONAS = [
   {
     id: "sre",
     title: "Infrastructure / SRE",
+    icon: "server",
     badge: "",
     body: "Discover with authority across every protocol. Reduce toil with live dependency and blast-radius context. Know what could break before automation acts.",
     focus: "Live dependency context",

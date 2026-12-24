@@ -1,26 +1,16 @@
 import type { ReactNode } from "react";
 import { cx } from "../lib/cx";
 import { CheckIcon } from "./Icons";
+import { VirimaIcon, type IconName } from "./icons";
 
 type IconProps = { className?: string };
 
-/** Lucide ChevronRight. In-place selectors use this; navigation uses ArrowUpRight. */
 export function ChevronRight({ className = "h-3.5 w-3.5" }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-      <path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <VirimaIcon name="chevron-right" size="sm" className={className} />;
 }
 
-/** Lucide ArrowUpRight. Use when the control navigates away. */
 export function ArrowUpRight({ className = "h-3.5 w-3.5" }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-      <path d="M7 17 17 7" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M7 7h10v10" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <VirimaIcon name="arrow-up-right" size="sm" className={className} />;
 }
 
 export function SelectMark({ active, className }: { active: boolean; className?: string }) {
@@ -98,6 +88,7 @@ export function ChoiceChip({
   id,
   ariaControls,
   className,
+  icon,
 }: {
   active: boolean;
   onClick: () => void;
@@ -107,6 +98,7 @@ export function ChoiceChip({
   id?: string;
   ariaControls?: string;
   className?: string;
+  icon?: IconName;
 }) {
   return (
     <button
@@ -119,6 +111,7 @@ export function ChoiceChip({
       onClick={onClick}
       className={cx(choiceChipClass(active, tone), className)}
     >
+      {icon ? <VirimaIcon name={icon} size="sm" className="shrink-0" /> : null}
       {active ? <CheckIcon className={cx("h-3.5 w-3.5 shrink-0", chipCheckClass(tone))} /> : null}
       {children}
     </button>
