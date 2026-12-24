@@ -44,6 +44,8 @@ body {
 
   .icon-badge {
     display: grid;
+    flex: 0 0 auto;
+    align-self: flex-start;
     flex-shrink: 0;
     place-items: center;
     border-radius: 0.75rem;

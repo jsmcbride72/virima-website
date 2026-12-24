@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  safelist: ["icon-badge-sm", "icon-badge-md", "icon-badge-lg", "icon-badge-subtle", "icon-badge-emerald", "icon-badge-mono"],
   darkMode: "class",
   theme: {
     extend: {

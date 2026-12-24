@@ -21,7 +21,7 @@ const FINDS: { title: string; icon: GlyphName }[] = [
   { title: "Cloud resources", icon: "cloud" },
   { title: "Network & storage", icon: "network" },
   { title: "Databases & apps", icon: "database" },
-  { title: "OT/IoT & medical", icon: "cpu" },
+  { title: "OT and IoT", icon: "cpu" },
   { title: "Hardware & software attributes", icon: "layers" },
 ];
 
