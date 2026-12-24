@@ -6,17 +6,14 @@ import { LOGIN_URL, NAV, PARTNER_PORTAL_URL, SUPPORT_URL, type NavItem, type Nav
 import { cx } from "../lib/cx";
 import { ChevronRight } from "./affordance";
 import { ArrowIcon, CloseIcon, MenuIcon } from "./Icons";
+import { VirimaIcon } from "./icons";
 import { BusinessProBanner } from "./BusinessProBanner";
 import { Logo } from "./Logo";
 import { SiteLink } from "./SiteLink";
 import { ThemeToggle } from "./theme";
 
 function Chevron({ className = "h-3 w-3" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 12 12" className={className} aria-hidden="true">
-      <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
+  return <VirimaIcon name="chevron-down" size="sm" className={className} />;
 }
 
 function pathActive(to: string | undefined, pathname: string) {
@@ -298,7 +295,10 @@ function MobileGroup({
                 onClick={onNavigate}
                 className="nav-drop flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-base font-medium text-ink-700 hover:bg-paper"
               >
-                {child.label}
+                <span className="inline-flex min-w-0 items-center gap-2.5">
+                  {child.icon ? <VirimaIcon name={child.icon} size="sm" className="text-ink-500" /> : null}
+                  {child.label}
+                </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
               </SiteLink>
             </li>
@@ -369,9 +369,12 @@ function DesktopItem({
                 className="nav-drop flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-paper"
                 onClick={onClose}
               >
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-ink-950">{child.label}</span>
-                  {child.note ? <span className="block text-xs leading-snug text-ink-500">{child.note}</span> : null}
+                <span className="flex min-w-0 items-start gap-2.5">
+                  {child.icon ? <VirimaIcon name={child.icon} size="sm" className="mt-0.5 text-ink-500" /> : null}
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-ink-950">{child.label}</span>
+                    {child.note ? <span className="block text-xs leading-snug text-ink-500">{child.note}</span> : null}
+                  </span>
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
               </SiteLink>

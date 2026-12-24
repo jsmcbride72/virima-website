@@ -3,6 +3,7 @@ import { BUSINESS_PRO_URL } from "../data/live";
 import { cx } from "../lib/cx";
 import { SiteLink } from "./SiteLink";
 import { ConsumerLendingMap } from "./ConsumerLendingMap";
+import { VirimaIcon } from "./icons";
 
 const SLIDES = [
   { id: "hero-slide-map", label: "Show the ViVID service map" },
@@ -272,12 +273,7 @@ function WrapRibbons() {
 }
 
 function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-[#15803D]" aria-hidden="true">
-      <rect x="3" y="4.5" width="14" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M3 8.5h14M7 3.2v2.6M13 3.2v2.6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
-  );
+  return <VirimaIcon name="calendar" size="sm" className="text-[#15803D]" />;
 }
 
 const BOW_SPARKLES = [
