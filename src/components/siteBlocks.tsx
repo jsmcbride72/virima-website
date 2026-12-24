@@ -3,6 +3,7 @@ import { CONTACT_URL, DEMO_URL } from "../data/live";
 import { LOGO_WALL } from "../data/company";
 import { STACK_LOGOS, TESTIMONIALS } from "../data/wave1";
 import { ArrowIcon } from "./Icons";
+import { VirimaIcon } from "./icons";
 import { DisclosureMark } from "./affordance";
 import { Section, SectionHeading } from "./Section";
 import { SiteLink } from "./SiteLink";
@@ -76,7 +77,8 @@ export function Testimonials({ bank = "a US-based Bank", compact = false }: { ba
       <div className={cx("grid gap-4 lg:grid-cols-3", compact ? "mt-5" : "mt-8")}>
         {quotes.map((item) => (
           <figure key={item.title} className={cx("card rise-card flex h-full flex-col", compact ? "p-4" : "p-5")}>
-            <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
+            <VirimaIcon name="quote" size="sm" className="text-pine" />
+            <h3 className="mt-2 text-lg font-semibold tracking-tight">{item.title}</h3>
             <blockquote className="mt-3 flex-1 text-base leading-relaxed text-ink-700">“{item.quote}”</blockquote>
             <figcaption className={cx("text-base", compact ? "mt-3" : "mt-4")}>
               <span className="font-semibold text-ink-950">{item.name}</span>
@@ -206,11 +208,7 @@ export function InfoTip({ label, text, align = "start" }: { label: string; text:
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
       >
-        <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
-          <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M10 9.1v4.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          <circle cx="10" cy="6.4" r="0.85" fill="currentColor" />
-        </svg>
+        <VirimaIcon name="info" size="sm" />
       </button>
       {open ? (
         <span

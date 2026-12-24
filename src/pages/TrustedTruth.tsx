@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { NavMark } from "../components/affordance";
-import { Glyph, type GlyphName } from "../components/Glyph";
+import { IconBadge, type IconName } from "../components/icons";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { StudioFrame, VISUALS } from "../components/visuals";
@@ -31,10 +31,10 @@ const PILLARS = [
   },
 ];
 
-const CONDITIONS: { icon: GlyphName; text: string }[] = [
+const CONDITIONS: { icon: IconName; text: string }[] = [
   { icon: "refresh", text: "Fresh at the moment of the decision." },
-  { icon: "git", text: "Relationships present, not implied." },
-  { icon: "link", text: "Every action traces back to the data it used." },
+  { icon: "git-branch", text: "Relationships present, not implied." },
+  { icon: "cable", text: "Every action traces back to the data it used." },
   { icon: "shield", text: "Rules travel with the data. Treat an override as diagnostic information, not as noise." },
 ];
 
@@ -99,9 +99,7 @@ export function TrustedTruth() {
           {CONDITIONS.map((item, index) => (
             <li key={item.text} className="card flex h-full flex-col p-5">
               <div className="flex items-center justify-between gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#E8F8EE] text-[#116B34]">
-                  <Glyph name={item.icon} />
-                </span>
+                <IconBadge name={item.icon} variant="emerald" size="md" />
                 <span className="font-mono text-sm font-semibold text-[#116B34]">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <p className="mt-4 text-base font-semibold leading-relaxed text-pretty text-ink-950">{item.text}</p>

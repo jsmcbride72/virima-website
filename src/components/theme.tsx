@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { cx } from "../lib/cx";
+import { VirimaIcon } from "./icons";
 
 export const THEME_KEY = "virima-theme";
 
@@ -51,35 +52,6 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
-function SunIcon() {
-  return (
-    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
-      <circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M10 2.4v1.8M10 15.8v1.8M2.4 10h1.8M15.8 10h1.8M4.4 4.4l1.3 1.3M14.3 14.3l1.3 1.3M15.6 4.4l-1.3 1.3M5.7 14.3l-1.3 1.3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
-      <path
-        d="M14.6 12.8A5.6 5.6 0 0 1 8 4.2 5.8 5.8 0 1 0 14.6 12.8Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function ThemeToggle({ className, full = false }: { className?: string; full?: boolean }) {
   const { theme, toggleTheme } = useTheme();
   const dark = theme === "dark";
@@ -95,7 +67,7 @@ export function ThemeToggle({ className, full = false }: { className?: string; f
         className,
       )}
     >
-      {dark ? <SunIcon /> : <MoonIcon />}
+      <VirimaIcon name={dark ? "sun" : "moon"} size="sm" />
       <span>{dark ? "Light" : "Dark"}</span>
     </button>
   );

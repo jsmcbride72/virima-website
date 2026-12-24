@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { PERSONAS } from "../data/wave1";
 import { cx } from "../lib/cx";
+import { VirimaIcon } from "./icons";
 import { LoopingVisual } from "./visuals/LoopingVisual";
 import { HOME_LOOPS } from "./visuals";
 
@@ -70,10 +71,11 @@ export function PersonaShowcase() {
               tabIndex={on ? 0 : -1}
               onClick={() => select(item.id)}
               className={cx(
-                "inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors lg:w-full lg:px-2",
+                "inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors lg:w-full lg:px-2",
                 on ? "bg-white text-ink-950 shadow-sm ring-1 ring-slate-900/10" : "text-ink-700 hover:bg-white/70 hover:text-ink-950",
               )}
             >
+              <VirimaIcon name={item.icon} size="sm" className={on ? "text-pine" : "text-ink-500"} />
               {item.title}
             </button>
           );
@@ -99,7 +101,10 @@ export function PersonaShowcase() {
                   )}
                   aria-hidden={active ? undefined : true}
                 >
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-pine">{item.focus}</p>
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-pine">
+                    <VirimaIcon name={item.icon} size="sm" />
+                    {item.focus}
+                  </p>
                   <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink-950">{item.title}</h3>
                   <p className="mt-3 text-base leading-relaxed text-ink-700">{item.body}</p>
                   <ul className="mt-4 space-y-2">
@@ -154,7 +159,10 @@ export function PersonaShowcase() {
               className="persona-swap absolute inset-x-3 bottom-3 max-w-[18rem] rounded-xl border border-white/20 bg-[#07111F]/55 p-2.5 text-white shadow-[0_10px_24px_rgba(0,0,0,0.22)] backdrop-blur-md sm:inset-x-auto sm:right-3 sm:p-3"
               aria-live="polite"
             >
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white/70">Live role lens</p>
+              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white/70">
+                <VirimaIcon name={persona.icon} size="sm" />
+                Live role lens
+              </p>
               <p className="mt-1 text-sm font-semibold leading-snug">{persona.focus}</p>
               <p className="mt-1 hidden text-xs leading-relaxed text-white/80 sm:block">{persona.lens}</p>
             </div>

@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { CONTACT_URL, DEMO_URL } from "../data/live";
-import { INTEGRATION_CATEGORIES, INTEGRATION_CUSTOMERS, INTEGRATION_LOGOS, INTEGRATIONS } from "../data/integrations";
+import {
+  INTEGRATION_CATEGORIES,
+  INTEGRATION_CATEGORY_ICONS,
+  INTEGRATION_CUSTOMERS,
+  INTEGRATION_LOGOS,
+  INTEGRATIONS,
+} from "../data/integrations";
 import { ChoiceChip } from "../components/affordance";
+import { VirimaIcon } from "../components/icons";
 import { SiteLink } from "../components/SiteLink";
 import { PageHero, Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
@@ -78,7 +85,11 @@ export function Integrations() {
               <label htmlFor="integration-search" className="sr-only">
                 Search connectors
               </label>
-              <SearchIcon />
+              <VirimaIcon
+                name="search"
+                size="sm"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-500"
+              />
               <input
                 id="integration-search"
                 value={query}
@@ -104,7 +115,11 @@ export function Integrations() {
                   </option>
                 ))}
               </select>
-              <ChevronIcon />
+              <VirimaIcon
+                name="chevron-down"
+                size="sm"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-500"
+              />
             </div>
           </div>
         </div>
@@ -116,11 +131,22 @@ export function Integrations() {
           </button>
         </div>
         <div className="mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1 max-lg:flex-wrap max-lg:overflow-x-visible" role="group" aria-label="Integration categories">
-          <ChoiceChip active={category === "All"} onClick={() => setCategory("All")} className="px-4">
+          <ChoiceChip
+            active={category === "All"}
+            onClick={() => setCategory("All")}
+            className="px-4"
+            icon={INTEGRATION_CATEGORY_ICONS.All}
+          >
             All
           </ChoiceChip>
           {INTEGRATION_CATEGORIES.map((item) => (
-            <ChoiceChip key={item} active={category === item} onClick={() => setCategory(item)} className="px-4">
+            <ChoiceChip
+              key={item}
+              active={category === item}
+              onClick={() => setCategory(item)}
+              className="px-4"
+              icon={INTEGRATION_CATEGORY_ICONS[item]}
+            >
               {item}
             </ChoiceChip>
           ))}
@@ -136,7 +162,13 @@ export function Integrations() {
                   className="rise-mark max-h-10 w-auto max-w-[11rem] object-contain object-left"
                 />
               </div>
-              <p className="integration-kicker mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">{item.category}</p>
+              <p className="integration-kicker mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">
+                <VirimaIcon
+                  name={INTEGRATION_CATEGORY_ICONS[item.category as keyof typeof INTEGRATION_CATEGORY_ICONS] ?? "cable"}
+                  size="sm"
+                />
+                {item.category}
+              </p>
               <h3 className="integration-name mt-1 text-lg font-semibold">{item.name}</h3>
               <p className="integration-summary mt-2 text-base leading-relaxed text-ink-700">{item.summary}</p>
             </li>
@@ -155,22 +187,5 @@ export function Integrations() {
       <Testimonials />
       <ClosingCta contactLabel="Contact us" />
     </>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" aria-hidden="true">
-      <circle cx="8.5" cy="8.5" r="5.25" fill="none" stroke="currentColor" strokeWidth="1.7" />
-      <path d="M12.5 12.5 16.5 16.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg viewBox="0 0 20 20" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" aria-hidden="true">
-      <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }

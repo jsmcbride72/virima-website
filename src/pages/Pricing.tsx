@@ -23,7 +23,7 @@ function PlanMark({ value }: { value: string }) {
   if (value === "no") {
     return (
       <span className="inline-flex items-center font-medium text-ink-500">
-        <span aria-hidden="true">✕</span>
+        <CloseIcon className="h-4 w-4" />
         <span className="sr-only">Not included</span>
       </span>
     );

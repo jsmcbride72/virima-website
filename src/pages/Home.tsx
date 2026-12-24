@@ -1,6 +1,7 @@
 import { CONTACT_URL, DEMO_URL } from "../data/live";
 import { CAPABILITIES, CERTIFICATIONS, HOME_FAQS, PILLARS } from "../data/wave1";
 import { ArrowIcon } from "../components/Icons";
+import { IconBadge } from "../components/icons";
 import { PersonaShowcase } from "../components/PersonaShowcase";
 import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
@@ -64,9 +65,12 @@ export function Home() {
         <SectionHeading kicker="— The trusted runtime truth layer" title="Three pillars for every IT action" />
         <div className="mt-5 grid gap-3 lg:grid-cols-3">
           {PILLARS.map((pillar) => (
-            <article key={pillar.number} className="card rise-card flex h-full flex-col p-4">
-              <p className="rise-mark font-mono text-sm text-pine">{pillar.number}</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">{pillar.title}</h3>
+            <article key={pillar.number} className="card rise-card group flex h-full flex-col p-4">
+              <div className="flex items-center justify-between gap-3">
+                <IconBadge name={pillar.icon} variant="emerald" size="sm" />
+                <p className="rise-mark font-mono text-sm text-pine">{pillar.number}</p>
+              </div>
+              <h3 className="mt-3 text-xl font-semibold tracking-tight">{pillar.title}</h3>
               <p className="mt-2 flex-1 text-base leading-relaxed text-ink-700">{pillar.body}</p>
               <SiteLink href={pillar.href} className="mt-4 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pine">
                 Learn More
@@ -112,10 +116,13 @@ export function Home() {
           {CAPABILITIES.map((item) => (
             <article
               key={item.title}
-              className={cx("card rise-card flex h-full flex-col p-4", item.flagship && "border-pine ring-1 ring-pine/30")}
+              className={cx("card rise-card group flex h-full flex-col p-4", item.flagship && "border-pine ring-1 ring-pine/30")}
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
+                <div className="flex min-w-0 items-start gap-3">
+                  <IconBadge name={item.icon} variant={item.flagship ? "emerald" : "subtle"} size="sm" />
+                  <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
+                </div>
                 {item.flagship ? (
                   <span className="shrink-0 rounded-full bg-pine-soft px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-pine">
                     Flagship

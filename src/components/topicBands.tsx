@@ -3,6 +3,7 @@ import type { PlatformTopic } from "../data/platform";
 import { cx } from "../lib/cx";
 import { VividMap } from "./VividMap";
 import { Glyph, type GlyphName } from "./Glyph";
+import { IconBadge } from "./icons";
 import { StudioFrame, VISUALS } from "./visuals";
 
 type TopicSection = PlatformTopic["sections"][number];
@@ -108,17 +109,33 @@ function BandHeading({ title, body }: { title: string; body?: string }) {
   );
 }
 
+const GLYPH_ICON = {
+  radar: "radar",
+  cloud: "cloud",
+  laptop: "laptop",
+  server: "server",
+  network: "network",
+  database: "database",
+  cpu: "cpu",
+  layers: "layers",
+  activity: "activity",
+  shield: "shield",
+  users: "users",
+  git: "git-branch",
+  clipboard: "audit",
+  key: "key",
+  refresh: "refresh",
+  boxes: "boxes",
+  workflow: "workflow",
+  map: "map",
+  archive: "archive",
+  building: "building",
+  link: "cable",
+  badge: "badge-check",
+} as const;
+
 function IconWell({ name, tone = "pine" }: { name: GlyphName; tone?: "pine" | "ink" }) {
-  return (
-    <span
-      className={cx(
-        "grid h-11 w-11 shrink-0 place-items-center rounded-xl",
-        tone === "pine" ? "bg-[#E8F8EE] text-[#116B34]" : "border border-line bg-[#F6F8FB] text-ink-950",
-      )}
-    >
-      <Glyph name={name} />
-    </span>
-  );
+  return <IconBadge name={GLYPH_ICON[name]} variant={tone === "pine" ? "emerald" : "subtle"} size="md" />;
 }
 
 export function PointCards({ points, className }: { points: readonly string[]; className?: string }) {
