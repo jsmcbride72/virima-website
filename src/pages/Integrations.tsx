@@ -74,11 +74,16 @@ export function Integrations() {
 
       <Section id="directory" reveal className="bg-white">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <SectionHeading kicker="Directory" title="Built to connect across your stack" />
+          <div>
+            <SectionHeading kicker="Directory" title="Built to connect across your stack" />
+            <p className="sr-only" aria-live="polite">
+              {visible.length} of 40 connectors
+            </p>
+          </div>
           <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <div className="relative min-w-0 flex-1 sm:w-72 sm:flex-none">
               <label htmlFor="integration-search" className="sr-only">
-                Search
+                Search connectors
               </label>
               <VirimaIcon
                 name="search"
@@ -125,7 +130,7 @@ export function Integrations() {
             Reset Filter
           </button>
         </div>
-        <div className="mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Integration categories">
+        <div className="mt-3 flex w-full max-w-full gap-2 overflow-x-auto pb-1 max-lg:flex-wrap max-lg:overflow-x-visible" role="group" aria-label="Integration categories">
           <ChoiceChip
             active={category === "All"}
             onClick={() => setCategory("All")}
@@ -147,25 +152,25 @@ export function Integrations() {
           ))}
         </div>
 
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
-            <li key={item.name} className="card rise-card flex h-full flex-col p-4">
-              <div className="logo-plate flex h-14 w-fit max-w-full items-center">
+            <li key={item.name} className="integration-card card rise-card flex h-full flex-col p-4">
+              <div className="integration-logo logo-plate flex h-14 w-fit max-w-full items-center">
                 <img
                   src={INTEGRATION_LOGOS[item.name]}
                   alt=""
                   className="rise-mark max-h-10 w-auto max-w-[11rem] object-contain object-left"
                 />
               </div>
-              <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">
+              <p className="integration-kicker mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-pine">
                 <VirimaIcon
                   name={INTEGRATION_CATEGORY_ICONS[item.category as keyof typeof INTEGRATION_CATEGORY_ICONS] ?? "cable"}
                   size="sm"
                 />
                 {item.category}
               </p>
-              <h3 className="mt-1 text-lg font-semibold">{item.name}</h3>
-              <p className="mt-2 text-base leading-relaxed text-ink-700">{item.summary}</p>
+              <h3 className="integration-name mt-1 text-lg font-semibold">{item.name}</h3>
+              <p className="integration-summary mt-2 text-base leading-relaxed text-ink-700">{item.summary}</p>
             </li>
           ))}
         </ul>

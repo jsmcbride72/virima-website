@@ -47,7 +47,10 @@ export function CustomerLogos({
   return (
     <div>
       <h2 className="text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">{heading}</h2>
-      <ul className={plain ? "mt-6 grid grid-cols-3 items-center gap-x-4 gap-y-8 sm:gap-x-8" : "logo-wall"} aria-label="Customer logos">
+      <ul
+        className={plain ? "mt-6 grid grid-cols-2 items-center gap-x-3 gap-y-6 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-8" : "logo-wall"}
+        aria-label="Customer logos"
+      >
         {logos.map((logo) => (
           <li key={logo.name} className={plain ? "logo-tile flex h-16 items-center justify-center" : "logo-tile"}>
             <img

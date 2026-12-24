@@ -128,7 +128,7 @@ export function PersonaShowcase() {
               <button
                 type="button"
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-white text-sm font-semibold text-ink-950 hover:border-ink-900/30"
-                aria-label="Previous role"
+                aria-label="Prev, previous role"
                 onClick={() => step(-1)}
               >
                 Prev
@@ -136,7 +136,7 @@ export function PersonaShowcase() {
               <button
                 type="button"
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink-950 hover:border-ink-900/30"
-                aria-label="Next role"
+                aria-label="Next, next role"
                 onClick={() => step(1)}
               >
                 Next

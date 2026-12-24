@@ -42,26 +42,28 @@ export function BusinessProBanner() {
 
 function ExpandedOffer({ onHide }: { onHide: () => void }) {
   return (
-    <div className="pro-expanded relative">
+    <div id="business-pro-offer" className="pro-expanded relative">
       <BannerRibbons />
-      <div className="pro-bow" aria-hidden="true">
+      <div className="pro-bow">
         <div className="bow-frame relative origin-[62%_28%] rotate-[8deg]">
           <img
             src="/assets/virima-holiday-bow.png"
-            alt=""
+            alt="Emerald satin holiday bow"
             width={720}
             height={657}
             draggable={false}
             className="block h-auto w-full select-none"
           />
-          <BannerSparkles />
+          <div aria-hidden="true">
+            <BannerSparkles />
+          </div>
         </div>
       </div>
       <div className="pro-sheen" aria-hidden="true" />
       <div className="pro-expanded-inner relative z-10">
         <div className="pro-bow-spacer" aria-hidden="true" />
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="pro-toggle" onClick={onHide} aria-expanded={true}>
+          <button type="button" className="pro-toggle" onClick={onHide} aria-expanded={true} aria-controls="business-pro-offer">
             Hide offer
             <span aria-hidden="true">▴</span>
           </button>
@@ -73,9 +75,9 @@ function ExpandedOffer({ onHide }: { onHide: () => void }) {
         </div>
         <div className="pro-main">
           <div className="min-w-0">
-            <h2 className="pro-headline">
+            <p className="pro-headline">
               Enterprise-level IT visibility, <span className="pro-accent">scaled for your business</span>
-            </h2>
+            </p>
             <p className="pro-sub">
               See your assets and how they connect: Discovery, CMDB, ViVID™ Service Mapping and ITAM in one plan.
             </p>
@@ -112,7 +114,7 @@ function CollapsedOffer({ onShow }: { onShow: () => void }) {
         <span className="live-dot" aria-hidden="true" />
         <span>Business Pro Edition · $395/mo intro pricing ends Dec 31</span>
       </p>
-      <button type="button" className="pro-toggle" onClick={onShow} aria-expanded={false}>
+      <button type="button" className="pro-toggle" onClick={onShow} aria-expanded={false} aria-controls="business-pro-offer">
         Show offer
         <span aria-hidden="true">▾</span>
       </button>

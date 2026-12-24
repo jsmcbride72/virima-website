@@ -82,15 +82,6 @@ export function ConsumerLendingMap({
         <div
           className="relative min-h-[22rem] flex-1 cursor-zoom-in overflow-hidden sm:min-h-[26rem]"
           onClick={open}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              open();
-            }
-          }}
-          role="button"
-          tabIndex={0}
-          aria-label="Expand Consumer Lending service map"
         >
           <div className="absolute inset-0">
             <MapCanvas
@@ -139,7 +130,7 @@ function MapChrome({
         <span className="hidden truncate font-medium text-ink-500 sm:inline">Consumer Lending</span>
       </p>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="hidden font-mono text-xs font-semibold text-[#2563EB] sm:inline sm:text-sm">74 CIs mapped</span>
+        <span className="hidden font-mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] sm:inline sm:text-sm">74 CIs mapped</span>
         {expanded ? (
           <button type="button" className="btn-line px-3 text-sm" onClick={onClose}>
             Collapse map
