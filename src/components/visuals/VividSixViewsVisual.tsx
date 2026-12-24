@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { SelectMark, TapHint } from "../affordance";
+import { useTheme } from "../theme";
 import { cx } from "../../lib/cx";
 
 type NodeKey = "lending" | "lb" | "api" | "pay" | "db" | "srv";
@@ -150,9 +151,11 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
   const [viewId, setViewId] = useState<View["id"]>(initial);
   const view = VIEWS.find((item) => item.id === viewId) ?? VIEWS[0];
   const uid = useId();
+  const { theme } = useTheme();
+  const dark = theme === "dark";
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+    <div className="visual-panel min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <div className="border-b border-line p-3">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-0.5">
           <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">ViVID™ · six views</p>
@@ -186,7 +189,7 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
             const a = NODES[from];
             const b = NODES[to];
             const hot = view.active.includes(from) && view.active.includes(to);
-            const stroke = !hot ? "#E2E8EF" : view.overlay === "blast" ? "#F59E0B" : "#10B981";
+            const stroke = !hot ? (dark ? "#2A4560" : "#E2E8EF") : view.overlay === "blast" ? "#F59E0B" : "#10B981";
             return (
               <line
                 key={`${from}-${to}`}
@@ -203,7 +206,7 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
             <circle cx={NODES[view.focus].x} cy={NODES[view.focus].y} r="34" fill="#F59E0B" fillOpacity="0.1" stroke="#F59E0B" strokeOpacity="0.7" />
           ) : null}
           {(Object.keys(NODES) as NodeKey[]).map((id) => (
-            <TopologyNode key={id} id={id} view={view} />
+            <TopologyNode key={id} id={id} view={view} dark={dark} />
           ))}
         </svg>
         <p className="mt-3 text-base font-semibold text-ink-950">{view.title}</p>
@@ -224,13 +227,14 @@ export function VividSixViewsVisual({ initial = "infra" }: { initial?: View["id"
   );
 }
 
-function TopologyNode({ id, view }: { id: NodeKey; view: View }) {
+function TopologyNode({ id, view, dark }: { id: NodeKey; view: View; dark: boolean }) {
   const node = NODES[id];
   const on = view.active.includes(id);
   const focus = view.focus === id;
-  const fill = nodeFill(view, id, on, focus);
-  const ink = fill === "#FFFFFF" || fill === "#F8FAFC" ? "#122033" : "#FFFFFF";
-  const stroke = !on ? "#E2E8EF" : fill === "#FFFFFF" ? "#0B1F3A" : fill;
+  const fill = nodeFill(view, id, on, focus, dark);
+  const lightFill = fill === "#FFFFFF" || fill === "#F8FAFC" || fill === "#163044" || fill === "#0D1B2A";
+  const ink = lightFill ? (dark ? "#F4F8FC" : "#122033") : "#FFFFFF";
+  const stroke = !on ? (dark ? "#2A4560" : "#E2E8EF") : fill === "#FFFFFF" || fill === "#163044" ? (dark ? "#8FB4D4" : "#0B1F3A") : fill;
   return (
     <g opacity={on ? 1 : 0.32}>
       <rect x={node.x - 48} y={node.y - 16} width="96" height="34" rx="8" fill={fill} stroke={stroke} strokeWidth="1.5" />
@@ -241,11 +245,11 @@ function TopologyNode({ id, view }: { id: NodeKey; view: View }) {
   );
 }
 
-function nodeFill(view: View, id: NodeKey, on: boolean, focus: boolean) {
-  if (!on) return "#F8FAFC";
+function nodeFill(view: View, id: NodeKey, on: boolean, focus: boolean, dark: boolean) {
+  if (!on) return dark ? "#0D1B2A" : "#F8FAFC";
   if (view.overlay === "nvd" && focus) return "#E07A5F";
   if (view.overlay === "incident" && focus) return "#9F1239";
   if (id === "lending" && view.id === "business") return "#16A34A";
-  if (focus) return "#0B1F3A";
-  return "#FFFFFF";
+  if (focus) return dark ? "#163044" : "#0B1F3A";
+  return dark ? "#163044" : "#FFFFFF";
 }

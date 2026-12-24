@@ -64,7 +64,7 @@ export function CmdbHealthVisual() {
   const stage = STAGES.find((item) => item.id === stageId) ?? STAGES[1];
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+    <div className="visual-panel min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
         <div>
           <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">CMDB health</p>
@@ -153,12 +153,12 @@ export function CmdbHealthVisual() {
 function ScoreDial({ score, label }: { score: number; label: string }) {
   return (
     <div
-      className="grid h-[4.5rem] w-[4.5rem] shrink-0 place-items-center rounded-full"
-      style={{ background: `conic-gradient(#16A34A ${score * 3.6}deg, #E2E8EF 0deg)` }}
+      className="score-dial grid h-[4.5rem] w-[4.5rem] shrink-0 place-items-center rounded-full"
+      style={{ background: `conic-gradient(#16A34A ${score * 3.6}deg, var(--score-track, #E2E8EF) 0deg)` }}
       role="img"
       aria-label={`${label} ${score} out of 100`}
     >
-      <div className="grid h-14 w-14 place-items-center rounded-full bg-white">
+      <div className="score-dial-core grid h-14 w-14 place-items-center rounded-full bg-white">
         <span className="text-lg font-semibold tracking-tight text-ink-950">{score}</span>
       </div>
     </div>

@@ -1558,6 +1558,49 @@ body {
   box-shadow: inset 0 1px 0 rgba(148, 198, 228, 0.16);
 }
 
+.lifecycle-drifted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.lifecycle-aged {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.lifecycle-retired {
+  background: #eef2f6;
+  color: #24384c;
+}
+
+.dark .lifecycle-drifted {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+}
+
+.dark .lifecycle-aged {
+  background: #163044;
+  color: #d5e4f2;
+}
+
+.dark .lifecycle-retired {
+  background: #1a3148;
+  color: #d5e4f2;
+}
+
+.dark .visual-panel {
+  background-color: #112236;
+  border-color: rgba(148, 198, 228, 0.14);
+}
+
+.dark .score-dial {
+  --score-track: #2a4560;
+}
+
+.dark .score-dial-core {
+  background-color: #0d1b2a;
+}
+
 .vivid-edge {
   color: #c9d4e0;
 }

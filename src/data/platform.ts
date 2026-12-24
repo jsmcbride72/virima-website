@@ -1,9 +1,17 @@
+import type { IconName } from "../components/icons";
+import type { VISUALS } from "../components/visuals";
+
 export type PlatformTopic = {
   slug: string;
   kicker: string;
+  navLabel: string;
   title: string;
   lede: string;
   description: string;
+  icon: IconName;
+  visual: keyof typeof VISUALS;
+  badge: string;
+  related: string[];
   sections: { title: string; body?: string; points: string[] }[];
 };
 
@@ -11,6 +19,11 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
   {
     slug: "discovery",
     kicker: "IT discovery",
+    navLabel: "IT Discovery",
+    icon: "radar",
+    visual: "discovery",
+    badge: "3 sources",
+    related: ["cmdb", "vivid", "itam"],
     title: "Three ways to see the estate. One record that remembers the source.",
     description: "Agent-based, agentless, and API discovery. 140+ probes. Credentials stay on the Discovery App.",
     lede: "Virima discovers physical, virtual, cloud, and network infrastructure, then tags every attribute with the source and the time it was seen. Most tools overwrite on the last scan. Virima decides by authority.",
@@ -30,7 +43,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
           "Cloud resources such as AWS EC2, Azure VMs, VPCs, and App Gateways.",
           "Network devices: routers, switches, firewalls, and load balancers. Storage: SAN and NAS.",
           "Databases and applications: installed software, running services, and open ports. The software and license footprint.",
-          "OT and IoT where the device is network-accessible and the protocol is supported. Medical devices, called out on the mergers page.",
+          "OT and IoT where the device is network-accessible and the protocol is supported.",
           "Hundreds of hardware and software attributes — OS version, patch level, CPU, RAM, disk, serials, NICs, running processes, installed certificates, and relationships. Each attribute has a source tag and a timestamp.",
         ],
       },
@@ -54,8 +67,13 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
   {
     slug: "cmdb",
     kicker: "Automated CMDB",
+    navLabel: "CMDB",
+    icon: "database",
+    visual: "runtime",
+    badge: "Health scoring",
+    related: ["discovery", "vivid", "itam"],
     title: "A discovery-sourced CMDB: live, governed, and built for agentic IT.",
-    description: "Health scoring, CI lifecycle, federation, and reconciliation by authority. PinkVERIFY ITIL v4 SACM.",
+    description: "Health scoring, CI lifecycle, federation, and reconciliation by authority. Designed under the ITIL framework.",
     lede: "Designed under ITIL and certified for Service Asset and Configuration Management (PinkVERIFY ITIL v4 SACM). Four questions before an agent acts on a CI: what exists, how it is connected, what is governed, and who owns it.",
     sections: [
       {
@@ -72,7 +90,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
       {
         title: "Lifecycle states",
         points: [
-          "Active.",
+          "Active — currently in discovery scope, within the expected operational state.",
           "Drifted — configuration deviates from the last known good.",
           "Aged — absent from recent discovery.",
           "Decommissioned — flagged and retained for audit, not deleted.",
@@ -93,6 +111,11 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
   {
     slug: "vivid",
     kicker: "ViVID™ service mapping",
+    navLabel: "ViVID™ Service Mapping",
+    icon: "vivid",
+    visual: "vivid",
+    badge: "Blast radius",
+    related: ["cmdb", "discovery", "security"],
     title: "Live dependency maps. The service is defined by your team.",
     description: "Six ViVID views, ITSM and NIST NVD overlays, and the with/without scenarios change boards actually hit.",
     lede: "ViVID updates as scan data arrives. There is no manual redraw. Service definitions are not inferred: your team defines them once in the Virima UI or by CSV import, or brings them from an integration such as LeanIX. ViVID builds the dependency structure underneath.",
@@ -148,6 +171,11 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
   {
     slug: "itam",
     kicker: "ITAM",
+    navLabel: "ITAM",
+    icon: "boxes",
+    visual: "discovery",
+    badge: "Asset record",
+    related: ["discovery", "cmdb", "security"],
     title: "Hardware, software, cloud, and the asset that only has a tag.",
     description: "License position, metering, warranty, contracts, stockroom, and IT finance — included, not a second product.",
     lede: "ITAM is the third layer of Trusted Runtime Truth, after discovery and the CMDB. The same record that feeds ViVID feeds the license position.",
@@ -170,6 +198,11 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
   {
     slug: "itom",
     kicker: "ITOM",
+    navLabel: "ITOM",
+    icon: "activity",
+    visual: "discovery",
+    badge: "Multi-source",
+    related: ["discovery", "cmdb", "vivid"],
     title: "IT operations management built on trusted runtime truth.",
     description: "Discovery, a discovery-sourced CMDB, ViVID, and an API — so operations is not guessing from a stale record.",
     lede: "The ITOM page on virima.com is organized around three benefits: know the health of operations, take risk out of change, and accelerate incident response.",
@@ -184,11 +217,24 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
           "Virima publishes an ITOM feature matrix against ServiceNow. It is listed with the whitepapers.",
         ],
       },
+      {
+        title: "What runtime truth delivers",
+        points: [
+          "Ensure ITOM health — ViVID service maps support operations, asset, service, security, risk, and compliance work.",
+          "Take the risk out of change — impact analysis needs complete configuration and dependency data, plus the right stakeholders.",
+          "Accelerate incident response — dynamic business service maps show dependent infrastructure, recent changes, and open tickets.",
+        ],
+      },
     ],
   },
   {
     slug: "security",
     kicker: "Cybersecurity asset management",
+    navLabel: "Cybersecurity (CAASM)",
+    icon: "shield",
+    visual: "security",
+    badge: "NIST NVD",
+    related: ["discovery", "vivid", "cmdb"],
     title: "Vulnerability context from NIST NVD, prioritized by the service.",
     description: "Inventory including rogue devices, Service Value Rating, and NIST NVD overlays. Virima is not a scanner.",
     lede: "Cybersecurity asset management starts with an inventory you can trust, including rogue and unmanaged devices, then puts findings on the services they threaten. Vulnerability intelligence comes from NIST NVD, included at no charge. Virima does not list Qualys, Tenable, or CrowdStrike as integrations.",
@@ -205,11 +251,25 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
           "Use cases Virima names: reporting and auditing, and a guide titled “What to do after a data breach: 7 CSAM tips.”",
         ],
       },
+      {
+        title: "Service Value Rating",
+        body: "SVR is a customizable criticality score for services, applications, and assets.",
+        points: [
+          "SVR 3 — mission critical. One hour of downtime means lost revenue.",
+          "SVR 2 — operations critical. Moderate downtime will impact operating efficiency.",
+          "SVR 1 — non-critical. Workarounds are available.",
+        ],
+      },
     ],
   },
   {
     slug: "itsm",
     kicker: "ITSM module",
+    navLabel: "ITSM module",
+    icon: "ticket",
+    visual: "runtime",
+    badge: "Optional module",
+    related: ["cmdb", "vivid", "itam"],
     title: "Virima feeds your ITSM. A native module is also available.",
     description: "Optional ITIL incident, change, request, problem, and knowledge. The hero position is still: enrich the ITSM you have.",
     lede: "Current positioning is that Virima does not replace ServiceNow or the ITSM you run. The ITSM module is still offered: ITIL-aligned incident, change, request fulfilment, problem, and knowledge, with PinkVERIFY processes, plus a self-service portal.",
@@ -229,6 +289,11 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
   {
     slug: "msp",
     kicker: "MSP",
+    navLabel: "MSP operations",
+    icon: "building",
+    visual: "runtime",
+    badge: "Multi-tenant",
+    related: ["discovery", "cmdb", "itam"],
     title: "Multi-tenant operations, with client data kept apart.",
     description: "A central portal, templated client instances, and roll-up reporting. The multi-tenant portal is an Enterprise capability.",
     lede: "MSPs run Virima as a multi-tenant service: full client data segmentation, a central portal, and client instances spun up from a template. On the pricing matrix, the multi-tenant portal is Enterprise only.",
