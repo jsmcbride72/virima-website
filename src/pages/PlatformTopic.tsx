@@ -8,7 +8,7 @@ import { Seo } from "../components/Seo";
 import { SiteLink } from "../components/SiteLink";
 import { ClosingCta } from "../components/siteBlocks";
 import { TopicBand } from "../components/topicBands";
-import { CmdbHealthVisual, DiscoveryPipelineVisual, StudioFrame, VISUALS, VividSixViewsVisual } from "../components/visuals";
+import { CmdbHealthVisual, DiscoveryPipelineVisual, HOME_LOOPS, StudioFrame, VividSixViewsVisual } from "../components/visuals";
 import { NotFound } from "./NotFound";
 
 export function PlatformTopic() {
@@ -55,7 +55,7 @@ export function PlatformTopic() {
               </Link>
             </div>
           </div>
-          <StudioFrame {...VISUALS[topic.visual]} priority badge={topic.badge} fill className="min-h-64 lg:min-h-[22rem]" />
+          <StudioFrame {...topic.hero} priority badge={topic.badge} fill className="min-h-64 lg:min-h-[22rem]" />
         </div>
       </header>
 
@@ -110,7 +110,7 @@ function TopicShowcase({ slug }: { slug: string }) {
     return (
       <Section className="bg-white">
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <StudioFrame {...VISUALS.discovery} badge="3 sources" fill className="min-h-64" />
+          <StudioFrame {...HOME_LOOPS.stack} badge="Estate in view" fill className="min-h-64" />
           <DiscoveryPipelineVisual />
         </div>
       </Section>
@@ -127,7 +127,7 @@ function TopicShowcase({ slug }: { slug: string }) {
     return (
       <Section className="bg-white">
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <StudioFrame {...VISUALS.vivid} badge="Blast radius" fill className="min-h-64" />
+          <StudioFrame {...HOME_LOOPS.agentic} badge="Live context" fill className="min-h-64" />
           <VividSixViewsVisual />
         </div>
       </Section>
@@ -137,7 +137,7 @@ function TopicShowcase({ slug }: { slug: string }) {
     return (
       <Section className="bg-white">
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <StudioFrame {...VISUALS.security} badge="NIST NVD" fill className="min-h-64" />
+          <VividSixViewsVisual initial="nvd" />
           <div className="card flex flex-col justify-center p-5 sm:p-6">
             <div className="flex items-center gap-3">
               <IconBadge name="shield-alert" variant="emerald" size="md" />

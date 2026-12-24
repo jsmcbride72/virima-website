@@ -1,5 +1,5 @@
 import type { IconName } from "../components/icons";
-import type { VISUALS } from "../components/visuals";
+import { HOME_LOOPS, VISUALS, type VisualAsset } from "../components/visuals";
 
 export type PlatformTopic = {
   slug: string;
@@ -9,7 +9,7 @@ export type PlatformTopic = {
   lede: string;
   description: string;
   icon: IconName;
-  visual: keyof typeof VISUALS;
+  hero: VisualAsset | (typeof HOME_LOOPS)[keyof typeof HOME_LOOPS];
   badge: string;
   related: string[];
   sections: { title: string; body?: string; points: string[] }[];
@@ -21,7 +21,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "IT discovery",
     navLabel: "IT Discovery",
     icon: "radar",
-    visual: "discovery",
+    hero: VISUALS.discovery,
     badge: "3 sources",
     related: ["cmdb", "vivid", "itam"],
     title: "Three ways to see the estate. One record that remembers the source.",
@@ -69,7 +69,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "Automated CMDB",
     navLabel: "CMDB",
     icon: "database",
-    visual: "runtime",
+    hero: VISUALS.runtime,
     badge: "Health scoring",
     related: ["discovery", "vivid", "itam"],
     title: "A discovery-sourced CMDB: live, governed, and built for agentic IT.",
@@ -113,7 +113,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "ViVID™ service mapping",
     navLabel: "ViVID™ Service Mapping",
     icon: "vivid",
-    visual: "vivid",
+    hero: VISUALS.vivid,
     badge: "Blast radius",
     related: ["cmdb", "discovery", "security"],
     title: "Live dependency maps. The service is defined by your team.",
@@ -173,7 +173,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "ITAM",
     navLabel: "ITAM",
     icon: "boxes",
-    visual: "discovery",
+    hero: VISUALS.runtime,
     badge: "Asset record",
     related: ["discovery", "cmdb", "security"],
     title: "Hardware, software, cloud, and the asset that only has a tag.",
@@ -200,7 +200,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "ITOM",
     navLabel: "ITOM",
     icon: "activity",
-    visual: "discovery",
+    hero: HOME_LOOPS.stack,
     badge: "Multi-source",
     related: ["discovery", "cmdb", "vivid"],
     title: "IT operations management built on trusted runtime truth.",
@@ -232,7 +232,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "Cybersecurity asset management",
     navLabel: "Cybersecurity (CAASM)",
     icon: "shield",
-    visual: "security",
+    hero: VISUALS.security,
     badge: "NIST NVD",
     related: ["discovery", "vivid", "cmdb"],
     title: "Vulnerability context from NIST NVD, prioritized by the service.",
@@ -267,7 +267,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "ITSM module",
     navLabel: "ITSM module",
     icon: "ticket",
-    visual: "runtime",
+    hero: HOME_LOOPS.teams,
     badge: "Optional module",
     related: ["cmdb", "vivid", "itam"],
     title: "Virima feeds your ITSM. A native module is also available.",
@@ -291,7 +291,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     kicker: "MSP",
     navLabel: "MSP operations",
     icon: "building",
-    visual: "runtime",
+    hero: VISUALS.integrations,
     badge: "Multi-tenant",
     related: ["discovery", "cmdb", "itam"],
     title: "Multi-tenant operations, with client data kept apart.",

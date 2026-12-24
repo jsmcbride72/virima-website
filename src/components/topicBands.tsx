@@ -4,7 +4,7 @@ import { cx } from "../lib/cx";
 import { VividMap } from "./VividMap";
 import { type GlyphName } from "./Glyph";
 import { IconBadge } from "./icons";
-import { StudioFrame, VISUALS } from "./visuals";
+import { HOME_LOOPS, StudioFrame, VISUALS, type VisualAsset } from "./visuals";
 
 type TopicSection = PlatformTopic["sections"][number];
 
@@ -49,7 +49,7 @@ type Layout =
   | { kind: "citation" }
   | { kind: "scenarios" }
   | { kind: "steps"; aside: "map" | "runtime" }
-  | { kind: "split"; visual: keyof typeof VISUALS; badge: string }
+  | { kind: "split"; visual: VisualAsset | (typeof HOME_LOOPS)[keyof typeof HOME_LOOPS]; badge: string }
   | { kind: "grid"; columns: 2 | 3 };
 
 function layoutFor(title: string): Layout {
@@ -71,11 +71,11 @@ function layoutFor(title: string): Layout {
     case "How the stack is ordered":
       return { kind: "steps", aside: "runtime" };
     case "Reconciliation and the Work-from-Anywhere agent":
-      return { kind: "split", visual: "runtime", badge: "Authority rules" };
+      return { kind: "split", visual: VISUALS.runtime, badge: "Authority rules" };
     case "What the module contains":
-      return { kind: "split", visual: "integrations", badge: "Optional module" };
+      return { kind: "split", visual: VISUALS.integrations, badge: "Optional module" };
     case "What the portal is for":
-      return { kind: "split", visual: "integrations", badge: "Multi-tenant" };
+      return { kind: "split", visual: HOME_LOOPS.stack, badge: "Multi-tenant" };
     case "Six views":
     case "Overlays":
       return { kind: "grid", columns: 3 };
@@ -224,7 +224,7 @@ export function TopicBand({ section }: { section: TopicSection }) {
             ))}
           </ul>
           <div className="flex min-w-0 flex-col">
-            <StudioFrame {...VISUALS.discovery} badge="What discovery sees" fill className="w-full flex-1" />
+            <StudioFrame {...HOME_LOOPS.teams} badge="What discovery sees" fill className="w-full flex-1" />
           </div>
         </div>
       </>
@@ -340,7 +340,7 @@ export function TopicBand({ section }: { section: TopicSection }) {
   }
 
   if (layout.kind === "split") {
-    const visual = VISUALS[layout.visual];
+    const visual = layout.visual;
     return (
       <div className="grid items-stretch gap-6 xl:grid-cols-2">
         <div className="min-w-0">

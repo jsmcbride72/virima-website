@@ -6,7 +6,7 @@ import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { SiteLink } from "../components/SiteLink";
 import { ClosingCta } from "../components/siteBlocks";
-import { StudioFrame, VISUALS } from "../components/visuals";
+import { HOME_LOOPS, StudioFrame } from "../components/visuals";
 
 const QUESTIONS: { icon: IconName; text: string }[] = [
   { icon: "search", text: "What exists right now?" },
@@ -82,7 +82,7 @@ export function TrustedTruth() {
               </Link>
             </div>
           </div>
-          <StudioFrame {...VISUALS.runtime} priority badge="Live record" fill className="min-h-64 lg:min-h-[22rem]" />
+          <StudioFrame {...HOME_LOOPS.agentic} priority badge="Live record" fill className="min-h-64 lg:min-h-[22rem]" />
         </div>
       </header>
 
