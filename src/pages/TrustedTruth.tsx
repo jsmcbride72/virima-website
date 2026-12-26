@@ -61,7 +61,18 @@ export function TrustedTruth() {
       <header className="border-b border-line bg-white">
         <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 py-8 sm:py-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-8 lg:py-12">
           <div className="flex min-w-0 flex-col justify-center">
-            <div className="flex items-center gap-3">
+            <nav aria-label="Breadcrumb" className="text-sm text-ink-500">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li>
+                  <Link to="/platform" className="font-semibold text-pine hover:underline">
+                    Platform
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li className="font-medium text-ink-700">Trusted Runtime Truth</li>
+              </ol>
+            </nav>
+            <div className="mt-4 flex items-center gap-3">
               <IconBadge name="truth" variant="emerald" size="md" />
               <p className="kicker">Trusted Runtime Truth</p>
             </div>
