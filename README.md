@@ -59,4 +59,4 @@ Each form includes `data-netlify="true"`, a hidden `form-name` input, and a hone
 
 Copy follows Virima’s public product pages: Business Pro at **$395/mo ($4,740/yr)** for **2,000 assets included** (expandable to 6,000), Enterprise as a custom quote, and discovery, CMDB, ViVID service mapping, and ITAM included in both plans. Customer quotes and the EMA line are the published citations. Ratings shown are **4.6/5 on Capterra** and **4.5/5 on Gartner Peer Insights**. Security marks are SOC 2 Type 2, ISO/IEC 27001:2022, and ISO/IEC 27017:2015.
 
-The ViVID map on the homepage is a labeled sample topology, not a live environment.
+The ViVID map on the homepage is a labeled Consumer Lending sample topology, not a live environment.
