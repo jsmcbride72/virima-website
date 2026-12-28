@@ -4,6 +4,7 @@ import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Integrations } from "./pages/Integrations";
 import { Pricing } from "./pages/Pricing";
+import { StyleGuide } from "./pages/StyleGuide";
 
 function RedirectWithQuery({ to }: { to: string }) {
   const { search, hash } = useLocation();
@@ -33,6 +34,7 @@ export default function App() {
     <>
       <ScrollManager />
       <Routes>
+        <Route path="/style-guide" element={<StyleGuide />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/pricing-plans" element={<Pricing />} />
