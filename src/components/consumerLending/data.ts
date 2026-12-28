@@ -1,72 +1,55 @@
 export type RelType =
   | "uses"
-  | "installedOn"
+  | "installed"
   | "exchanges"
-  | "etlTo"
+  | "etl"
   | "replicate"
   | "runsOn"
-  | "connectedTo"
+  | "connected"
   | "securedBy"
-  | "allocatedTo"
+  | "allocated"
   | "configure"
   | "contains";
 
-export type StatusKind = "incident" | "pending" | "completed" | "vuln";
+export type StatusKind = "alert" | "pending" | "completed" | "vuln";
 
-export type IconKind =
-  | "service"
-  | "workstation"
-  | "app"
-  | "server"
-  | "sql"
-  | "db"
-  | "ec2host"
-  | "ec2"
-  | "ip"
-  | "vpc"
-  | "nat"
-  | "sg"
-  | "elb"
-  | "cluster";
+export type NodeType = "svc" | "stack" | "ci" | "mssql" | "ec2" | "cloud" | "sg" | "host" | "hub" | "more";
 
 export type CiNode = {
   id: string;
-  label: string;
-  short: string;
-  kind: string;
-  host: string;
-  environment: string;
-  icon: IconKind;
   x: number;
   y: number;
-  incident?: boolean;
-  pendingChange?: boolean;
-  completedChange?: boolean;
-  vuln?: boolean;
+  t: NodeType;
+  label: string;
+  badges?: StatusKind[];
+  hot?: boolean;
 };
 
 export type CiEdge = {
   from: string;
   to: string;
   rel: RelType;
+  label?: string;
 };
 
+export const VIEW = { w: 2000, h: 1340 } as const;
+
 export const RELS: { id: RelType; label: string; color: string }[] = [
-  { id: "uses", label: "Uses", color: "#A78BFA" },
-  { id: "installedOn", label: "Installed On", color: "#F59E0B" },
-  { id: "exchanges", label: "Exchanges", color: "#22C55E" },
-  { id: "etlTo", label: "ETL To", color: "#EF4444" },
-  { id: "replicate", label: "Replicate", color: "#1D4ED8" },
-  { id: "runsOn", label: "Runs On", color: "#38BDF8" },
-  { id: "connectedTo", label: "Connected To", color: "#2563EB" },
-  { id: "securedBy", label: "Secured By", color: "#16A34A" },
-  { id: "allocatedTo", label: "Allocated To", color: "#B45309" },
-  { id: "configure", label: "Configure", color: "#14B8A6" },
-  { id: "contains", label: "Contains", color: "#7C3AED" },
+  { id: "uses", label: "Uses", color: "#B79CE8" },
+  { id: "installed", label: "Installed On", color: "#E8772E" },
+  { id: "exchanges", label: "Exchanges", color: "#2F7D32" },
+  { id: "etl", label: "ETL To", color: "#E23B2E" },
+  { id: "replicate", label: "Replicate", color: "#2456A6" },
+  { id: "runsOn", label: "Runs On", color: "#56C2E8" },
+  { id: "connected", label: "Connected To", color: "#2F73B8" },
+  { id: "securedBy", label: "Secured By", color: "#5BB85B" },
+  { id: "allocated", label: "Allocated To", color: "#A9863F" },
+  { id: "configure", label: "Configure", color: "#56C7B0" },
+  { id: "contains", label: "Contains", color: "#5B4E97" },
 ];
 
 export const STATUSES: { id: StatusKind; label: string }[] = [
-  { id: "incident", label: "Open incident/Alert" },
+  { id: "alert", label: "Open incident/Alert" },
   { id: "pending", label: "Pending change" },
   { id: "completed", label: "Completed change" },
   { id: "vuln", label: "Vulnerability" },
@@ -74,595 +57,261 @@ export const STATUSES: { id: StatusKind; label: string }[] = [
 
 export const REL_COLOR = Object.fromEntries(RELS.map((item) => [item.id, item.color])) as Record<RelType, string>;
 
+export const NODE_SIZE: Record<NodeType, number> = {
+  svc: 32,
+  stack: 28,
+  ci: 25,
+  mssql: 27,
+  ec2: 24,
+  cloud: 22,
+  sg: 21,
+  host: 22,
+  hub: 23,
+  more: 24,
+};
+
+export const NODE_KIND: Record<NodeType, string> = {
+  svc: "Business service",
+  stack: "Application",
+  ci: "Windows server",
+  mssql: "SQL Server",
+  ec2: "AWS EC2 instance",
+  cloud: "AWS cloud resource",
+  sg: "AWS security group",
+  host: "Linux host",
+  hub: "AWS network hub",
+  more: "Collapsed group",
+};
+
 export const NODES: CiNode[] = [
-  {
-    id: "lending",
-    label: "Consumer Lending",
-    short: "Consumer Lending",
-    kind: "Business service",
-    host: "lending.virima.sample",
-    environment: "Production",
-    icon: "service",
-    x: 62,
-    y: 268,
-    incident: true,
-  },
-  {
-    id: "laserpro",
-    label: "LaserPro Workstation Comp...",
-    short: "LaserPro Workstation Comp...",
-    kind: "Workstation",
-    host: "LASERPRO-WS",
-    environment: "Branch operations",
-    icon: "workstation",
-    x: 168,
-    y: 168,
-  },
-  {
-    id: "decisionpro",
-    label: "DecisionPro 22.2",
-    short: "DecisionPro 22.2",
-    kind: "Application",
-    host: "decisionpro.lending",
-    environment: "Production",
-    icon: "app",
-    x: 168,
-    y: 392,
-  },
-  {
-    id: "winterfell",
-    label: "WINTERFELL",
-    short: "WINTERFELL",
-    kind: "Windows server",
-    host: "WINTERFELL",
-    environment: "On-prem production",
-    icon: "server",
-    x: 268,
-    y: 128,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "epsd02",
-    label: "eps-d02",
-    short: "eps-d02",
-    kind: "Windows server",
-    host: "eps-d02",
-    environment: "On-prem production",
-    icon: "server",
-    x: 268,
-    y: 228,
-    vuln: true,
-  },
-  {
-    id: "necmd",
-    label: "VPOINTNECMDGC01",
-    short: "VPOINTNECMDGC01",
-    kind: "Windows server",
-    host: "VPOINTNECMDGC01",
-    environment: "On-prem production",
-    icon: "server",
-    x: 392,
-    y: 118,
-    incident: true,
-    vuln: true,
-  },
-  {
-    id: "sql11",
-    label: "SQL11",
-    short: "SQL11",
-    kind: "SQL Server",
-    host: "SQL11",
-    environment: "On-prem production",
-    icon: "server",
-    x: 392,
-    y: 228,
-    vuln: true,
-  },
-  {
-    id: "sql8",
-    label: "VPOINTSQL8",
-    short: "VPOINTSQL8",
-    kind: "SQL Server",
-    host: "VPOINTSQL8",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 52,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "sql3",
-    label: "VPOINTSQL3",
-    short: "VPOINTSQL3",
-    kind: "SQL Server",
-    host: "VPOINTSQL3",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 102,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "sql11b",
-    label: "SQL11 // 10.16.0.159",
-    short: "SQL11 // 10.16.0.159",
-    kind: "SQL listener",
-    host: "10.16.0.159",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 152,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "sql6",
-    label: "VPOINTSQL6",
-    short: "VPOINTSQL6",
-    kind: "SQL Server",
-    host: "VPOINTSQL6",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 202,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "sql4",
-    label: "VPOINTSQL4",
-    short: "VPOINTSQL4",
-    kind: "SQL Server",
-    host: "VPOINTSQL4",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 252,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "sql2",
-    label: "VPOINTSQL2",
-    short: "VPOINTSQL2",
-    kind: "SQL Server",
-    host: "VPOINTSQL2",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 302,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "sql1",
-    label: "VPOINTSQL1",
-    short: "VPOINTSQL1",
-    kind: "SQL Server",
-    host: "VPOINTSQL1",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 352,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "sql5",
-    label: "VPOINTSQL5",
-    short: "VPOINTSQL5",
-    kind: "SQL Server",
-    host: "VPOINTSQL5",
-    environment: "SQL cluster",
-    icon: "sql",
-    x: 508,
-    y: 402,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "p2p",
-    label: "P2PVEDDB01",
-    short: "P2PVEDDB01",
-    kind: "Database",
-    host: "P2PVEDDB01",
-    environment: "SQL cluster",
-    icon: "db",
-    x: 508,
-    y: 452,
-  },
-  {
-    id: "datacap",
-    label: "SQLDATACAP01",
-    short: "SQLDATACAP01",
-    kind: "Windows server",
-    host: "SQLDATACAP01",
-    environment: "On-prem production",
-    icon: "server",
-    x: 688,
-    y: 152,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "plus2",
-    label: "+2 related SQL CIs",
-    short: "+2",
-    kind: "Collapsed group",
-    host: "SQL cluster",
-    environment: "On-prem production",
-    icon: "cluster",
-    x: 812,
-    y: 152,
-  },
-  {
-    id: "rep01",
-    label: "VPOINTREP01",
-    short: "VPOINTREP01",
-    kind: "Windows server",
-    host: "VPOINTREP01",
-    environment: "On-prem production",
-    icon: "server",
-    x: 688,
-    y: 392,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "ec2b",
-    label: "EC2AMAZ-B0II02C",
-    short: "EC2AMAZ-B0II02C",
-    kind: "Windows server",
-    host: "EC2AMAZ-B0II02C",
-    environment: "AWS",
-    icon: "server",
-    x: 168,
-    y: 478,
-    incident: true,
-    pendingChange: true,
-    completedChange: true,
-    vuln: true,
-  },
-  {
-    id: "ec2k",
-    label: "EC2AMAZ-K9C7QP6",
-    short: "EC2AMAZ-K9C7QP6",
-    kind: "Windows server",
-    host: "EC2AMAZ-K9C7QP6",
-    environment: "AWS",
-    icon: "server",
-    x: 168,
-    y: 572,
-  },
-  {
-    id: "i03",
-    label: "i-03b8536b18f2213f7",
-    short: "i-03b8536b18f2213f7",
-    kind: "AWS EC2 instance",
-    host: "i-03b8536b18f2213f7",
-    environment: "AWS us-east-1",
-    icon: "ec2",
-    x: 300,
-    y: 478,
-  },
-  {
-    id: "sgmid1",
-    label: "sg-006f0b6197dacc688",
-    short: "sg-006f0b6197dacc688",
-    kind: "Security group",
-    host: "sg-006f0b6197dacc688",
-    environment: "AWS us-east-1",
-    icon: "sg",
-    x: 300,
-    y: 528,
-    vuln: true,
-  },
-  {
-    id: "i06",
-    label: "i-06be4bdff622a8fbb",
-    short: "i-06be4bdff622a8fbb",
-    kind: "AWS EC2 instance",
-    host: "i-06be4bdff622a8fbb",
-    environment: "AWS us-east-1",
-    icon: "ec2",
-    x: 300,
-    y: 572,
-  },
-  {
-    id: "sgmid2",
-    label: "sg-04507621cab093788",
-    short: "sg-04507621cab093788",
-    kind: "Security group",
-    host: "sg-04507621cab093788",
-    environment: "AWS us-east-1",
-    icon: "sg",
-    x: 300,
-    y: 622,
-    vuln: true,
-  },
-  {
-    id: "ip10",
-    label: "ip-10-0-0-6",
-    short: "ip-10-0-0-6",
-    kind: "Private IP",
-    host: "10.0.0.6",
-    environment: "AWS VPC",
-    icon: "ip",
-    x: 438,
-    y: 468,
-  },
-  {
-    id: "vpc083",
-    label: "vpc-083f29ca4e5d5d9b8",
-    short: "vpc-083f29ca4e5d5d9b8",
-    kind: "AWS VPC",
-    host: "vpc-083f29ca4e5d5d9b8",
-    environment: "AWS us-east-1",
-    icon: "vpc",
-    x: 438,
-    y: 518,
-  },
-  {
-    id: "ip97",
-    label: "ip-10-97-180-53",
-    short: "ip-10-97-180-53",
-    kind: "Private IP",
-    host: "10.97.180.53",
-    environment: "AWS VPC",
-    icon: "ip",
-    x: 438,
-    y: 572,
-  },
-  {
-    id: "vpcb",
-    label: "vpc-b3327dc9",
-    short: "vpc-b3327dc9",
-    kind: "AWS VPC",
-    host: "vpc-b3327dc9",
-    environment: "AWS us-east-1",
-    icon: "vpc",
-    x: 438,
-    y: 622,
-  },
-  {
-    id: "i01c",
-    label: "i-01c37682b67f6ec61",
-    short: "i-01c37682b67f6ec61",
-    kind: "AWS EC2 instance",
-    host: "i-01c37682b67f6ec61",
-    environment: "AWS us-east-1",
-    icon: "ec2",
-    x: 578,
-    y: 468,
-  },
-  {
-    id: "nat",
-    label: "nat-035e5607b397b80dc",
-    short: "nat-035e5607b397b80dc",
-    kind: "NAT gateway",
-    host: "nat-035e5607b397b80dc",
-    environment: "AWS us-east-1",
-    icon: "nat",
-    x: 578,
-    y: 518,
-  },
-  {
-    id: "i013",
-    label: "i-013c782a344f51447",
-    short: "i-013c782a344f51447",
-    kind: "AWS EC2 instance",
-    host: "i-013c782a344f51447",
-    environment: "AWS us-east-1",
-    icon: "ec2",
-    x: 578,
-    y: 572,
-  },
-  {
-    id: "intapp",
-    label: "intApp",
-    short: "intApp",
-    kind: "Application load path",
-    host: "intApp",
-    environment: "AWS us-east-1",
-    icon: "nat",
-    x: 578,
-    y: 622,
-  },
-  {
-    id: "sg069",
-    label: "sg-0693f28ecfa85b8f6",
-    short: "sg-0693f28ecfa85b8f6",
-    kind: "Security group",
-    host: "sg-0693f28ecfa85b8f6",
-    environment: "AWS us-east-1",
-    icon: "sg",
-    x: 718,
-    y: 468,
-    vuln: true,
-  },
-  {
-    id: "elb1",
-    label: "arn:aws:elasticloadbalanc...",
-    short: "arn:aws:elasticloadbalanc...",
-    kind: "Elastic load balancer",
-    host: "arn:aws:elasticloadbalancing:us-east-1",
-    environment: "AWS us-east-1",
-    icon: "elb",
-    x: 718,
-    y: 518,
-  },
-  {
-    id: "sg0e5",
-    label: "sg-0e5770bdb3499015",
-    short: "sg-0e5770bdb3499015",
-    kind: "Security group",
-    host: "sg-0e5770bdb3499015",
-    environment: "AWS us-east-1",
-    icon: "sg",
-    x: 718,
-    y: 572,
-    vuln: true,
-  },
-  {
-    id: "sg065",
-    label: "sg-065c7a23bcaa4227c",
-    short: "sg-065c7a23bcaa4227c",
-    kind: "Security group",
-    host: "sg-065c7a23bcaa4227c",
-    environment: "AWS us-east-1",
-    icon: "sg",
-    x: 718,
-    y: 622,
-    vuln: true,
-  },
-  {
-    id: "elb2",
-    label: "arn:aws:elasticloadbalanc...",
-    short: "arn:aws:elasticloadbalanc...",
-    kind: "Elastic load balancer",
-    host: "arn:aws:elasticloadbalancing:us-east-1:internal",
-    environment: "AWS us-east-1",
-    icon: "elb",
-    x: 800,
-    y: 622,
-  },
+  { id: "cl", x: 114, y: 480, t: "svc", label: "Consumer Lending", badges: ["alert", "vuln"] },
+  { id: "lp", x: 404, y: 250, t: "stack", label: "LaserPro Workstation Components" },
+  { id: "dp", x: 404, y: 735, t: "stack", label: "DecisionPro 22.2" },
+  { id: "wf", x: 715, y: 188, t: "ci", label: "WINTERFELL", badges: ["alert"] },
+  { id: "eps", x: 715, y: 345, t: "ci", label: "eps-d02", badges: ["alert", "completed"] },
+  { id: "nec", x: 1020, y: 150, t: "ci", label: "VPOINTNECMDQC01", badges: ["vuln"] },
+  { id: "sql", x: 1020, y: 345, t: "ci", label: "SQL11", badges: ["pending"], hot: true },
+  { id: "s6", x: 1353, y: 70, t: "ci", label: "VPOINTSQL6" },
+  { id: "s3", x: 1353, y: 140, t: "ci", label: "VPOINTSQL3" },
+  { id: "srv", x: 1375, y: 214, t: "mssql", label: "SQL11 @ 10.14.6.159" },
+  { id: "s8", x: 1353, y: 288, t: "ci", label: "VPOINTSQL8" },
+  { id: "s4", x: 1353, y: 356, t: "ci", label: "VPOINTSQL4" },
+  { id: "s2", x: 1353, y: 424, t: "ci", label: "VPOINTSQL2" },
+  { id: "s1", x: 1353, y: 492, t: "ci", label: "VPOINTSQL1" },
+  { id: "s9", x: 1353, y: 560, t: "ci", label: "VPOINTSQL9" },
+  { id: "s5", x: 1353, y: 628, t: "ci", label: "VPOINTSQL5", badges: ["alert"] },
+  { id: "p2p", x: 1353, y: 700, t: "ci", label: "P2PVEDDB01" },
+  { id: "dc", x: 1701, y: 330, t: "ci", label: "SQLDATACAP01" },
+  { id: "plus", x: 1875, y: 330, t: "more", label: "+2" },
+  { id: "rep", x: 1701, y: 590, t: "ci", label: "VPOINTREP01" },
+  { id: "ec1", x: 447, y: 890, t: "ci", label: "EC2AMAZ-80II02C" },
+  { id: "ia1", x: 802, y: 890, t: "ec2", label: "i-03b8530b18f22c3f7" },
+  { id: "tx1", x: 1150, y: 822, t: "host", label: "ip-10-0-0-6" },
+  { id: "vp1", x: 1150, y: 952, t: "cloud", label: "vpc-083f29ca4e5d5a9b8" },
+  { id: "sgA", x: 918, y: 1018, t: "sg", label: "sg-00019b8107dacd685" },
+  { id: "i1b", x: 1498, y: 822, t: "ec2", label: "i-01e376825e7f6ecd4" },
+  { id: "sgB", x: 1846, y: 822, t: "sg", label: "sg-0093f28ecfa85b8f6" },
+  { id: "nat", x: 1498, y: 952, t: "hub", label: "nat-035e4607b297b850c" },
+  { id: "ec2", x: 447, y: 1150, t: "ci", label: "EC2AMAZ-K9C7QP6" },
+  { id: "ia2", x: 802, y: 1150, t: "ec2", label: "i-00be4bdff622ab2bb" },
+  { id: "tx2", x: 1150, y: 1082, t: "host", label: "ip-10-97-189-53" },
+  { id: "vp2", x: 1150, y: 1212, t: "cloud", label: "vpc-b2327dc9" },
+  { id: "sgC", x: 918, y: 1278, t: "sg", label: "sg-04597621cab093788" },
+  { id: "i2b", x: 1498, y: 1082, t: "ec2", label: "i-013c752a3a1751447" },
+  { id: "sgD", x: 1846, y: 1082, t: "sg", label: "sg-0e5770bd1b34990f6" },
+  { id: "iap", x: 1498, y: 1212, t: "hub", label: "IntApp" },
+  { id: "sgE", x: 1846, y: 1185, t: "sg", label: "sg-085c7a210caa4227e" },
+  { id: "arn", x: 1846, y: 1275, t: "cloud", label: "arn:aws:elasticloadbalancing:us-east-…" },
 ];
 
 export const EDGES: CiEdge[] = [
-  { from: "lending", to: "laserpro", rel: "uses" },
-  { from: "lending", to: "decisionpro", rel: "uses" },
-  { from: "laserpro", to: "winterfell", rel: "installedOn" },
-  { from: "laserpro", to: "epsd02", rel: "installedOn" },
-  { from: "winterfell", to: "necmd", rel: "exchanges" },
-  { from: "epsd02", to: "sql11", rel: "exchanges" },
-  { from: "sql11", to: "sql8", rel: "etlTo" },
-  { from: "sql11", to: "sql3", rel: "etlTo" },
-  { from: "sql11", to: "sql11b", rel: "etlTo" },
-  { from: "sql11", to: "sql6", rel: "etlTo" },
-  { from: "sql11", to: "sql4", rel: "etlTo" },
-  { from: "sql11", to: "sql2", rel: "etlTo" },
-  { from: "sql11", to: "sql1", rel: "etlTo" },
-  { from: "sql11", to: "sql5", rel: "etlTo" },
-  { from: "sql11", to: "p2p", rel: "configure" },
-  { from: "sql8", to: "datacap", rel: "replicate" },
-  { from: "sql3", to: "datacap", rel: "replicate" },
-  { from: "sql11b", to: "datacap", rel: "connectedTo" },
-  { from: "sql6", to: "datacap", rel: "replicate" },
-  { from: "sql4", to: "datacap", rel: "replicate" },
-  { from: "sql2", to: "rep01", rel: "connectedTo" },
-  { from: "sql1", to: "rep01", rel: "connectedTo" },
-  { from: "sql5", to: "rep01", rel: "connectedTo" },
-  { from: "p2p", to: "rep01", rel: "allocatedTo" },
-  { from: "datacap", to: "plus2", rel: "contains" },
-  { from: "decisionpro", to: "ec2b", rel: "installedOn" },
-  { from: "decisionpro", to: "ec2k", rel: "installedOn" },
-  { from: "ec2b", to: "i03", rel: "runsOn" },
-  { from: "ec2k", to: "i06", rel: "runsOn" },
-  { from: "i03", to: "ip10", rel: "allocatedTo" },
-  { from: "i03", to: "vpc083", rel: "runsOn" },
-  { from: "i03", to: "sgmid1", rel: "securedBy" },
-  { from: "i06", to: "ip97", rel: "allocatedTo" },
-  { from: "i06", to: "vpcb", rel: "runsOn" },
-  { from: "i06", to: "sgmid2", rel: "securedBy" },
-  { from: "ip10", to: "i01c", rel: "runsOn" },
-  { from: "vpc083", to: "nat", rel: "contains" },
-  { from: "ip97", to: "i013", rel: "runsOn" },
-  { from: "vpcb", to: "intapp", rel: "contains" },
-  { from: "i01c", to: "sg069", rel: "securedBy" },
-  { from: "nat", to: "elb1", rel: "connectedTo" },
-  { from: "i013", to: "sg0e5", rel: "securedBy" },
-  { from: "intapp", to: "sg065", rel: "securedBy" },
-  { from: "intapp", to: "elb2", rel: "connectedTo" },
-  { from: "vpc083", to: "nat", rel: "configure" },
+  { from: "cl", to: "lp", rel: "uses" },
+  { from: "cl", to: "dp", rel: "uses" },
+  { from: "lp", to: "wf", rel: "installed" },
+  { from: "lp", to: "eps", rel: "installed" },
+  { from: "wf", to: "nec", rel: "exchanges" },
+  { from: "eps", to: "sql", rel: "exchanges" },
+  { from: "sql", to: "s6", rel: "etl" },
+  { from: "sql", to: "s3", rel: "etl" },
+  { from: "sql", to: "srv", rel: "runsOn" },
+  { from: "sql", to: "s8", rel: "etl" },
+  { from: "sql", to: "s4", rel: "etl" },
+  { from: "sql", to: "s2", rel: "etl" },
+  { from: "sql", to: "s1", rel: "etl" },
+  { from: "sql", to: "s9", rel: "etl" },
+  { from: "sql", to: "s5", rel: "etl" },
+  { from: "sql", to: "p2p", rel: "allocated", label: "213→537" },
+  { from: "s6", to: "dc", rel: "replicate" },
+  { from: "s3", to: "dc", rel: "replicate" },
+  { from: "s8", to: "dc", rel: "replicate" },
+  { from: "s4", to: "dc", rel: "replicate" },
+  { from: "s2", to: "dc", rel: "replicate" },
+  { from: "srv", to: "dc", rel: "connected" },
+  { from: "s1", to: "dc", rel: "connected" },
+  { from: "s9", to: "dc", rel: "connected" },
+  { from: "s5", to: "dc", rel: "connected" },
+  { from: "s4", to: "rep", rel: "connected" },
+  { from: "s2", to: "rep", rel: "connected" },
+  { from: "s9", to: "rep", rel: "connected" },
+  { from: "s5", to: "rep", rel: "connected" },
+  { from: "p2p", to: "rep", rel: "connected" },
+  { from: "dc", to: "plus", rel: "etl" },
+  { from: "dp", to: "ec1", rel: "installed" },
+  { from: "ec1", to: "ia1", rel: "runsOn" },
+  { from: "ia1", to: "tx1", rel: "allocated" },
+  { from: "ia1", to: "vp1", rel: "configure" },
+  { from: "ia1", to: "sgA", rel: "securedBy" },
+  { from: "tx1", to: "i1b", rel: "runsOn" },
+  { from: "i1b", to: "sgB", rel: "securedBy" },
+  { from: "i1b", to: "nat", rel: "contains" },
+  { from: "nat", to: "vp1", rel: "contains" },
+  { from: "dp", to: "ec2", rel: "installed" },
+  { from: "ec2", to: "ia2", rel: "allocated" },
+  { from: "ia2", to: "tx2", rel: "allocated" },
+  { from: "ia2", to: "vp2", rel: "configure" },
+  { from: "ia2", to: "sgC", rel: "securedBy" },
+  { from: "tx2", to: "i2b", rel: "runsOn" },
+  { from: "i2b", to: "sgD", rel: "securedBy" },
+  { from: "i2b", to: "iap", rel: "contains" },
+  { from: "iap", to: "vp2", rel: "contains" },
+  { from: "iap", to: "sgE", rel: "securedBy" },
+  { from: "iap", to: "arn", rel: "contains" },
 ];
 
 export const NODE_MAP = Object.fromEntries(NODES.map((node) => [node.id, node])) as Record<string, CiNode>;
 
-export function pathOf(id: string): { nodes: Set<string>; edges: Set<string> } {
-  const nodes = new Set<string>([id]);
-  const edges = new Set<string>();
+export const NODE_INDEX = Object.fromEntries(NODES.map((node, index) => [node.id, index])) as Record<string, number>;
 
-  const walk = (direction: "up" | "down") => {
-    const queue = [id];
-    const seen = new Set<string>([id]);
-    while (queue.length) {
-      const current = queue.shift()!;
-      for (const edge of EDGES) {
-        const next = direction === "down" ? (edge.from === current ? edge.to : null) : edge.to === current ? edge.from : null;
-        if (!next) continue;
-        edges.add(`${edge.from}-${edge.to}-${edge.rel}`);
-        if (!seen.has(next)) {
-          seen.add(next);
-          nodes.add(next);
-          queue.push(next);
-        }
-      }
-    }
-  };
-
-  walk("up");
-  walk("down");
-  return { nodes, edges };
+export function displayLabel(node: CiNode) {
+  if (node.t === "more") return "+2";
+  return node.label.length > 26 ? `${node.label.slice(0, 25)}…` : node.label;
 }
 
-export function compactLabel(node: CiNode) {
-  if (node.icon === "ec2" || node.icon === "sg" || node.icon === "vpc" || node.icon === "nat" || node.icon === "elb") {
-    return node.short.length > 16 ? `${node.short.slice(0, 14)}…` : node.short;
-  }
-  return node.short;
-}
-
-export function blastRadius(id: string) {
-  const path = pathOf(id);
-  const related = NODES.filter((node) => path.nodes.has(node.id));
-  return {
-    services: related.length,
-    incidents: related.filter((node) => node.incident).length,
-    changes: related.filter((node) => node.pendingChange).length,
-    vulns: related.filter((node) => node.vuln).length,
-  };
+export function nodeKind(node: CiNode) {
+  if (node.t === "cloud" && node.label.startsWith("vpc-")) return "AWS VPC";
+  if (node.t === "cloud" && node.label.startsWith("arn:")) return "AWS Elastic Load Balancer";
+  if (node.id === "lp") return "Workstation components";
+  if (node.id === "iap") return "Application network hub";
+  if (node.id === "nat") return "AWS NAT gateway";
+  return NODE_KIND[node.t];
 }
 
 export function nodeHasStatus(node: CiNode, status: StatusKind) {
-  if (status === "incident") return Boolean(node.incident);
-  if (status === "pending") return Boolean(node.pendingChange);
-  if (status === "completed") return Boolean(node.completedChange);
-  return Boolean(node.vuln);
+  return Boolean(node.badges?.includes(status));
 }
 
-export function curve(from: { x: number; y: number }, to: { x: number; y: number }) {
-  const mx = (from.x + to.x) / 2;
-  const my = (from.y + to.y) / 2;
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const bend = Math.min(28, len * 0.18);
-  const ox = (-dy / len) * bend;
-  const oy = (dx / len) * bend;
-  return `M ${from.x} ${from.y} Q ${mx + ox} ${my + oy} ${to.x} ${to.y}`;
+export type LaidEdge = {
+  from: CiNode;
+  to: CiNode;
+  rel: RelType;
+  label?: string;
+  color: string;
+  index: number;
+  c1: { x: number; y: number };
+  c2: { x: number; y: number };
+  end: { x: number; y: number };
+  ang: number;
+  mid: { x: number; y: number };
+  d: string;
+};
+
+function cubicPoint(
+  t: number,
+  a: { x: number; y: number },
+  c1: { x: number; y: number },
+  c2: { x: number; y: number },
+  b: { x: number; y: number },
+) {
+  const u = 1 - t;
+  return {
+    x: u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x,
+    y: u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y,
+  };
 }
+
+export function layoutEdges(): LaidEdge[] {
+  return EDGES.map((edge, index) => {
+    const from = NODE_MAP[edge.from];
+    const to = NODE_MAP[edge.to];
+    const dx = to.x - from.x;
+    const pull = Math.max(70, 0.55 * Math.abs(dx));
+    const c1 = { x: from.x + pull, y: from.y };
+    const c2 = { x: to.x - pull, y: to.y };
+    let mx = to.x - c2.x;
+    let my = to.y - c2.y;
+    const len = Math.hypot(mx, my) || 1;
+    mx /= len;
+    my /= len;
+    const inset = (NODE_SIZE[to.t] || 24) + 7;
+    const end = { x: to.x - mx * inset, y: to.y - my * inset };
+    const ang = (180 * Math.atan2(end.y - c2.y, end.x - c2.x)) / Math.PI;
+    const mid = cubicPoint(0.5, from, c1, c2, end);
+    return {
+      from,
+      to,
+      rel: edge.rel,
+      label: edge.label,
+      color: REL_COLOR[edge.rel],
+      index,
+      c1,
+      c2,
+      end,
+      ang,
+      mid,
+      d: `M${from.x},${from.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${end.x},${end.y}`,
+    };
+  });
+}
+
+export const LAID_EDGES = layoutEdges();
+
+export function pointOnEdge(edge: LaidEdge, t: number) {
+  return cubicPoint(t, edge.from, edge.c1, edge.c2, edge.end);
+}
+
+export function edgeKey(edge: { from: string | CiNode; to: string | CiNode; rel: RelType }) {
+  const from = typeof edge.from === "string" ? edge.from : edge.from.id;
+  const to = typeof edge.to === "string" ? edge.to : edge.to.id;
+  return `${from}-${to}-${edge.rel}`;
+}
+
+export function neighborsOf(id: string) {
+  const upstream = EDGES.filter((edge) => edge.to === id).map((edge) => ({
+    node: NODE_MAP[edge.from],
+    rel: edge.rel,
+    label: edge.label,
+  }));
+  const downstream = EDGES.filter((edge) => edge.from === id).map((edge) => ({
+    node: NODE_MAP[edge.to],
+    rel: edge.rel,
+    label: edge.label,
+  }));
+  return { upstream, downstream };
+}
+
+export function relatedToFilter(
+  filter: { kind: "status"; id: StatusKind } | { kind: "rel"; id: RelType },
+): { nodes: Set<string>; edges: Set<string> } {
+  const nodes = new Set<string>();
+  const edges = new Set<string>();
+  if (filter.kind === "status") {
+    for (const node of NODES) {
+      if (nodeHasStatus(node, filter.id)) nodes.add(node.id);
+    }
+    for (const edge of EDGES) {
+      if (nodes.has(edge.from) || nodes.has(edge.to)) edges.add(edgeKey(edge));
+    }
+    return { nodes, edges };
+  }
+  for (const edge of EDGES) {
+    if (edge.rel === filter.id) {
+      edges.add(edgeKey(edge));
+      nodes.add(edge.from);
+      nodes.add(edge.to);
+    }
+  }
+  return { nodes, edges };
+}
+
+export const MAP_ARIA =
+  "Service map of Consumer Lending: 37 configuration items and 51 relationships, from the business service through its applications to SQL Server databases and two AWS EC2 environments. Status: 4 open incidents or alerts, 1 pending change, 1 completed change, 2 vulnerabilities.";
