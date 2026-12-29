@@ -40,6 +40,7 @@ export const PERSPECTIVES_URL = "https://virima.com/trusted-runtime-truth/perspe
 export const BLOGS_URL = "https://virima.com/blogs";
 export const WHITEPAPERS_URL = "https://virima.com/whitepapers";
 export const REVIEWS_URL = "https://virima.com/reviews";
+export const SUCCESS_STORIES_URL = "https://virima.com/success-stories";
 export const EVENTS_URL = "https://virima.com/events";
 export const WEBINARS_URL = "https://virima.com/webinars";
 export const VIDEOS_URL = "https://virima.com/virima-videos";
