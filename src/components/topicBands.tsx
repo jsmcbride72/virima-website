@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import type { PlatformTopic } from "../data/platform";
 import { cx } from "../lib/cx";
 import { VividMap } from "./VividMap";
-import { Glyph, type GlyphName } from "./Glyph";
+import { type GlyphName } from "./Glyph";
 import { IconBadge } from "./icons";
-import { StudioFrame, VISUALS } from "./visuals";
+import { HOME_LOOPS, StudioFrame, VISUALS, type VisualAsset } from "./visuals";
 
 type TopicSection = PlatformTopic["sections"][number];
 
@@ -21,7 +21,7 @@ const FINDS: { title: string; icon: GlyphName }[] = [
   { title: "Cloud resources", icon: "cloud" },
   { title: "Network & storage", icon: "network" },
   { title: "Databases & apps", icon: "database" },
-  { title: "OT/IoT & medical", icon: "cpu" },
+  { title: "OT and IoT", icon: "cpu" },
   { title: "Hardware & software attributes", icon: "layers" },
 ];
 
@@ -35,10 +35,10 @@ const PIPELINE: { title: string; icon: GlyphName }[] = [
 ];
 
 const LIFECYCLE: Record<string, { bar: string; pill: string; dot: string; icon: GlyphName }> = {
-  Active: { bar: "bg-[#15803D]", pill: "bg-[#E8F8EE] text-[#116B34]", dot: "bg-[#15803D]", icon: "badge" },
-  Drifted: { bar: "bg-[#D97706]", pill: "bg-[#FEF3C7] text-[#92400E]", dot: "bg-[#D97706]", icon: "activity" },
-  Aged: { bar: "bg-[#64748B]", pill: "bg-[#F1F5F9] text-[#334155]", dot: "bg-[#64748B]", icon: "archive" },
-  Decommissioned: { bar: "bg-[#24384C]", pill: "bg-[#EEF2F6] text-[#24384C]", dot: "bg-[#3E5166]", icon: "shield" },
+  Active: { bar: "bg-pine", pill: "bg-pine-soft text-pine-dark", dot: "bg-pine", icon: "badge" },
+  Drifted: { bar: "bg-[#D97706]", pill: "lifecycle-drifted", dot: "bg-[#D97706]", icon: "activity" },
+  Aged: { bar: "bg-[#64748B]", pill: "lifecycle-aged", dot: "bg-[#64748B]", icon: "archive" },
+  Decommissioned: { bar: "bg-ink-700", pill: "lifecycle-retired", dot: "bg-ink-500", icon: "shield" },
 };
 
 type Layout =
@@ -49,7 +49,7 @@ type Layout =
   | { kind: "citation" }
   | { kind: "scenarios" }
   | { kind: "steps"; aside: "map" | "runtime" }
-  | { kind: "split"; visual: keyof typeof VISUALS; badge: string }
+  | { kind: "split"; visual: VisualAsset | (typeof HOME_LOOPS)[keyof typeof HOME_LOOPS]; badge: string }
   | { kind: "grid"; columns: 2 | 3 };
 
 function layoutFor(title: string): Layout {
@@ -71,11 +71,11 @@ function layoutFor(title: string): Layout {
     case "How the stack is ordered":
       return { kind: "steps", aside: "runtime" };
     case "Reconciliation and the Work-from-Anywhere agent":
-      return { kind: "split", visual: "runtime", badge: "Authority rules" };
+      return { kind: "split", visual: VISUALS.runtime, badge: "Authority rules" };
     case "What the module contains":
-      return { kind: "split", visual: "integrations", badge: "Optional module" };
+      return { kind: "split", visual: VISUALS.integrations, badge: "Optional module" };
     case "What the portal is for":
-      return { kind: "split", visual: "integrations", badge: "Multi-tenant" };
+      return { kind: "split", visual: HOME_LOOPS.stack, badge: "Multi-tenant" };
     case "Six views":
     case "Overlays":
       return { kind: "grid", columns: 3 };
@@ -224,7 +224,7 @@ export function TopicBand({ section }: { section: TopicSection }) {
             ))}
           </ul>
           <div className="flex min-w-0 flex-col">
-            <StudioFrame {...VISUALS.discovery} badge="What discovery sees" fill className="w-full flex-1" />
+            <StudioFrame {...HOME_LOOPS.teams} badge="What discovery sees" fill className="w-full flex-1" />
           </div>
         </div>
       </>
@@ -276,7 +276,7 @@ export function TopicBand({ section }: { section: TopicSection }) {
                     <span className="font-mono text-sm font-semibold text-ink-700">{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <div className="mt-4">
-                    <Glyph name={state.tone.icon} className="h-6 w-6 text-ink-950" />
+                    <IconWell name={state.tone.icon} tone="ink" />
                   </div>
                   {state.detail ? <p className="mt-3 text-base leading-relaxed text-pretty text-ink-700">{state.detail}</p> : null}
                 </div>
@@ -340,7 +340,7 @@ export function TopicBand({ section }: { section: TopicSection }) {
   }
 
   if (layout.kind === "split") {
-    const visual = VISUALS[layout.visual];
+    const visual = layout.visual;
     return (
       <div className="grid items-stretch gap-6 xl:grid-cols-2">
         <div className="min-w-0">
@@ -375,7 +375,7 @@ function CitationBand({ title, point }: { title: string; point: string }) {
         <div className="grid lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
           <div className="flex flex-col justify-center bg-[#07111F] px-6 py-8 text-white">
             <p className="font-mono text-sm font-semibold uppercase tracking-[0.14em] text-[#10B981]">Cited figure</p>
-            {figure ? <p className="mt-3 text-6xl font-semibold tracking-tight">{figure}</p> : <Glyph name="badge" className="mt-3 h-10 w-10 text-[#10B981]" />}
+            {figure ? <p className="mt-3 text-6xl font-semibold tracking-tight">{figure}</p> : <IconBadge name="badge-check" variant="emerald" size="lg" className="mt-3" />}
             {source ? <p className="mt-4 text-base leading-relaxed text-[#E6E7E9]">{source}.</p> : null}
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8">

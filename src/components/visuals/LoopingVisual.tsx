@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useMedia } from "../../lib/useMedia";
 import { cx } from "../../lib/cx";
 
@@ -21,7 +22,25 @@ export function LoopingVisual({
   className?: string;
 }) {
   const reduceMotion = useMedia("(prefers-reduced-motion: reduce)");
+  const videoRef = useRef<HTMLVideoElement>(null);
   const mediaClass = cx("absolute inset-0 h-full w-full object-cover object-center", className);
+
+  useEffect(() => {
+    const node = videoRef.current;
+    if (!node || reduceMotion || !video) return;
+    node.muted = true;
+    const tryPlay = () => {
+      const play = node.play();
+      if (play) play.catch(() => undefined);
+    };
+    tryPlay();
+    node.addEventListener("loadeddata", tryPlay);
+    node.addEventListener("canplay", tryPlay);
+    return () => {
+      node.removeEventListener("loadeddata", tryPlay);
+      node.removeEventListener("canplay", tryPlay);
+    };
+  }, [reduceMotion, video]);
 
   if (reduceMotion || !video) {
     return (
@@ -40,11 +59,12 @@ export function LoopingVisual({
 
   return (
     <video
+      ref={videoRef}
       autoPlay
       loop
       muted
       playsInline
-      preload="metadata"
+      preload={priority ? "auto" : "metadata"}
       poster={src}
       width={width}
       height={height}

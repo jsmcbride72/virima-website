@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { VIVID_URL } from "../data/live";
 import { SiteLink } from "./SiteLink";
 import { ArrowUpRight, choiceChipClass, TapHint } from "./affordance";
 import { CheckIcon } from "./Icons";
@@ -236,7 +235,7 @@ function BlastCard({ node, className }: { node: MapNode; className?: string }) {
         </li>
       </ul>
       <SiteLink
-        href={VIVID_URL}
+        to="/platform/vivid"
         onClick={(event) => event.stopPropagation()}
         className="mt-2 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-mint hover:text-white"
       >

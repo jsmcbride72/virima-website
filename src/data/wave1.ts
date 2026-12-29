@@ -1,5 +1,5 @@
 import type { IconName } from "../components/icons";
-import { DEMO_URL, DISCOVER_AUTHORITY_URL, DISCOVERY_URL, CMDB_URL, EMA_REPORT_URL, GOVERN_ACTION_URL, ITAM_URL, ITOM_URL, MATURITY_URL, TRIAL_URL, UNDERSTAND_CONTEXT_URL, VIVID_URL } from "./live";
+import { DEMO_URL, DISCOVER_AUTHORITY_URL, EMA_REPORT_URL, GOVERN_ACTION_URL, MATURITY_URL, TRIAL_URL, UNDERSTAND_CONTEXT_URL } from "./live";
 
 export const ANNOUNCEMENTS = [
   {
@@ -85,7 +85,7 @@ export const CAPABILITIES: {
     icon: "vivid",
     body: "Dependency maps that stay current as infrastructure changes. Impact path tracing, blast-radius visibility, and change risk context — so you know what could break before it does.",
     cta: "Explore ViVID™",
-    href: VIVID_URL,
+    to: "/platform/vivid",
   },
   {
     title: "IT Discovery",
@@ -93,7 +93,7 @@ export const CAPABILITIES: {
     icon: "radar",
     body: "Agent and agentless multi-protocol discovery across on-prem, cloud, and hybrid estates. Attribute-level authority with full source traceability and conflict resolution.",
     cta: "Explore IT Discovery",
-    href: DISCOVERY_URL,
+    to: "/platform/discovery",
   },
   {
     title: "Automated CMDB",
@@ -101,7 +101,7 @@ export const CAPABILITIES: {
     icon: "database",
     body: "Live, reconciled configuration records populated from authoritative multi-source discovery. CMDB health scoring and CI lifecycle tracking from deploy through decommission.",
     cta: "Explore CMDB",
-    href: CMDB_URL,
+    to: "/platform/cmdb",
   },
   {
     title: "ITAM",
@@ -109,7 +109,7 @@ export const CAPABILITIES: {
     icon: "boxes",
     body: "Hardware and software lifecycle tracking with license compliance, end-of-service alerts, and asset financial visibility. The authoritative asset record AI agents need to govern licenses safely.",
     cta: "Explore ITAM",
-    href: ITAM_URL,
+    to: "/platform/itam",
   },
   {
     title: "ITOM",
@@ -117,7 +117,7 @@ export const CAPABILITIES: {
     icon: "activity",
     body: "Streamline service delivery, change management, and problem management with contextualized visibility across your IT environment.",
     cta: "Explore ITOM",
-    href: ITOM_URL,
+    to: "/platform/itom",
   },
   {
     title: "Integrations & Connectors",
