@@ -2360,3 +2360,197 @@ body {
     animation: none !important;
   }
 }
+
+.customer-marquee-window {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  height: 18.5rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.customer-marquee-window:focus-visible {
+  outline: 2px solid #07111f;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .customer-marquee-window {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: 18.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .customer-marquee-window {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 20.5rem;
+  }
+}
+
+.customer-marquee-window::before,
+.customer-marquee-window::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 3.25rem;
+  pointer-events: none;
+}
+
+.customer-marquee-window::before {
+  top: 0;
+  background: linear-gradient(to bottom, #ffffff 8%, rgba(255, 255, 255, 0));
+}
+
+.customer-marquee-window::after {
+  bottom: 0;
+  background: linear-gradient(to top, #ffffff 8%, rgba(255, 255, 255, 0));
+}
+
+.customer-marquee-col {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.customer-marquee-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation-name: customer-marquee-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.customer-marquee-track.is-reverse {
+  animation-name: customer-marquee-down;
+}
+
+.customer-marquee-window:hover .customer-marquee-track,
+.customer-marquee-window:focus-within .customer-marquee-track,
+.customer-marquee-window.is-paused .customer-marquee-track {
+  animation-play-state: paused;
+}
+
+.customer-marquee-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0 0 0.65rem;
+  list-style: none;
+}
+
+.customer-marquee-item {
+  display: flex;
+  height: 4.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #e2e8ef;
+  border-radius: 0.9rem;
+  background: #ffffff;
+}
+
+.customer-marquee-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.2) brightness(0.52);
+  opacity: 1;
+  transition: filter 180ms ease, opacity 180ms ease;
+}
+
+.customer-marquee-item:hover .customer-marquee-logo,
+.customer-marquee-item:focus-within .customer-marquee-logo {
+  filter: none;
+  opacity: 1;
+}
+
+.customer-marquee-static {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .customer-marquee-static {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .customer-marquee-static {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@keyframes customer-marquee-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes customer-marquee-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dark .customer-marquee-window::before {
+  background: linear-gradient(to bottom, #0d1b2a 8%, rgba(13, 27, 42, 0));
+}
+
+.dark .customer-marquee-window::after {
+  background: linear-gradient(to top, #0d1b2a 8%, rgba(13, 27, 42, 0));
+}
+
+.dark .customer-marquee-item {
+  border-color: rgba(148, 198, 228, 0.2);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.dark .customer-marquee-logo {
+  filter: grayscale(1) contrast(1.2) brightness(0.52);
+  opacity: 1;
+}
+
+.dark .customer-marquee-item:hover .customer-marquee-logo,
+.dark .customer-marquee-item:focus-within .customer-marquee-logo {
+  filter: none;
+  opacity: 1;
+}
+
+.dark .customer-marquee-toggle {
+  border-color: rgba(148, 198, 228, 0.28);
+  background: #10243a;
+  color: #e7eef6;
+}
+
+.dark .customer-marquee-window:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-marquee-track {
+    animation: none !important;
+  }
+
+  .customer-marquee-logo {
+    transition: none;
+  }
+}

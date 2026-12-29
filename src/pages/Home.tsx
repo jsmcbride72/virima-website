@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { SiteLink } from "../components/SiteLink";
 import { ClosingCta, RichFaq, StackStrip, Testimonials } from "../components/siteBlocks";
+import { CustomerLogoMarquee } from "../components/CustomerLogoMarquee";
 import { HeroCarousel } from "../components/HeroCarousel";
 import { LoopingVisual } from "../components/visuals/LoopingVisual";
 import { MttrHeroVideo } from "../components/visuals/MttrHeroVideo";
@@ -47,6 +48,8 @@ export function Home() {
           <HeroCarousel />
         </div>
       </section>
+
+      <CustomerLogoMarquee />
 
       <StackStrip />
 
