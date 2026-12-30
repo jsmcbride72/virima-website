@@ -2356,9 +2356,93 @@ body {
   .vivid-pr,
   .vivid-draw,
   .vivid-fade,
-  .vivid-node-in {
+  .vivid-node-in,
+  .vivid-platform-pulse,
+  .vivid-platform-reveal {
     animation: none !important;
   }
+}
+
+.vivid-platform-shell {
+  background: #fff;
+  color: #0a0a0a;
+  border-radius: 16px;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  scroll-margin-top: calc(var(--site-header, 4.5rem) + 0.75rem);
+}
+
+.vivid-platform-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.vivid-platform-stage {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  aspect-ratio: 2565 / 1283;
+}
+
+.vivid-platform-svg,
+.vivid-platform-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.vivid-platform-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vivid-platform-reveal {
+  animation: vivid-platform-reveal 1.1s ease-out both;
+}
+
+@keyframes vivid-platform-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.vivid-platform-pulse {
+  animation: vivid-platform-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes vivid-platform-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.product-shot {
+  cursor: zoom-in;
+}
+
+.dark .vivid-platform-shell,
+.dark .vivid-platform-stage,
+.dark .vivid-platform-svg,
+.dark .vivid-platform-img,
+.dark .product-shot {
+  background: #fff;
+  color: #0a0a0a;
 }
 
 .customer-marquee-window {
