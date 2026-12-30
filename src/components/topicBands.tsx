@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import type { PlatformTopic } from "../data/platform";
 import { cx } from "../lib/cx";
-import { VividMap } from "./VividMap";
 import { type GlyphName } from "./Glyph";
 import { IconBadge } from "./icons";
-import { HOME_LOOPS, StudioFrame, VISUALS, type VisualAsset } from "./visuals";
+import { ProductShot } from "./ProductShot";
+import { HOME_LOOPS, VISUALS, type VisualAsset } from "./visuals";
 
 type TopicSection = PlatformTopic["sections"][number];
 
@@ -173,8 +173,26 @@ function StepCards({ points }: { points: readonly string[] }) {
 }
 
 function AsideVisual({ aside }: { aside: "map" | "runtime" }) {
-  if (aside === "map") return <VividMap density="compact" className="xl:sticky xl:top-24" />;
-  return <StudioFrame {...VISUALS.runtime} badge="Discovery, then the record" fill className="w-full flex-1" />;
+  if (aside === "map") {
+    return (
+      <ProductShot
+        src="/images/platform/vivid-unique-map.png"
+        alt="ViVID map of Lending, Consumer Lending, LaserPro, eps-d02, SQL11, and related servers."
+        width={2554}
+        height={1283}
+        className="xl:sticky xl:top-24"
+      />
+    );
+  }
+  return (
+    <ProductShot
+      src="/images/platform/itom-cmdb.png"
+      alt="Virima automated CMDB diagram."
+      width={2100}
+      height={1200}
+      className="w-full"
+    />
+  );
 }
 
 export function TopicBand({ section }: { section: TopicSection }) {
@@ -224,7 +242,13 @@ export function TopicBand({ section }: { section: TopicSection }) {
             ))}
           </ul>
           <div className="flex min-w-0 flex-col">
-            <StudioFrame {...HOME_LOOPS.teams} badge="What discovery sees" fill className="w-full flex-1" />
+            <ProductShot
+              src="/images/platform/discovery-architecture.png"
+              alt="Virima Discovery architecture diagram."
+              width={952}
+              height={630}
+              className="w-full"
+            />
           </div>
         </div>
       </>
@@ -340,7 +364,12 @@ export function TopicBand({ section }: { section: TopicSection }) {
   }
 
   if (layout.kind === "split") {
-    const visual = layout.visual;
+    const shot =
+      section.title === "What the module contains"
+        ? { src: "/images/platform/itsm-incident.png", alt: "Virima ITSM incident management screen.", width: 1256, height: 656 }
+        : section.title === "What the portal is for"
+          ? { src: "/images/platform/msp-portal.png", alt: "Virima MSP customer portal.", width: 1256, height: 656 }
+          : { src: "/images/platform/discovery-architecture.png", alt: "Virima Discovery architecture diagram.", width: 952, height: 630 };
     return (
       <div className="grid items-stretch gap-6 xl:grid-cols-2">
         <div className="min-w-0">
@@ -348,7 +377,7 @@ export function TopicBand({ section }: { section: TopicSection }) {
           <PointCards points={points} className="mt-6" />
         </div>
         <div className="flex min-w-0 flex-col">
-          <StudioFrame {...visual} badge={layout.badge} fill className="w-full flex-1" />
+          <ProductShot {...shot} className="w-full" />
         </div>
       </div>
     );

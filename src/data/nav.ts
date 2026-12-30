@@ -44,6 +44,7 @@ export type NavLink = {
   to?: string;
   href?: string;
   icon?: IconName;
+  dividerBefore?: boolean;
 };
 
 export type NavItem = {
@@ -68,6 +69,7 @@ export const NAV: NavItem[] = [
       { label: "ITAM", to: "/platform/itam", note: "Licenses, warranty, contracts", icon: "boxes" },
       { label: "ITOM", to: "/platform/itom", note: "Change, incidents, operations", icon: "activity" },
       { label: "Cybersecurity (CAASM)", to: "/platform/security", note: "NIST NVD on the service", icon: "shield" },
+      { label: "ITSM module", to: "/platform/itsm", note: "Optional add-on", icon: "ticket", dividerBefore: true },
     ],
   },
   {
@@ -83,6 +85,7 @@ export const NAV: NavItem[] = [
       { label: "Manage Cloud Environments", href: CLOUD_URL, icon: "cloud" },
       { label: "Stay Audit-Ready", href: AUDIT_URL, icon: "audit" },
       { label: "Manage Configurations", href: CONFIG_URL, icon: "settings" },
+      { label: "MSP operations", to: "/platform/msp", note: "Multi-tenant client operations", icon: "building" },
     ],
   },
   { label: "Integrations", to: "/integrations/all-integrations", icon: "cable" },

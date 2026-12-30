@@ -289,6 +289,7 @@ function MobileGroup({
         <ul id={panelId} className="nav-panel mb-2 space-y-0.5">
           {item.children?.map((child) => (
             <li key={navKey(child)}>
+              {child.dividerBefore ? <div className="my-1 border-t border-line" role="separator" /> : null}
               <SiteLink
                 to={child.to}
                 href={child.href}
@@ -360,10 +361,11 @@ function DesktopItem({
       </button>
       {open ? (
         <div className={cx("absolute top-full z-50 pt-2", align === "right" ? "right-0" : "left-0")}>
-          <div className="nav-panel w-80 rounded-2xl border border-line bg-white p-1.5 shadow-card">
+          <div className="nav-panel nav-panel-desktop w-80 rounded-2xl border border-line bg-white p-1.5 shadow-card">
             {item.children.map((child) => (
+              <div key={navKey(child)}>
+                {child.dividerBefore ? <div className="my-1 border-t border-line" role="separator" /> : null}
               <SiteLink
-                key={navKey(child)}
                 to={child.to}
                 href={child.href}
                 className="nav-drop flex items-center justify-between gap-2 rounded-xl px-3 py-2 hover:bg-paper"
@@ -378,6 +380,7 @@ function DesktopItem({
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-ink-500" />
               </SiteLink>
+              </div>
             ))}
           </div>
         </div>

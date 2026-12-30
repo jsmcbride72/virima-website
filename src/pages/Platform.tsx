@@ -7,7 +7,9 @@ import { Section, SectionHeading } from "../components/Section";
 import { Seo } from "../components/Seo";
 import { SiteLink } from "../components/SiteLink";
 import { ClosingCta } from "../components/siteBlocks";
-import { CmdbHealthVisual, DiscoveryPipelineVisual, StudioFrame, VISUALS, VividSixViewsVisual } from "../components/visuals";
+import { ProductShot } from "../components/ProductShot";
+import { VividServiceMap } from "../components/VividServiceMap";
+import { CmdbHealthVisual } from "../components/visuals";
 
 const HUB_MODULES = PLATFORM_TOPICS.filter((topic) => topic.slug !== "itsm");
 
@@ -43,7 +45,14 @@ export function Platform() {
               </Link>
             </div>
           </div>
-          <StudioFrame {...VISUALS.runtime} priority badge="Discovery · CMDB · ViVID" fill className="min-h-64 lg:min-h-[22rem]" />
+          <ProductShot
+            src="/images/platform/discovery-architecture.png"
+            alt="Virima Discovery architecture: agents, cloud, Discovery App, and discovered infrastructure."
+            width={952}
+            height={630}
+            priority
+            className="min-h-64"
+          />
         </div>
       </header>
 
@@ -83,9 +92,13 @@ export function Platform() {
           title="Three sources. One normalized CI."
           lede="Agentless probes, AWS and Azure APIs, and the Work-from-Anywhere agent. Select a source to see the attributes it just wrote onto the CI."
         />
-        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
-          <StudioFrame {...VISUALS.discovery} badge="3 sources" fill className="min-h-64" />
-          <DiscoveryPipelineVisual />
+        <div className="mt-8">
+          <ProductShot
+            src="/images/platform/discovery-architecture.png"
+            alt="Virima Discovery architecture diagram."
+            width={952}
+            height={630}
+          />
         </div>
         <Link to="/platform/discovery" className="btn-line mt-6">
           Explore IT Discovery
@@ -114,9 +127,8 @@ export function Platform() {
           title="Six views of one model."
           lede="Infrastructure, application, business service, blast radius, NIST NVD, and incidents. The estate does not change. The overlay does."
         />
-        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
-          <StudioFrame {...VISUALS.vivid} badge="Blast radius" fill className="min-h-64" />
-          <VividSixViewsVisual />
+        <div className="mt-8">
+          <VividServiceMap />
         </div>
         <Link to="/platform/vivid" className="btn-line mt-6">
           Explore ViVID™
@@ -126,7 +138,13 @@ export function Platform() {
 
       <Section id="security" className="bg-paper">
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <StudioFrame {...VISUALS.security} badge="NIST NVD" fill className="min-h-64" />
+          <ProductShot
+            src="/images/platform/security-vivid-map.png"
+            alt="ViVID Service mapping product screen."
+            width={784}
+            height={457}
+            className="min-h-64"
+          />
           <div className="flex min-w-0 flex-col justify-center">
             <div className="flex items-center gap-3">
               <IconBadge name="shield" variant="emerald" size="md" />
@@ -172,7 +190,7 @@ export function Platform() {
             </span>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight">ITSM module</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-700">
-              Optional. The default is still to feed the ITSM you already run.
+              Optional. Virima works with the ITSM you already run.
             </p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pine">
               Read it
