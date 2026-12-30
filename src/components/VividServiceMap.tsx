@@ -70,7 +70,7 @@ function MapLightbox({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#07111F]/55 p-3 sm:p-6">
       <button type="button" className="absolute inset-0" aria-label="Close enlarged service map" onClick={onClose} />
-      <div className="vivid-platform-shell vivid-keep-light relative z-10 max-h-[92vh] w-full max-w-[96rem] overflow-auto">
+      <div className="vivid-platform-shell vivid-platform-lightbox vivid-keep-light relative z-10 max-h-[92vh] w-full max-w-[96rem] overflow-auto">
         <div className="flex items-center justify-between border-b border-[#E5E5E5] px-4 py-2">
           <p className="text-sm font-semibold text-[#0A0A0A]">ViVID™ service map</p>
           <button type="button" className="vivid-expand-btn" onClick={onClose}>

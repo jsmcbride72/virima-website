@@ -70,7 +70,7 @@ function ShotLightbox({
             Close
           </button>
         </div>
-        <img src={src} alt={alt} width={width} height={height} className="h-auto w-full object-contain" />
+        <img src={src} alt={alt} width={width} height={height} className="product-shot-enlarged h-auto object-contain" />
       </div>
     </div>
   );
