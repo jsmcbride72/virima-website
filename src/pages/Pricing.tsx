@@ -106,9 +106,9 @@ export function Pricing() {
             <h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-ink-500">Key features</h3>
             <ul className="mt-2">
               {PRO_FEATURES.map((feature) => (
-                <li key={feature.text} className="flex items-center gap-1 text-base">
-                  <CheckIcon className="rise-mark h-4 w-4 shrink-0 text-pine" />
-                  <span>{feature.text}</span>
+                <li key={feature.text} className="flex items-center gap-1 text-base max-lg:items-start max-lg:gap-2 max-lg:py-1">
+                  <CheckIcon className="rise-mark h-4 w-4 shrink-0 text-pine max-lg:mt-0.5" />
+                  <span className="max-lg:min-w-0">{feature.text}</span>
                   {feature.tip ? <InfoTip label={feature.text} text={feature.tip} /> : null}
                 </li>
               ))}
@@ -131,11 +131,11 @@ export function Pricing() {
             <h3 className="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-ink-500">Key features</h3>
             <ul className="mt-2">
               {ENTERPRISE_FEATURES.map((feature) => (
-                <li key={feature.text} className="flex items-center gap-1 text-base">
-                  <CheckIcon className="rise-mark h-4 w-4 shrink-0 text-pine" />
-                  <span>{feature.text}</span>
+                <li key={feature.text} className="flex items-center gap-1 text-base max-lg:items-start max-lg:gap-2 max-lg:py-1">
+                  <CheckIcon className="rise-mark h-4 w-4 shrink-0 text-pine max-lg:mt-0.5" />
+                  <span className="max-lg:min-w-0">{feature.text}</span>
                   {feature.addon ? (
-                    <span className="rounded-full bg-paper px-2 py-0.5 text-sm font-semibold text-ink-700">Add-on</span>
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-paper px-2 py-0.5 text-sm font-semibold text-ink-700">Add-on</span>
                   ) : null}
                   {feature.tip ? <InfoTip label={feature.text} text={feature.tip} align="end" /> : null}
                 </li>
@@ -147,7 +147,7 @@ export function Pricing() {
 
       <Section id="comparison" reveal className="bg-white">
         <SectionHeading kicker="Comparison" title="Full Feature-by-Feature Comparison" />
-        <div className="mt-6 flex w-full max-w-full gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Comparison categories">
+        <div className="mt-6 flex w-full max-w-full gap-2 overflow-x-auto pb-1 max-lg:flex-wrap max-lg:overflow-x-visible" role="tablist" aria-label="Comparison categories">
           {COMPARISON_TABS.map((item) => (
             <ChoiceChip
               key={item}
@@ -220,20 +220,26 @@ export function Pricing() {
           {groups.map((group) => (
             <article key={group.id} className="card rise-card p-4">
               <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-pine">{group.label}</h3>
-              <ul className="mt-2 divide-y divide-line">
+              <ul className="mt-3 space-y-3">
                 {group.rows.map((row) => (
-                  <li key={row.feature} className="py-2">
-                    <p className="text-base font-semibold">
+                  <li key={row.feature} className="rounded-xl border border-line p-3">
+                    <p className="text-base font-semibold leading-snug">
                       <FeatureLabel row={row} />
                     </p>
-                    <p className="mt-1 text-base">
-                      <span className="text-ink-700">Business Pro · </span>
-                      <PlanCell value={row.pro} tip={row.proTip} label={`${row.feature} on Business Pro`} />
-                    </p>
-                    <p className="text-base">
-                      <span className="text-ink-700">Enterprise · </span>
-                      <PlanCell value={row.enterprise} tip={row.enterpriseTip} label={`${row.feature} on Enterprise`} />
-                    </p>
+                    <dl className="mt-2 grid grid-cols-2 gap-2">
+                      <div className="min-w-0 rounded-lg bg-paper px-2.5 py-2">
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-ink-500">Business Pro</dt>
+                        <dd className="mt-1 text-base font-semibold leading-snug">
+                          <PlanCell value={row.pro} tip={row.proTip} label={`${row.feature} on Business Pro`} />
+                        </dd>
+                      </div>
+                      <div className="min-w-0 rounded-lg bg-paper px-2.5 py-2">
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-ink-500">Enterprise</dt>
+                        <dd className="mt-1 text-base font-semibold leading-snug">
+                          <PlanCell value={row.enterprise} tip={row.enterpriseTip} label={`${row.feature} on Enterprise`} />
+                        </dd>
+                      </div>
+                    </dl>
                   </li>
                 ))}
               </ul>

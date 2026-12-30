@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { BUSINESS_PRO_URL } from "../data/live";
 import { cx } from "../lib/cx";
 import { SiteLink } from "./SiteLink";
@@ -6,27 +6,30 @@ import { ConsumerLendingMap } from "./ConsumerLendingMap";
 import { VirimaIcon } from "./icons";
 
 const SLIDES = [
-  { id: "hero-slide-map", label: "Show the ViVID service map" },
-  { id: "hero-slide-promo", label: "Show the Business Pro edition" },
+  { id: "hero-slide-map", label: "Show the ViVID service map", name: "ViVID service map" },
+  { id: "hero-slide-promo", label: "Show the Business Pro edition", name: "Business Pro holiday edition" },
 ] as const;
 
 const SWIPE_DISTANCE = 48;
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
   const [mapExpanded, setMapExpanded] = useState(false);
 
   function handleMapExpanded(next: boolean) {
     setMapExpanded(next);
     if (next) {
       setIndex(0);
-      setPaused(true);
+      setHoverPaused(true);
     }
   }
   const [reduceMotion, setReduceMotion] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const paused = userPaused || hoverPaused || reduceMotion;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -44,8 +47,34 @@ export function HeroCarousel() {
     return () => window.clearInterval(timer);
   }, [paused, reduceMotion, mapExpanded]);
 
-  function step(direction: -1 | 1) {
-    setIndex((current) => (current + direction + SLIDES.length) % SLIDES.length);
+  function step(direction: -1 | 1, focusTab = false) {
+    setIndex((current) => {
+      const next = (current + direction + SLIDES.length) % SLIDES.length;
+      if (focusTab) requestAnimationFrame(() => tabRefs.current[next]?.focus());
+      return next;
+    });
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const target = event.target as HTMLElement;
+    if (target.closest("[data-hero-slide]")) return;
+    const fromTab = target.getAttribute("role") === "tab";
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      step(1, fromTab);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      step(-1, fromTab);
+    } else if (fromTab && event.key === "Home") {
+      event.preventDefault();
+      setIndex(0);
+      requestAnimationFrame(() => tabRefs.current[0]?.focus());
+    } else if (fromTab && event.key === "End") {
+      event.preventDefault();
+      const last = SLIDES.length - 1;
+      setIndex(last);
+      requestAnimationFrame(() => tabRefs.current[last]?.focus());
+    }
   }
 
   function onTouchStart(event: TouchEvent<HTMLDivElement>) {
@@ -53,7 +82,7 @@ export function HeroCarousel() {
     const touch = event.changedTouches[0];
     if (!touch) return;
     swipe.current = { x: touch.clientX, y: touch.clientY };
-    setPaused(true);
+    setHoverPaused(true);
   }
 
   function onTouchEnd(event: TouchEvent<HTMLDivElement>) {
@@ -73,21 +102,23 @@ export function HeroCarousel() {
     }
     const root = regionRef.current;
     const active = document.activeElement;
-    if (!root || !active || !root.contains(active)) setPaused(false);
+    if (!root || !active || !root.contains(active)) setHoverPaused(false);
   }
 
   return (
     <div
       ref={regionRef}
       className="flex h-full min-w-0 flex-col"
-      onMouseEnter={() => setPaused(true)}
+      onMouseEnter={() => setHoverPaused(true)}
       onMouseLeave={() => {
-        if (!mapExpanded) setPaused(false);
+        if (!mapExpanded) setHoverPaused(false);
       }}
-      onFocus={() => setPaused(true)}
+      onFocus={() => setHoverPaused(true)}
       onBlur={(event) => {
-        if (!regionRef.current?.contains(event.relatedTarget as Node | null)) setPaused(false);
+        if (mapExpanded) return;
+        if (!regionRef.current?.contains(event.relatedTarget as Node | null)) setHoverPaused(false);
       }}
+      onKeyDown={onKeyDown}
     >
       <div
         className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl shadow-[0_18px_44px_rgba(7,17,31,0.1)]"
@@ -98,41 +129,58 @@ export function HeroCarousel() {
         onTouchEnd={onTouchEnd}
         onTouchCancel={() => {
           swipe.current = null;
+          if (mapExpanded) return;
           const root = regionRef.current;
           const active = document.activeElement;
-          if (!root || !active || !root.contains(active)) setPaused(false);
+          if (!root || !active || !root.contains(active)) setHoverPaused(false);
         }}
       >
         <div className="hero-track h-full" style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}>
           <div
             id={SLIDES[0].id}
-            className="flex min-w-0 flex-[0_0_100%] flex-col"
-            aria-hidden={index === 0 ? undefined : true}
+            data-hero-slide
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`1 of ${SLIDES.length}: ${SLIDES[0].name}`}
+            className="hero-slide flex min-w-0 flex-[0_0_100%] flex-col"
+            aria-hidden={index !== 0}
             {...(index === 0 ? {} : { inert: "" })}
           >
             <ConsumerLendingMap className="h-full min-h-full flex-1" onExpandedChange={handleMapExpanded} />
           </div>
           <div
             id={SLIDES[1].id}
-            className="flex min-w-0 flex-[0_0_100%] flex-col"
-            aria-hidden={index === 1 ? undefined : true}
+            data-hero-slide
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`2 of ${SLIDES.length}: ${SLIDES[1].name}`}
+            className="hero-slide flex min-w-0 flex-[0_0_100%] flex-col"
+            aria-hidden={index !== 1}
             {...(index === 1 ? {} : { inert: "" })}
           >
             <HolidayCard />
           </div>
         </div>
       </div>
-      <div className="mt-3 flex items-center justify-center gap-1" role="tablist" aria-label="Hero slides">
+      <div className="relative mt-3 flex items-center justify-center gap-1">
+        <button type="button" className="hero-nav" aria-label="Previous highlight" onClick={() => step(-1)}>
+          <CarouselChevron direction="left" />
+        </button>
+        <div className="flex items-center justify-center gap-1" role="tablist" aria-label="Hero slides">
         {SLIDES.map((slide, slideIndex) => {
           const selected = index === slideIndex;
           return (
             <button
               key={slide.id}
+              ref={(node) => {
+                tabRefs.current[slideIndex] = node;
+              }}
               type="button"
               role="tab"
               aria-selected={selected}
               aria-controls={slide.id}
               aria-label={slide.label}
+              tabIndex={selected ? 0 : -1}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full"
               onClick={() => setIndex(slideIndex)}
             >
@@ -146,8 +194,53 @@ export function HeroCarousel() {
             </button>
           );
         })}
+        </div>
+        <button type="button" className="hero-nav" aria-label="Next highlight" onClick={() => step(1)}>
+          <CarouselChevron direction="right" />
+        </button>
+        <button
+          type="button"
+          className="hero-nav"
+          aria-pressed={reduceMotion || userPaused}
+          disabled={reduceMotion}
+          aria-label={reduceMotion || userPaused ? "Play automatic highlights" : "Pause automatic highlights"}
+          onClick={() => setUserPaused((value) => !value)}
+        >
+          {reduceMotion || userPaused ? <PlayIcon /> : <PauseIcon />}
+        </button>
       </div>
     </div>
+  );
+}
+
+function CarouselChevron({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+      <path
+        d={direction === "left" ? "M12.5 4.5 7 10l5.5 5.5" : "M7.5 4.5 13 10l-5.5 5.5"}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+      <path d="M7 5.5v9M13 5.5v9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+      <path d="M7.5 5.2v9.6L15 10 7.5 5.2Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -156,22 +249,20 @@ function HolidayCard() {
     <article className="promo-card relative flex h-full min-h-full flex-1 flex-col overflow-hidden rounded-2xl border border-[#A7F3D0] bg-[radial-gradient(88%_62%_at_100%_0%,rgba(134,239,172,0.55)_0%,rgba(34,197,94,0.16)_34%,transparent_64%),linear-gradient(168deg,#fbfffc_0%,#e6f8ee_40%,#f7fdf9_72%,#eef8f2_100%)] pb-5 pl-5 pr-10 pt-9 shadow-[0_22px_48px_rgba(6,78,59,0.12),0_2px_8px_rgba(7,17,31,0.05)] sm:pb-7 sm:pl-7 sm:pr-11 sm:pt-11">
       <div aria-hidden="true" className="promo-inset pointer-events-none absolute inset-0 rounded-[inherit]" />
       <WrapRibbons />
-      <div
-        className="pointer-events-none absolute right-3 top-2 z-[2] w-[12rem] sm:right-3 sm:top-1.5 sm:w-[15rem] lg:right-5 lg:top-6 lg:w-[16.25rem]"
-        aria-hidden="true"
-      >
+      <div className="pointer-events-none absolute right-3 top-2 z-[2] w-[12rem] sm:right-3 sm:top-1.5 sm:w-[15rem] lg:right-5 lg:top-6 lg:w-[16.25rem]">
         <div className="bow-frame relative origin-[62%_26%] rotate-[8deg]">
           <img
             src="/assets/virima-holiday-bow.png"
-            alt=""
-            aria-hidden="true"
+            alt="Emerald satin holiday bow"
             width={720}
             height={657}
             draggable={false}
             className="block h-auto w-full select-none"
             style={{ filter: "drop-shadow(0 10px 18px rgba(4, 78, 42, 0.24))" }}
           />
-          <BowSparkles />
+          <div aria-hidden="true">
+            <BowSparkles />
+          </div>
         </div>
       </div>
       <div className="relative z-10 flex min-h-full flex-1 flex-col">
@@ -194,8 +285,8 @@ function HolidayCard() {
           </p>
           <div className="clear-both" />
         </div>
-        <div className="mt-6 flex flex-1 flex-col sm:mt-7">
-          <div className="mt-auto flex flex-col">
+        <div className="promo-fill mt-6 flex flex-1 flex-col sm:mt-7">
+          <div className="promo-actions mt-auto flex flex-col">
             <p className="flex flex-wrap items-end gap-x-2.5 gap-y-2">
               <span className="promo-price text-[3.15rem] font-bold leading-none tracking-tight sm:text-7xl">$395</span>
               <s className="mb-1 text-xl font-semibold text-ink-500 decoration-ink-500/80">

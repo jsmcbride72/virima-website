@@ -69,15 +69,6 @@ export function ConsumerLendingMap({
         <div
           className="vivid-home-stage relative cursor-zoom-in overflow-hidden"
           onClick={open}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              open();
-            }
-          }}
-          role="button"
-          tabIndex={0}
-          aria-label="Expand Consumer Lending service map"
         >
           <MapCanvas interactive={false} playIntro />
         </div>

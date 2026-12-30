@@ -128,15 +128,22 @@ export function Header() {
   }, [menu]);
 
   const closeMenu = () => setOpen(false);
+  const dismissMenu = () => {
+    setOpen(false);
+    buttonRef.current?.focus();
+  };
 
   const mobileNav =
     open && typeof document !== "undefined"
       ? createPortal(
           <>
-            <div className="fixed inset-0 z-[100] bg-ink-950/40 xl:hidden" onClick={closeMenu} />
+            <div className="fixed inset-0 z-[100] bg-ink-950/40 xl:hidden" onClick={dismissMenu} />
             <div
               id="mobile-nav"
               ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site menu"
               style={{ top: headerH }}
               className="mobile-drawer fixed inset-x-0 bottom-0 z-[105] overflow-y-auto overscroll-contain border-t border-line bg-white px-4 pt-2 shadow-card xl:hidden"
             >
