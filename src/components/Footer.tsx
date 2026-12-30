@@ -32,6 +32,8 @@ const columns = [
       { to: "/platform/itam", label: "IT Asset Management" },
       { to: "/platform/itom", label: "IT Operations Management" },
       { to: "/platform/security", label: "Cybersecurity Asset Management" },
+      { to: "/platform/itsm", label: "ITSM module" },
+      { to: "/platform/msp", label: "MSP operations" },
     ],
   },
   {

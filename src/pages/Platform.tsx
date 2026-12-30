@@ -190,7 +190,7 @@ export function Platform() {
             </span>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight">ITSM module</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-700">
-              Optional. The default is still to feed the ITSM you already run.
+              Optional. Virima works with the ITSM you already run.
             </p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pine">
               Read it

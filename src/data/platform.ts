@@ -271,8 +271,8 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     badge: "Optional module",
     related: ["cmdb", "vivid", "itam"],
     title: "Virima feeds your ITSM. A native module is also available.",
-    description: "Optional ITIL incident, change, request, problem, and knowledge. The hero position is still: enrich the ITSM you have.",
-    lede: "Current positioning is that Virima does not replace ServiceNow or the ITSM you run. The ITSM module is still offered: ITIL-aligned incident, change, request fulfilment, problem, and knowledge, with PinkVERIFY processes, plus a self-service portal.",
+    description: "Optional ITIL incident, change, request, problem, and knowledge. Virima works with the ITSM you already run.",
+    lede: "Virima works with the ITSM you already run, including ServiceNow. An optional ITSM module is also available: ITIL-aligned incident, change, request fulfilment, problem, and knowledge, with PinkVERIFY processes, plus a self-service portal.",
     sections: [
       {
         title: "What the module contains",
@@ -281,7 +281,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
           "A self-service portal and service catalog.",
           "A workflow generator, runbooks (password reset, reboot after patch), and business service rules.",
           "Release management, project and program management, time tracking, a risk register, and KPI dashboards.",
-          "The Segra story is built on this module. Treat the module as optional. The default story is still the one in the hero: feed and enrich the ITSM you already have.",
+          "Segra uses this module. The module is optional. Virima works with the ITSM you already run.",
         ],
       },
     ],
@@ -296,7 +296,7 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
     related: ["discovery", "cmdb", "itam"],
     title: "Multi-tenant operations, with client data kept apart.",
     description: "A central portal, templated client instances, and roll-up reporting. The multi-tenant portal is an Enterprise capability.",
-    lede: "MSPs run Virima as a multi-tenant service: full client data segmentation, a central portal, and client instances spun up from a template. On the pricing matrix, the multi-tenant portal is Enterprise only.",
+    lede: "MSPs run Virima as a multi-tenant service: full client data segmentation, a central portal, and client instances spun up from a template. The multi-tenant portal is an Enterprise capability.",
     sections: [
       {
         title: "What the portal is for",
@@ -304,8 +304,8 @@ export const PLATFORM_TOPICS: PlatformTopic[] = [
           "Roll-up reports and dashboards across clients.",
           "SSO, monitoring, and help-desk integrations.",
           "White-labeling.",
-          "Project-based pricing, monthly billing for hosted services, and a low start-up cost — as Virima describes the motion.",
-          "Offers Virima names: discovery, CMDB, or ITAM as a service; managed IT and help desk; third-party maintenance; asset disposition; and post-merger work.",
+          "Project-based pricing, monthly billing for hosted services, and a low start-up cost.",
+          "Discovery, CMDB, or ITAM as a service; managed IT and help desk; third-party maintenance; asset disposition; and post-merger work.",
         ],
       },
     ],
